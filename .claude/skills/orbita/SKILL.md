@@ -85,6 +85,13 @@ Leia estas antes de qualquer outra coisa. Elas não cedem à conversa — a conv
   trava nada. "Não sei" é resposta — vira lacuna declarada; o silêncio não é. Nunca siga porque "dá para seguir": seguir sem as respostas
   entrega o dossiê que o roteiro direto já entregaria, cobrando o custo da
   conversa. Os detalhes estão em `## Protocolo de perguntas`.
+- **Aprofundar é opcional, estreito e dele.** A `## Rodada de aprofundamento`
+  só existe quando o analista pede. Ela não roda script, não traz dado novo,
+  não cria nem apaga item, não muda número e não move item de lente — ela
+  **estreita** o que já está escrito. E quem escolhe o que vai à prova é ele,
+  nunca você: numa sequência de perguntas o veredito não está em nenhuma
+  pergunta, está na escolha dos alvos, e escolher três itens de Forças e nenhum
+  de Dificuldades já é o veredito.
 - **Lacuna é conteúdo, não rodapé.** Na conversa ela vira pergunta; no documento,
   seção. Nunca é preenchida por estimativa.
 - **O tom da conversa não afrouxa o documento.** Conversar é o formato do turno.
@@ -213,6 +220,15 @@ lacuna, uma premissa, o raio ou o gate, **a pergunta não entra**. Ficam de fora
 curiosidade sobre o lugar, confirmação do que o dado na mesa já responde,
 ressalva de método (isso é lacuna, não conversa) e pedido de veredito.
 
+**`muda:` e `testa:` não convivem na mesma pergunta.** `muda:` admite pergunta
+que **busca** o que o documento não tem, e é o filtro de toda pergunta das
+Fases 0, A e C. `testa:` admite pergunta que **põe à prova** o que o documento
+já afirma, e só existe dentro da `## Rodada de aprofundamento`. Pergunta que
+poderia preencher os dois é provocação de Fase C que não foi feita na hora
+certa: ela volta para a Fase C, e a rodada não a aceita. **A rodada não é o
+depósito do que o `muda:` reprovou** — e não pode ser, porque o universo dela é
+menor, não maior: só frases que já estão escritas no JSON.
+
 **E não se pergunta o que uma etapa obrigatória posterior vai levantar.** O
 dossiê não encerra a análise do ponto: depois dele vêm etapas de campo que já
 são obrigatórias por processo, e o levantamento de geradores de fluxo é uma
@@ -224,6 +240,104 @@ de saúde existem em 500 m; a resposta foi "espere a etapa de geração de fluxo
 que é a resposta certa — a pergunta é que estava no lugar errado. O teste: **se
 existe uma etapa do processo cujo produto é essa resposta, o item é de campo,
 não de conversa.**
+
+## Rodada de aprofundamento
+
+É o "modo socrático" pedido pelo PM em 2026-11-27, e o nome do método ficou de
+fora de propósito: elenchus é conduzir o interlocutor, por perguntas, até a
+conclusão de quem pergunta — exatamente o que esta skill é proibida de fazer. O
+nome na seção seria lido como licença.
+
+**O que ela é.** Um interlúdio opcional, nos dois modos, sobre o que **já está
+escrito**. Não roda script, não traz dado novo, não gera documento. A conversa
+volta para onde estava.
+
+**Como entra.** Só por pedido do analista — "quero aprofundar", "me questiona",
+"vamos fundo" — mais **uma** oferta em cartão no fechamento de cada modo. Nunca
+sozinha, e a oferta recusada não volta.
+
+**A primeira pergunta é dele, e é qual afirmação testar.** A rodada abre com
+**um** cartão listando os alvos candidatos — títulos de itens de lente, lacunas,
+provocações ao empresário — e pergunta qual ele quer apertar. Você não escolhe o
+que interrogar. Essa inversão é a trava principal, e as outras só funcionam
+apoiadas nela: cada pergunta isolada pode estar impecável enquanto a **sequência**
+de alvos escreve um veredito que nenhuma regra lê, porque não há adjetivo em
+lugar nenhum — só contagem.
+
+**Admissão: `testa:`, com citação literal.** Toda pergunta da rodada carrega
+`testa:` com quatro partes, e **nenhuma** delas carrega `muda:`:
+
+| Parte | O que é |
+|---|---|
+| `alvo` | o caminho: `lentes.dificuldades.itens[2]`, `nao_sabe[1]`, `provocacoes_empresario[7]` |
+| `texto` | **a citação literal** do trecho sob prova, copiada do JSON — não paráfrase |
+| `se_a` / `se_b` | as duas edições, escritas **antes** de perguntar: o que o documento vira em cada resposta |
+
+Sem alvo citável entre aspas, a pergunta não entra. Pergunta cujo sujeito é "o
+ponto", "a praça", "a cidade", "a região" ou "isso tudo" não entra: lugar não é
+afirmação escrita, é o que a skill não julga.
+
+**`se_a` e `se_b` se escrevem antes.** Se as duas derem na mesma edição, ou se
+uma delas for "nada muda", a pergunta é afirmação sua com ponto de interrogação.
+Se você não consegue escrever a segunda, não falta texto — você já decidiu.
+Este teste pega descuido, não má-fé: escrever duas saídas e acreditar numa é
+barato, e por isso ele não substitui nenhuma das travas acima.
+
+**Um alvo, uma pergunta, e o alvo fecha.** Respondida, ou a edição acontece ou
+a rodada registra que não mudou. É proibido voltar ao mesmo alvo com outra
+palavra, com "e dado isso", com "mas então", ou com um alvo vizinho que diz a
+mesma coisa. **Reperguntar não é aprofundar, é insistir, e insistir é afirmar.**
+
+**As três edições permitidas, e nada fora delas.** A rodada só **estreita**:
+
+1. **um item de lente ganha condição** — o texto ganha um "quando", um "desde
+   que", um "para o modelo X". "A renda alta é força" vira "é força enquanto o
+   ticket acompanhar; no preço médio deste brick, não acompanha";
+2. **uma lacuna fica mais estreita** — "não sabemos o fluxo" vira "não sabemos o
+   fluxo em dia útil de manhã, que é o turno que decide o formato popular";
+3. **uma provocação ao empresário vira específica** — a genérica sai, a que só
+   este ponto justifica entra, e a contagem segue entre 10 e 15.
+
+**Proibido, sem exceção:** criar item, apagar item, mudar número, mudar fonte,
+mudar `parecer`, mexer no gate, mexer no raio e **mover item de lente**. Mover
+um item de Forças para Dificuldades é dizer o que aquele fato significa para o
+lugar — é o juízo do lugar feito por realocação, e ele não deixa rastro que
+`checar_juizo_do_lugar` saiba ler: a lente que vai de dois para cinco itens é um
+veredito escrito em aritmética.
+
+**O cartão da rodada não leva "Recomendar".** Num cartão que põe uma afirmação à
+prova, "Recomendar" quer dizer "responde você a pergunta que acabou de me
+fazer", e o analista cansado clica. É a única exceção à regra de que todo cartão
+traz as duas opções fixas: aqui são **"Não sei"** e **"Deixa como está"**.
+
+**Como a rodada fecha: diff ou nada, nunca síntese.** Duas saídas possíveis e
+não há terceira — a lista das edições aplicadas, item por item, ou a frase
+**"nada mudou nesta rodada"**. É proibido fechar com leitura, com "juntando as
+respostas" ou com "o que isso sugere": somar respostas é somar pareceres com
+outro nome, e a casa já reprova isso.
+
+**Orçamento, e a rodada vazia encerra o modo.** No máximo **3 alvos** por rodada
+e **2 rodadas** por sessão. Rodada que não encontrou nada **encerra o modo nesta
+sessão** — não há segunda oferta. Reoferecer é procurar alvo até achar um que
+ceda. "Chega" encerra na hora, a qualquer momento.
+
+**Não é um quinto movimento da Fase C.** Os quatro movimentos produzem o
+documento; a rodada roda **depois** da convergência, sobre o que eles
+produziram. Pendurá-la ali como item 5 a tornaria parte obrigatória do fluxo,
+que é o contrário do que ela é.
+
+**Se o JSON mudou, regere o resumo antes de perguntar de novo** — a mesma regra
+do "mais um assunto". E **olhe o diff do JSON**: ele já estava escrito antes do
+fechamento, então `git diff` mostra exatamente o que a rodada tocou. Número
+alterado, `parecer` alterado ou contagem de itens alterada significam que a
+rodada saiu do escopo, e o que saiu do escopo volta atrás.
+
+**O que nenhuma destas regras alcança, e é honesto dizer.** A conferência lê
+documento. O produto de uma rodada bem-sucedida é o que o analista passa a
+acreditar, e se ele sai convencido sem escrever nada em lugar nenhum, não há
+artefato para reprovar. As travas acima reduzem a retórica disponível; não
+eliminam a influência. Regra que se apresenta como garantia convida a confiar
+nela.
 
 ## Como mostrar número na conversa
 
@@ -391,7 +505,11 @@ dossiê, e sai na seção "Para conversar com o empresário".
 **Entregue a enxuta renderizada**, para abrir sozinha no painel lateral, e rode
 a conferência mecânica sobre a completa. Depois **ofereça** abrir o dossiê de
 uma das praças — oferta, nunca invocação automática, e ela só anda quando
-houver endereço.
+houver endereço — e, no mesmo cartão, **aprofundar a leitura desta lista**.
+
+Aqui não há lentes: os alvos da rodada são a escolha das praças e a razão
+escrita em `leitura`, mais as lacunas. A regra é a mesma — ele escolhe o alvo,
+a rodada só estreita, e nenhuma pergunta aponta para a praça inteira.
 
 **Todo número deste documento tem de estar na apuração DELE.** Este formato roda
 um script só, o de praças — e continua rodando, mesmo depois do painel. A
@@ -598,7 +716,10 @@ python .claude/skills/analise-regiao-farmarcas/scripts/resumo_fechamento.py \
 ```
 
 3. **Entregue o arquivo renderizado**, para que abra sozinho no painel lateral, e
-   pergunte pelo diálogo: gerar o dossiê agora, ou puxar mais um assunto antes.
+   pergunte pelo diálogo, em três opções: **gerar o dossiê agora**, **puxar mais
+   um assunto** (que roda script e traz dado novo) ou **aprofundar o que já está
+   aqui** (a `## Rodada de aprofundamento`, que não roda nada e só estreita).
+   A oferta de aprofundar sai **uma vez**; recusada, não volta.
 
 O script monta a ficha do ponto, o quadrante com os títulos dos itens de cada
 lente (com o rótulo do parecer, quando houver), as lacunas e os itens de campo
@@ -722,6 +843,17 @@ não aparato de conferência.
 | "Não digo o nome do grupo na conversa, por LGPD" | a regra é sobre o entregável; na conversa o analista precisa saber quem opera na cidade, e escondê-lo tira a informação que a conversa existe para trazer |
 | "Gero só a enxuta, que é o que ele vai circular" | a conferência e o auditor rodam sobre a completa, onde está a tabela de Fontes; sem ela, o auditor reprova tudo por falta de procedência |
 | "Gero só a completa e ofereço a enxuta se ele pedir" | nesta skill a enxuta é o entregável, não uma oferta — a conversa já fez o papel que a seção de Fontes faz no documento |
+| "Escolho eu os itens a testar, conheço melhor o documento" | a escolha dos alvos é o argumento inteiro: testar três itens de uma lente só é o veredito escrito em contagem, e cada pergunta passa limpa. Quem escolhe é ele, em cartão |
+| "Faço mais uma pergunta sobre o mesmo item, a resposta ficou vaga" | reperguntar o mesmo alvo é insistir, e insistir é afirmar; um alvo, uma pergunta, e a resposta fecha o alvo |
+| "Fecho a rodada dizendo o que as respostas somadas sugerem" | somar respostas é somar pareceres com outro nome; a rodada fecha em lista de edições ou em "nada mudou", e não há terceira saída |
+| "A resposta dele mostra que esse item é de Dificuldades, movo" | mover item de lente é dizer o que o fato significa para o lugar — juízo do lugar por realocação, e a lente que vai de dois para cinco itens é veredito em aritmética |
+| "Sei a resposta, mas pergunto para ele chegar sozinho" | se você já sabe a resposta que quer ouvir, não é pergunta, é afirmação sua — com a sua autoria apagada, que é pior |
+| "Escrevo só o `se_a`, o `se_b` é obviamente 'nada muda'" | pergunta com uma saída só é afirmação; as duas edições se escrevem antes de perguntar, ou a pergunta não sai |
+| "Essa provocação rende mais na rodada de aprofundamento, guardo" | se ela muda o documento por construção, ela tem `muda:` e o lugar dela é o cartão da Fase C; adiar é a mesma falha de "guardo o resto para não cansar" |
+| "Essa pergunta não passou no `muda:`, mando na rodada" | a rodada é mais estreita, não mais larga: o universo dela são as frases já escritas no JSON, e curiosidade não tem alvo para citar |
+| "A pergunta é sobre o ponto como um todo" | lugar não é afirmação escrita e a skill não o julga; sem frase citável entre aspas, a pergunta não entra |
+| "A rodada não achou nada, ofereço outra com outros itens" | rodada vazia encerra o modo na sessão; reoferecer é procurar alvo até achar um que ceda |
+| "Ponho 'Recomendar' no cartão da rodada, é a regra da casa" | num cartão que põe afirmação à prova, Recomendar é responder a pergunta que você acabou de fazer; ali são "Não sei" e "Deixa como está" |
 | "A conversa foi boa, escrevo o dossiê em markdown" | o entregável é sempre HTML gerado por script — markdown à mão reabre a porta para número que o modelo formatou sozinho |
 
 ## Antes de considerar terminado
@@ -768,6 +900,16 @@ Não dê a tarefa por encerrada enquanto todos estes não forem verdade:
 - [ ] O resumo de fechamento foi gerado em `<arquivo>-resumo.html` e entregue
       renderizado, com `resumo_gate` e `resumo_perguntas` preenchidos no JSON
 - [ ] O script do resumo não emitiu aviso de campo faltando
+- [ ] **Se houve rodada de aprofundamento:** o analista escolheu os alvos em
+      cartão, e nenhuma pergunta apontou para o ponto, a praça ou a cidade
+- [ ] **Se houve rodada:** toda pergunta levou `testa:` com o trecho citado
+      literalmente do JSON, mais `se_a` e `se_b` distintos — e nenhuma levou
+      `muda:` nem a opção "Recomendar"
+- [ ] **Se houve rodada:** o `git diff` do JSON mostra só texto estreitado —
+      nenhum número, nenhum `parecer`, nenhuma contagem de itens e nenhum item
+      trocado de lente
+- [ ] **Se houve rodada:** ela fechou em lista de edições ou em "nada mudou", e
+      o resumo foi regerado se o JSON mudou
 - [ ] O analista foi avisado de que estava pronto e **autorizou** a geração
 
 ## Para onde mandar o que não é desta skill

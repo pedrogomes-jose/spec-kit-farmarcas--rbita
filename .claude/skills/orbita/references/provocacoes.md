@@ -68,6 +68,14 @@ corpo, junto do número: aquilo é afirmação, não pergunta.
 | **Desafiar a hipótese** | o analista afirmou algo que nenhuma base sustenta | "você está contando com o fluxo da avenida — isso não está em base nenhuma; como você checaria?" |
 | **Ensinar enquanto mostra** | o número só significa algo contra uma referência | "a renda no raio está acima da do município; num ponto de bairro isso costuma empurrar o mix para perfumaria, e não para genérico — é o que você espera vender aqui?" |
 | **Lacuna como pergunta** | o que falta muda a decisão | "ninguém sabe quanta gente passa aqui; vale uma contagem em campo antes de seguir, ou o ponto se decide sem isso?" |
+| **Pôr a afirmação à prova** | **só dentro da `## Rodada de aprofundamento`, e só no alvo que ele escolheu** | "você escreveu que 'a renda no raio está acima da do município, e isso sustenta o convencional' — sob que condição ela deixaria de sustentar?" |
+
+A quarta forma não é das três primeiras: ela não busca nada, põe à prova uma
+frase que já está no JSON, citada literalmente. Ela carrega `testa:` e nunca
+`muda:`, e fora da rodada não existe. O padrão dela é sempre o mesmo — pegar a
+afirmação e perguntar **sob que condição ela deixaria de valer** —, e o que ela
+pode produzir é só estreitamento: a condição entra no texto do item, a lacuna
+fica mais específica, a provocação genérica vira a que só este ponto justifica.
 
 ---
 
@@ -238,3 +246,7 @@ em queda é o segundo caso.
 | "O que você acha da concorrência aqui?" ao analista | pergunta aberta demais: ou vira fechada e respondível, ou vai ao empresário |
 | Trinta provocações ao empresário "para não perder nada" | lista longa vira questionário e o empresário responde as três primeiras; alvo de 10 a 15, teto de 15 |
 | Provocação ao empresário sem achado atrás | a regra que governa todas vale aqui também: sem número apurado, é curiosidade |
+| Pôr à prova uma afirmação que você escolheu | na rodada de aprofundamento quem escolhe o alvo é o analista; a escolha dos alvos é o argumento inteiro, e escolher por ele é assinar o veredito com a mão dele |
+| "Sob que condição isso deixaria de valer?" sobre o ponto inteiro | o alvo é uma frase citável do JSON, não o lugar; pergunta sobre o lugar é "esse ponto parece bom para você?" servida em parcelas |
+| Encadear uma segunda pergunta sobre o mesmo alvo | reperguntar é insistir, e insistir é afirmar; o alvo fecha na primeira resposta |
+| Fechar a rodada com o que as respostas, juntas, sugerem | é soma de pareceres com outro nome; a rodada fecha em lista de edições ou em "nada mudou" |
