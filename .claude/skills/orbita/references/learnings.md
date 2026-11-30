@@ -441,6 +441,29 @@ observado com analista.`
   para cumprir cota silencia achado que muda a leitura. A restrição que sobrou é
   de legibilidade — agrupar por assunto —, não de quantidade.
 
+- **Resposta de escopo lida como autorização — 30/11/2026, Porto Seguro/BA.**
+  O analista respondeu um cartão sobre o recorte da lista ("fechar só com esta
+  cidade") e a skill foi direto para o JSON e para as duas cópias: cinco
+  parágrafos de `leitura` e seis lacunas escritos pelo modelo viraram HTML sem
+  nunca passar por ele. A Fase C já tinha a trava do resumo de pré-leitura; a
+  Fase 0 não tinha nenhuma, e o checklist cobrava uma autorização que o corpo
+  da fase não dizia como obter. Duas correções: a Fase 0 ganhou o mesmo gate de
+  três passos da Fase C, e `## Protocolo de perguntas` ganhou a regra de que
+  uma resposta responde o cartão que foi feito e nada além dele. O teste curto
+  ficou escrito lá: **o cartão que você mandou mencionava o documento?**
+- **A oferta de aprofundar estava no lugar errado na Fase 0.** Ela saía depois
+  da entrega, quando a rodada já obrigaria a regerar tudo — e a rodada só
+  estreita texto. Passou para o cartão de autorização, antes da geração, e sai
+  **uma vez**.
+- **`resumo_fechamento.py` não conhecia prospecção na ficha do topo.** Ele já
+  renderizava o miolo sem lentes, mas imprimia "Gate: veredito não declarado" e
+  "Raio: — m" num documento que não tem gate nem raio de ponto — sugerindo
+  etapa pulada. Agora a ficha da prospecção diz de onde parte, qual o recorte,
+  qual o modelo e que a vaga é calculada para grupo novo porque a lista não
+  sabe quem está pedindo. O aviso de `resumo_gate` faltando também não vale
+  mais nesse formato: cobrar o campo ensinaria a preenchê-lo com frase que
+  nenhum script apurou.
+
 **O que vigiar nas primeiras rodadas com analista**
 
 - **Número adiantado entre rodadas.** É a trava que a conversa mais ameaça e a

@@ -195,6 +195,23 @@ declarada em `nao_sabe` ou `campo`, com o que a destravaria. O que não é
 resposta é o cartão ignorado — aí ele volta no turno seguinte, e a Fase C não
 fecha.
 
+**Uma resposta responde o cartão que foi feito, e nada além dele.** É a
+confusão mais barata de cometer e a mais cara de pagar, porque ela não parece
+erro: o analista responde uma pergunta de **escopo** — que recorte, que raio,
+que praça, qual modelo — e a resposta é lida como permissão para a **etapa
+seguinte**. Não é. "Fechar só com esta cidade" diz qual é o recorte; "até 15
+km" diz o alcance; "popular" diz o modelo. Nenhuma das três autoriza gerar
+coisa nenhuma. **Autorização para gerar é um cartão próprio**, feito depois de
+o analista ver o que vai ser gerado, e a palavra dele tem de ser sobre o
+documento — não sobre o parâmetro que o antecedeu. O mesmo vale para
+"Recomendar": ele delega **aquela** escolha, e não as próximas.
+
+E quando o teste é duvidoso, ele é curto: **o cartão que você mandou
+mencionava o documento?** Se não mencionava, a resposta não fala dele. Medido
+em 2026-11-30: um documento de prospecção inteiro — cinco parágrafos de
+leitura e seis lacunas — foi gerado a partir de uma resposta sobre recorte, e
+o analista só viu o resultado pronto.
+
 **Antes de tudo, o teste do respondente — a pergunta é para o analista?**
 Decisão do PM em 2026-11-27: a conversa não gasta a atenção do analista com o
 que ele provavelmente não sabe. O teste: **se ele responder "não sei", isso é
@@ -479,6 +496,40 @@ atendido, o que "cabe no teto" significa e o que não significa.
 e a razão dela são **prosa em `leitura`** — filtrar linhas da tabela para mostrar
 só as escolhidas seria o modelo decidindo quais números o documento mostra.
 
+**Antes de gerar, mostre o que escreveu — e peça a autorização em cartão
+próprio.** A Fase C tem essa trava desde o começo; a Fase 0 não tinha, e em
+2026-11-30 isso custou um documento inteiro. O analista respondeu um cartão
+sobre o **recorte** da lista — "fechar só com esta cidade" — e a resposta foi
+lida como "pode gerar": os cinco parágrafos de `leitura` e as seis lacunas
+foram escritos pelo modelo e viraram HTML sem nunca passar por ele. A ordem
+aqui é a mesma da Fase C, e ela não tem atalho:
+
+1. **Escreva a narrativa em JSON**, no formato de prospecção desta fase,
+   acrescentando `resumo_perguntas` — as duas ou três lacunas de maior
+   consequência, cada uma dizendo o que muda conforme a resposta.
+   `resumo_gate` **não** se preenche aqui: não há gate num mapeamento, e o
+   script já sabe disso e não cobra.
+2. **Gere o resumo de pré-leitura:**
+
+```
+python .claude/skills/analise-regiao-farmarcas/scripts/resumo_fechamento.py \
+  --config outputs/dossies/<arquivo>.json \
+  --saida  outputs/dossies/<arquivo>-resumo.html
+```
+
+   Na prospecção ele troca a ficha do ponto pela do recorte — de onde parte,
+   que alcance, que modelo, e que a vaga é calculada para grupo novo porque
+   esta lista não sabe quem está pedindo — e mostra a `leitura`, as lacunas e
+   os itens de campo. É o mesmo motivo da Fase C: escrito à mão, o resumo fica
+   fora do alcance da conferência.
+3. **Entregue o arquivo renderizado e pergunte em cartão**, em três opções:
+   **gerar as duas cópias agora**, **puxar mais um assunto** (que roda script e
+   traz dado novo) ou **aprofundar o que já está aqui** (a
+   `## Rodada de aprofundamento`, que não roda nada e só estreita). A oferta de
+   aprofundar sai **uma vez**; recusada, não volta.
+
+Só depois de ele autorizar é que as duas cópias são geradas.
+
 **A entrega é igual à do dossiê: enxuta para circular, completa ao lado.** O
 `--detalhes` vale neste formato — a enxuta tira a seção Fontes e mantém o bloco
 "O que esta lista é, e o que ela não é", as lacunas e os itens de campo. Aquele
@@ -505,7 +556,12 @@ dossiê, e sai na seção "Para conversar com o empresário".
 **Entregue a enxuta renderizada**, para abrir sozinha no painel lateral, e rode
 a conferência mecânica sobre a completa. Depois **ofereça** abrir o dossiê de
 uma das praças — oferta, nunca invocação automática, e ela só anda quando
-houver endereço — e, no mesmo cartão, **aprofundar a leitura desta lista**.
+houver endereço.
+
+**Aqui não se oferece aprofundar de novo.** A oferta já saiu no cartão de
+autorização, antes da geração, e é lá que ela serve para alguma coisa: a
+rodada só estreita texto, então depois de o HTML estar gravado ela obrigaria a
+gerar tudo outra vez. Recusada lá, não volta aqui.
 
 Aqui não há lentes: os alvos da rodada são a escolha das praças e a razão
 escrita em `leitura`, mais as lacunas. A regra é a mesma — ele escolhe o alvo,
@@ -834,6 +890,9 @@ não aparato de conferência.
 | "Essa pergunta é interessante, mesmo sem mudar nada" | pergunta que não muda item, lacuna ou premissa gasta a atenção das que mudam |
 | "Renumero as perguntas a cada turno" | ele responde por número; renumerar quebra a resposta dele |
 | "Pergunto se pode gerar sem mostrar o que montei" | ele acabou de atravessar o turno mais denso da conversa e vai responder "pode" por cansaço; sem ver as lentes e as lacunas, a autorização não é revisão |
+| "Ele respondeu o cartão do recorte, então posso gerar" | a resposta responde a pergunta que foi feita e nada além; o cartão falava de recorte, não do documento. Foi assim que um documento de prospecção inteiro saiu sem revisão em 2026-11-30 |
+| "No mapeamento não há lentes, então não há o que mostrar antes de gerar" | há os parágrafos de `leitura` e as lacunas, que você escreveu sozinho e ninguém conferiu — é exatamente o que o resumo de pré-leitura existe para pôr na frente dele |
+| "Ele pediu Recomendar, então posso decidir o resto também" | Recomendar delega **aquela** escolha; a próxima pergunta continua sendo dele |
 | "Escrevo o resumo à mão, que é mais rápido que preencher os dois campos" | à mão ele fica fora do alcance da conferência, e bem diagramado passa a parecer entregável — o pior dos dois mundos para a trava de número |
 | "Deixo `resumo_perguntas` vazio, as lacunas já estão listadas" | lista de lacuna descreve; a seção de perguntas convida, e é a única parte do resumo que pede resposta. Sem ela o analista responde "pode gerar" por cansaço, que é a falha que o resumo existe para evitar |
 | "Ele pediu mais um assunto, gero o dossiê e aviso depois" | o resumo que ele aprovou descrevia outro documento; emende o JSON, regrave o resumo e pergunte de novo |
@@ -865,6 +924,9 @@ Não dê a tarefa por encerrada enquanto todos estes não forem verdade:
 - [ ] **No mapeamento:** se o alcance foi "só nesta cidade", o documento diz que
       a distância de 0 km é da cidade até ela mesma, e lista curta não virou
       lista da UF
+- [ ] **No mapeamento:** o resumo de pré-leitura foi gerado e entregue
+      renderizado **antes** das duas cópias, e a oferta de aprofundar saiu ali
+      — uma vez, e não de novo depois da entrega
 - [ ] **No mapeamento:** todo número do documento existe na apuração dele, que
       tem uma chamada de script só
 - [ ] **No dossiê de ponto:** há endereço com coordenada — sem isso o pedido era
@@ -898,7 +960,12 @@ Não dê a tarefa por encerrada enquanto todos estes não forem verdade:
       gráfico, com a leitura ao lado
 - [ ] Nenhum número desenhado num gráfico veio de conta feita no widget
 - [ ] O resumo de fechamento foi gerado em `<arquivo>-resumo.html` e entregue
-      renderizado, com `resumo_gate` e `resumo_perguntas` preenchidos no JSON
+      renderizado, com `resumo_perguntas` preenchido no JSON — e, no dossiê de
+      ponto, também `resumo_gate` (no mapeamento não há gate, e o script não o
+      cobra)
+- [ ] A autorização para gerar veio de um cartão que falava do **documento**,
+      depois de o analista ver o resumo — nunca de uma resposta sobre recorte,
+      raio, modelo ou praça
 - [ ] O script do resumo não emitiu aviso de campo faltando
 - [ ] **Se houve rodada de aprofundamento:** o analista escolheu os alvos em
       cartão, e nenhuma pergunta apontou para o ponto, a praça ou a cidade

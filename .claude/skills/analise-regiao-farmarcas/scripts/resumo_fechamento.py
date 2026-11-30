@@ -241,6 +241,11 @@ def bloco_perguntas(perguntas) -> str:
     return "\n".join(out)
 
 
+def _e_prospeccao(cfg: dict) -> bool:
+    """A lista de pracas nao tem gate, nem endereco, nem raio de ponto."""
+    return (cfg.get("tipo") or "").strip() == "prospeccao"
+
+
 def montar(cfg: dict) -> str:
     municipio = cfg.get("municipio") or ""
     uf = cfg.get("uf") or ""
@@ -249,13 +254,28 @@ def montar(cfg: dict) -> str:
     perfil = {"novo": "empresário novo", "existente": "já associado"}.get(
         (cfg.get("perfil") or "").strip(), cfg.get("perfil") or "—"
     )
-    ficha = [
-        ("Gate", cfg.get("resumo_gate") or "veredito não declarado na narrativa"),
-        ("Solicitante", perfil),
-        ("Bandeira", cfg.get("bandeira") or "a decidir"),
-        ("Modelo", cfg.get("modelo") or "a decidir"),
-        ("Raio", f'{cfg.get("raio_principal", "—")} m'),
-    ]
+    if _e_prospeccao(cfg):
+        # Mapeamento nao tem gate nem raio de ponto: o gate roda sobre um
+        # endereco com coordenada, e aqui nao ha endereco. Imprimir
+        # "veredito nao declarado" sugeriria etapa pulada, e "Raio: - m"
+        # sugeriria um recorte que esta lista nao usa.
+        recorte = ("somente este município" if cfg.get("so_municipio")
+                   else f'raio de {cfg.get("raio_km", "—")} km')
+        ficha = [
+            ("A partir de", cfg.get("referencia") or local or "—"),
+            ("Recorte", recorte),
+            ("Modelo", cfg.get("modelo") or "a decidir"),
+            ("Vaga de zoneamento",
+             "calculada para grupo novo — esta lista não sabe quem está pedindo"),
+        ]
+    else:
+        ficha = [
+            ("Gate", cfg.get("resumo_gate") or "veredito não declarado na narrativa"),
+            ("Solicitante", perfil),
+            ("Bandeira", cfg.get("bandeira") or "a decidir"),
+            ("Modelo", cfg.get("modelo") or "a decidir"),
+            ("Raio", f'{cfg.get("raio_principal", "—")} m'),
+        ]
     dl = "\n".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in ficha)
 
     if cfg.get("lentes"):
@@ -275,7 +295,7 @@ def montar(cfg: dict) -> str:
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Antes de gerar — {e(cfg.get('endereco'))}</title>
+<title>Antes de gerar — {e(cfg.get('endereco') or cfg.get('referencia') or 'sem ponto declarado')}</title>
 <style>{CSS}</style></head><body><div class="wrap">
 
 <div class="faixa">
@@ -285,7 +305,7 @@ def montar(cfg: dict) -> str:
   pela conferência mecânica e pelo auditor de evidência.</span>
 </div>
 
-<h1>{e(cfg.get('endereco') or 'Ponto sem endereço declarado')}</h1>
+<h1>{e(cfg.get('endereco') or cfg.get('referencia') or 'Ponto sem endereço declarado')}</h1>
 <p class="local">{e(local)}</p>
 
 <div class="ficha"><dl>{dl}</dl></div>
@@ -317,7 +337,10 @@ def main() -> int:
     with open(a.config, encoding="utf-8") as f:
         cfg = json.load(f)
 
-    if not cfg.get("resumo_gate"):
+    # No mapeamento nao ha gate: ele roda sobre um endereco com coordenada, e
+    # cobrar `resumo_gate` ali ensinaria a preencher o campo com uma frase que
+    # nenhum script apurou.
+    if not cfg.get("resumo_gate") and not _e_prospeccao(cfg):
         print("AVISO: narrativa sem `resumo_gate` — o resumo sai sem o veredito "
               "do gate, que é a primeira coisa que o analista procura.", file=sys.stderr)
     if not cfg.get("resumo_perguntas"):
