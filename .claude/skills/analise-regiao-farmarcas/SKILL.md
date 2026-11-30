@@ -202,15 +202,35 @@ Referências (ler quando indicado):
   **raio declarado**, e a tabela mostra a distância de cada linha. O raio é
   **premissa, não medida** — nenhuma fonte diz a que distância um empresário
   aceita operar —, e vai escrito no relatório com essa palavra.
-- **Dentro do raio, a ordenação continua sendo por mercado.** Ordenar por
-  distância pura foi testado e é pior: devolve o vilarejo mais próximo e esconde
-  a praça que cabe a 80 km. O par que funciona é **filtrar por alcance, depois
-  ordenar por mercado** — foi assim que Poços de Caldas e Varginha apareceram.
-- **Raio sem praça disponível é achado, não falha.** Quando não há praça
-  disponível dentro do raio, o filtro se desliga sozinho, a lista volta a cobrir
-  a UF e o relatório **diz isso com todas as letras** — porque "o caminho mais
-  próximo exige mudar de região" é informação, e tabela vazia não é. A distância
-  de cada linha continua declarada para a decisão ser consciente.
+- **A ordenação é por DISTÂNCIA até a âncora** (decisão do analista de Expansão
+  em 2026-11-30). Antes era por mercado não atendido. Mercado não atendido é
+  quantidade medida e **continua na tabela**, mas como ordem ele decidia *quem
+  aparece*: o `--limite` corta 6 de 173 linhas, e mercado absoluto põe a cidade
+  maior sempre no topo. Distância é a geometria do próprio pedido e não afirma
+  nada sobre a praça ser boa ou ruim. O empate também não se desfaz por mercado
+  — desfaz-se pelo nome, senão a ordenação por porte voltaria pela porta dos
+  fundos em toda cidade com mais de uma UTC.
+- **O raio é respeitado SEMPRE, e o corte do limite vai declarado.** Até
+  2026-11-30 o raio se desligava sozinho abaixo de três praças disponíveis e a
+  lista voltava a cobrir a UF: quem perguntou da vizinhança de uma cidade
+  pequena recebia a capital, e o relatório chamava isso de "não há praça com
+  mercado relevante" — frase que afirma sobre a região o que era efeito de um
+  parâmetro. Agora raio curto ou vazio **é a resposta**, trocar de recorte é
+  decisão de quem pergunta, e o relatório diz quantas praças do recorte ficaram
+  de fora por limite de página.
+- **Praça barrada APARECE na lista, marcada.** Nenhum dos três formatos passa
+  mais `--so-disponiveis`. Suprimir a linha escondia o que ela tem de mais
+  acionável — que a vaga está ocupada, e por quantos grupos. A linha sai com
+  `disponivel_para_grupo_novo: false`, o motivo em `zoneamento` e a marca "Vaga
+  ocupada" no relatório.
+- **Não há piso de receita por padrão** (mesma decisão). O default era
+  R$ 5.000.000 de receita de mercado da UTC, e não filtrava ruído: filtrava
+  porte. Medido sobre os 5.249 municípios com UTC medida no dump, a passagem
+  ia de **2,4%** dos municípios de até 5 mil habitantes a **100%** dos acima de
+  200 mil. Baldim/MG, 7.574 habitantes, tinha UTC com R$ 1.844.407 e saía da
+  apuração como "0 unidades territoriais no acervo". O motivo de um empresário
+  querer uma praça pequena não está em base nenhuma, e a ferramenta não decide
+  isso por ele. `--min-receita` continua existindo para quem quiser um piso.
 - **A distância entre praças é aproximada e declarada como tal.** O acervo não
   traz coordenada de município: o polígono da UTC ficou no asset e a coluna de
   geometria do CSV guarda só a palavra "Polygon". A distância usa a **mediana**
@@ -548,8 +568,10 @@ python scripts/pois_no_raio.py        --lat <LAT> --lng <LNG> --raio 500
 python scripts/implantacao.py         --lat <LAT> --lng <LNG>
 #   esquina ou meio de quadra — só afirma com confiança alta; sem ela, OMITA o assunto
 python scripts/alternativas.py        --uf <UF> --excluir-municipio <CODIGO> \
-                                      --modelo <popular|convencional> --so-disponiveis
-#   --so-disponiveis filtra por GRUPOS econômicos < teto, não por lojas
+                                      --modelo <popular|convencional>
+#   NÃO passe --so-disponiveis: praça barrada aparece na lista, marcada
+#   sem --min-receita não há piso: praça pequena entra como qualquer outra
+#   a ordem é por distância até a âncora, nunca por mercado
 #   --modelo é obrigatório na prática: sem ele a exigência de bandeira popular do
 #   2º grupo na faixa 60–120 mil não é aplicada, e a lista indica praça barrada
 python scripts/venda_por_loja.py      --uf <UF> --bandeira "<BANDEIRA>" --modelo <popular|convencional>

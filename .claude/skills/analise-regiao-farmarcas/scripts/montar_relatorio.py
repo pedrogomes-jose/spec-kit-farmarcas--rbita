@@ -133,8 +133,11 @@ import _parecer as PAR  # noqa: E402
 # vira função da UF e não do pedido. Medido em 2026-11-05: Pouso Alegre e
 # Ipatinga, a 390 km uma da outra, recebiam listas IDÊNTICAS (15 de 15 praças),
 # nenhuma a menos de 150 km de qualquer uma das duas; com o raio, a sobreposição
-# entre elas caiu para zero. Quando não há praça disponível dentro do raio, o
-# filtro se desliga sozinho e o relatório declara isso — ver `alternativas.py`.
+# entre elas caiu para zero. O raio é RESPEITADO SEMPRE desde 2026-11-30: até
+# então ele se desligava sozinho abaixo de três praças disponíveis e a lista
+# voltava a cobrir a UF, o que trocava a pergunta do leitor sem que ele pedisse
+# — quem perguntou da vizinhança de uma cidade pequena recebia a capital. Raio
+# curto ou vazio é resposta, e vai declarado — ver `alternativas.py`.
 RAIO_PRACAS_KM = 150.0
 
 # Por que cada categoria traz gente para a calçada. É rótulo descritivo do
@@ -541,6 +544,50 @@ def area_de_venda(potencial, receita_por_m2):
         return "—", "depende de uma referência de faturamento por m² que o analista informe; sem ela não há estimativa honesta"
     m2 = potencial / receita_por_m2
     return f"{num(m2, 0)} m²", f"potencial ÷ {brl(receita_por_m2)}/m² informado"
+
+
+def bloco_recorte_e_corte(alt: dict) -> str:
+    """Declara o recorte e o corte do --limite, nos tres formatos.
+
+    Duas coisas que o documento nao dizia e passou a dizer em 2026-11-30:
+
+    1. o raio pedido e SEMPRE respeitado. Ate entao ele se desligava sozinho
+       abaixo de tres pracas disponiveis e a lista voltava a cobrir a UF, com a
+       troca escondida num paragrafo que dizia "nao ha praca com mercado
+       relevante" — frase que afirma sobre a regiao o que era efeito de um
+       parametro;
+    2. quantas linhas o --limite deixou de fora. Tirado o piso de receita, o
+       limite virou o maior filtro da lista, e corte que o leitor nao ve e
+       corte que ele nao pode discutir.
+    """
+    prox = (alt or {}).get("_proximidade") or {}
+    corte = (alt or {}).get("_corte_do_limite") or {}
+    som = (alt or {}).get("_so_municipio") or {}
+    partes = []
+    if som.get("codigo_ibge"):
+        partes.append(
+            "<p class='vazio'><b>O recorte é somente este município.</b> A distância sai "
+            "0 km em todas as linhas porque é a distância da cidade até ela mesma, não do "
+            "bairro ao centro — e a lista não cai para a UF quando fica curta.</p>"
+        )
+    elif prox.get("raio_km_pedido"):
+        partes.append(
+            f"<p class='vazio'><b>A lista está limitada a {num(prox.get('raio_km_pedido'))} km "
+            "deste endereço</b>, medidos até o centro aproximado de cada município — premissa "
+            "desta análise, não regra da casa. O raio é respeitado sempre: lista curta ou "
+            "vazia é a resposta, e não vira a lista da UF inteira sem aviso.</p>"
+        )
+    if prox.get("_se_vazio"):
+        partes.append(f"<p class='vazio'><b>{e(prox['_se_vazio'])}</b></p>")
+    if corte.get("linhas_omitidas"):
+        partes.append(
+            f"<p class='vazio'><b>Esta tabela mostra {num(corte.get('linhas_mostradas'))} das "
+            f"{num(corte.get('linhas_no_recorte'))} praças do recorte</b>, as mais próximas — "
+            f"{num(corte.get('linhas_omitidas'))} ficaram de fora por limite de página. As "
+            "omitidas não foram julgadas piores: a ordem é por distância, que não mede "
+            "qualidade de praça.</p>"
+        )
+    return "".join(partes)
 
 
 def bloco_implantacao(implant: dict) -> str:
@@ -1634,10 +1681,23 @@ def construir(cfg: dict, zon: dict | None = None) -> str:
         linhas = []
         for c in melhores:
             vaga = c.get("zoneamento", "")
-            cor_vaga = "#0f7b45" if "COM VAGA" in vaga else ("#b4503c" if "SEM VAGA" in vaga else "#6c6878")
+            # Cor e marcador saem do BOOLEANO apurado, nunca do texto. Ate
+            # 2026-11-30 a cor vinha de `"COM VAGA" in vaga`, e as strings reais
+            # sao "cabe grupo novo", "sem vaga" e "sem teto": nenhuma casava, e
+            # toda praca saia na cor neutra. Defeito silencioso — a coluna
+            # existia e nao marcava nada.
+            disp = c.get("disponivel_para_grupo_novo")
+            cor_vaga = "#0f7b45" if disp else ("#b4503c" if disp is False else "#6c6878")
+            # Praca barrada APARECE, marcada. Suprimi-la escondia o que a linha
+            # tem de mais acionavel: que a vaga esta ocupada, e por quantos
+            # grupos. A marca e texto, nao so cor — a cor some na impressao.
+            marca = ("<div class='nota' style='color:#b4503c'><b>Vaga ocupada</b> — "
+                     "esta praça entra na lista marcada, não é removida</div>"
+                     if disp is False else "")
             linhas.append(
                 f"<tr><td><b>{e(c['municipio'])}/{e(c['uf'])}"
                 f"{' — ' + e(c['localidade']) if c.get('localidade') else ''}</b>"
+                f"{marca}"
                 f"<div class='nota'>{e(c.get('motivo', ''))}</div></td>"
                 # Escala por extenso: "R$ 133,1 milhões" não se confunde com
                 # "133,1 mil" na leitura rápida de uma tabela.
@@ -1672,20 +1732,7 @@ def construir(cfg: dict, zon: dict | None = None) -> str:
             "abertura. Mercado grande sem a rede dentro pode ser praça aberta ou praça já "
             "testada e perdida — crescimento Farmarcas negativo é o segundo caso. "
             "UTC não é raio nem bairro: serve para escolher a praça, não o ponto.</p>"
-            + (
-                f"<p class='vazio'><b>A lista está limitada a "
-                f"{num((alt.get('_proximidade') or {}).get('raio_km_pedido'))} km deste "
-                "endereço</b>, medidos até o centro aproximado de cada município — premissa "
-                "desta análise, não regra da casa. Sem esse limite a lista devolveria as "
-                "maiores praças da UF para qualquer ponto do estado.</p>"
-                if (alt.get("_proximidade") or {}).get("raio_aplicado")
-                else f"<p class='vazio'><b>Não há praça com mercado relevante a menos de "
-                f"{num((alt.get('_proximidade') or {}).get('raio_km_pedido'))} km deste "
-                "endereço</b>, então a lista volta a cobrir a UF inteira e a distância de cada "
-                "uma vai declarada na própria linha.</p>"
-                if (alt.get("_proximidade") or {}).get("raio_km_pedido")
-                else ""
-            )
+            + bloco_recorte_e_corte(alt)
             + ("<p class='vazio'>Preço médio em branco quando o nome do município aparece "
                "abreviado na base de preço e o casamento por nome falha — é ausência da "
                "chave, não do dado. Atinge sobretudo as capitais.</p>"
@@ -2372,6 +2419,9 @@ def bloco_onde_mais_olhar(alt: dict, cfg: dict, contexto: str = "impedimento") -
 
     corpo = "".join(
         f"<tr><td><b>{e(m.get('municipio'))}/{e(m.get('uf'))}</b>"
+        + ("<div class=\"nota\" style=\"color:#b4503c\"><b>Vaga ocupada</b> — entra na "
+           "lista marcada, não é removida</div>"
+           if m.get("disponivel_para_grupo_novo") is False else "")
         + f"<div class=\"nota\">{e(m.get('localidade') or 'município inteiro')}</div>"
         + f"</td><td>{(num(round(m['distancia_km']), 0, ' km')) if m.get('distancia_km') is not None else '—'}</td>"
         + f"<td>{e(m.get('escala_mercado_nao_atendido'))}{_presenca(m)}</td>"
@@ -2394,7 +2444,10 @@ def bloco_onde_mais_olhar(alt: dict, cfg: dict, contexto: str = "impedimento") -
     nota_piso = (
         f"Praça com mercado abaixo de {brl(piso)} não entra na lista — piso desta busca, "
         "premissa e não regra da casa."
-        if piso else ""
+        if piso else
+        "<b>Não há piso de receita nesta lista:</b> praça pequena aparece como qualquer "
+        "outra. Até 2026-11-30 um piso de R$ 5 milhões cortava a maioria dos municípios "
+        "pequenos antes de qualquer análise, e o documento não dizia que ele existia."
     )
     prox = (alt or {}).get("_proximidade") or {}
     if prox.get("raio_aplicado"):
@@ -2403,15 +2456,15 @@ def bloco_onde_mais_olhar(alt: dict, cfg: dict, contexto: str = "impedimento") -
             f"analisado</b>, medidos até o centro aproximado de cada município. Esse raio é "
             f"premissa desta análise, não regra da casa: nenhuma fonte diz a que distância um "
             f"empresário aceita operar. Sem ele, a lista devolveria as maiores praças da UF "
-            f"para qualquer ponto do estado."
+            f"para qualquer ponto do estado. O raio é respeitado sempre: lista curta é a "
+            f"resposta, não um motivo para alargar a busca sem avisar."
         )
     elif prox.get("raio_km_pedido"):
         nota_raio = (
-            f"<b>Não há praça disponível a menos de {num(prox.get('raio_km_pedido'))} km deste "
-            f"endereço</b> — foram encontradas {num(prox.get('pracas_disponiveis_dentro_do_raio'))}. "
-            f"Isso é achado, não falha da busca: significa que o caminho mais próximo exige "
-            f"mudar de região. A lista abaixo volta a cobrir a UF inteira, com a distância de "
-            f"cada praça declarada para que a decisão seja consciente."
+            f"<b>Nenhuma praça do acervo cai dentro de {num(prox.get('raio_km_pedido'))} km "
+            f"deste endereço.</b> Isso é achado, não falha da busca — e a lista <b>não</b> "
+            f"volta a cobrir a UF por conta própria: trocar o recorte é decisão de quem "
+            f"pergunta, não do relatório."
         )
     else:
         nota_raio = (
@@ -2419,11 +2472,12 @@ def bloco_onde_mais_olhar(alt: dict, cfg: dict, contexto: str = "impedimento") -
             "longe do endereço analisado."
         )
     if contexto == "prospeccao":
-        titulo = "Praças a conferir — onde a regra não barra a entrada"
+        titulo = "Praças a conferir — e a situação de zoneamento de cada uma"
         abertura = (
             "<b>Isto é lista de onde vale rodar um dossiê, não recomendação de abertura.</b> "
             "Nenhuma destas praças foi analisada: o que foi apurado é que a regra de "
-            "expansão não barra a entrada de um grupo novo nelas, e quanto mercado "
+            "expansão barra ou não a entrada de um grupo novo em cada uma — praça com a "
+            "vaga ocupada aparece marcada, não some —, e quanto mercado "
             "farmacêutico circula ali hoje sem passar pela rede. Mercado grande sem nós "
             "pode ser oportunidade ou praça já testada e perdida, e <b>esta apuração não "
             "separa os dois</b>: sob o mercado de cada linha vem quantas lojas a rede já tem "
@@ -2434,14 +2488,15 @@ def bloco_onde_mais_olhar(alt: dict, cfg: dict, contexto: str = "impedimento") -
             f"dizendo \"município inteiro\", quando a unidade cobre a cidade toda. {nota_modelo} {nota_piso}"
         )
     else:
-        titulo = "Onde mais olhar — praças onde a regra não barra"
+        titulo = "Onde mais olhar — praças da região e a situação de cada uma"
         abertura = (
             "<b>Isto não é análise de mercado deste ponto.</b> Levantar renda, "
             "concorrência e potencial do endereço reprovado sugeriria que há número a "
             "negociar ali, e não há — o que existe para resolver é decisão de quem é dono "
             "da regra. A lista abaixo não afirma nada sobre o endereço pedido: são praças "
-            "da mesma UF onde a entrada de um grupo novo <b>cabe no teto</b>, ordenadas "
-            "pelo mercado que hoje circula sem passar pela rede. Cada linha é uma unidade "
+            "da região, cada uma dizendo se a entrada de um grupo novo <b>cabe no teto</b> "
+            "ou não, ordenadas <b>pela distância até este endereço</b> — que é a geometria "
+            "do pedido, e não uma ordem de qualidade. Cada linha é uma unidade "
             "de mercado, por isso a mesma cidade pode aparecer mais de uma vez, sempre "
             "nomeando a localidade — ou dizendo \"município inteiro\", quando a unidade "
             f"cobre a cidade toda. {nota_modelo} {nota_piso}"
@@ -2452,6 +2507,7 @@ def bloco_onde_mais_olhar(alt: dict, cfg: dict, contexto: str = "impedimento") -
   <p class="explica">{nota_raio}</p>
   <table><thead><tr><th>Praça</th><th>Distância</th><th>Mercado não atendido</th>
   <th>Grupos / teto</th><th>Cresc.</th></tr></thead><tbody>{corpo}</tbody></table>
+  {bloco_recorte_e_corte(alt)}
   <p class="vazio"><b>Como a disponibilidade é apurada.</b> {e(str(disp.get("_regra") or "").rstrip(". "))}.
   O grupo sai do {e(str(disp.get("_apuracao_do_grupo") or "").lstrip(". "))} Esta lista escolhe
   a <b>praça</b>, não o ponto: cada uma ainda precisa do seu próprio dossiê.</p>
@@ -2480,14 +2536,16 @@ def construir_impedimento(cfg: dict, zon: dict) -> str:
     # sobre o endereco reprovado: ranqueia pracas da UF onde a regra nao barra.
     alt = rodar(
         "alternativas.py", "--uf", cfg["uf"], "--excluir-municipio", cfg["codigo_ibge"],
-        # Limite 15, nao 6. A ordenacao e por mercado ABSOLUTO nao atendido, entao
-        # as primeiras linhas de qualquer UF sao sempre a capital: com 6, todo
-        # relatorio de impedimento de MG devolvia Belo Horizonte, Juiz de Fora e
-        # Montes Claros, independentemente de onde o solicitante opera. Quem recebeu
-        # um "nao" precisa de caminho, e caminho que ignora a regiao dele nao e
-        # caminho. Alargar a janela nao corrige o vies da ordenacao — so reduz o
-        # estrago dele ate existir um criterio de proximidade.
-        "--so-disponiveis", "--limite", 15,
+        # Limite 15, nao 6, e a janela larga continua fazendo sentido por outro
+        # motivo: quem recebeu um "nao" precisa de caminho, e caminho curto
+        # demais nao e caminho. O vies que a janela compensava — ordenacao por
+        # mercado ABSOLUTO, que punha a capital nas primeiras linhas de qualquer
+        # UF — acabou em 2026-11-30: a ordem e por distancia ate o endereco.
+        #
+        # Sem --so-disponiveis desde a mesma data: praca barrada APARECE,
+        # marcada. Para quem acabou de ser barrado, saber que a praca vizinha
+        # tambem esta com a vaga ocupada e informacao, nao ruido.
+        "--limite", 15,
         "--perto-de", f"{cfg['lat']},{cfg['lng']}", "--raio-km", RAIO_PRACAS_KM,
         *(("--modelo", cfg["modelo"]) if cfg.get("modelo") else ()),
     )
@@ -2748,7 +2806,6 @@ def construir_prospeccao(cfg: dict) -> str:
     alt = rodar(
         "alternativas.py", "--uf", cfg["uf"], "--limite", 12,
         "--perto-de", f"{cfg['lat']},{cfg['lng']}", *recorte,
-        "--so-disponiveis",
         # Único formato que pede o perfil por cidade, e continua sendo UMA
         # chamada de script — é o invariante deste relatório, e o painel não o
         # quebra: ele vem na mesma saída, entra na apuração gravada e tem

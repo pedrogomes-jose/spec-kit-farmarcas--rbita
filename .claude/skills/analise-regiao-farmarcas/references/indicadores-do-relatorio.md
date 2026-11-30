@@ -307,9 +307,21 @@ não medida**, e o relatório diz isso onde a coluna aparece.
 
 ## Bloco: Onde mais olhar — `alternativas.py`
 
-Praças da mesma UF ordenadas por **mercado não atendido** (receita da UTC menos
-a receita Farmarcas), com share, crescimento, lojas ativas e o veredito de
-zoneamento resolvido pelo Censo.
+Praças da região ordenadas por **distância até a âncora**, com mercado não
+atendido (receita da UTC menos a receita Farmarcas), share, crescimento, lojas
+ativas e o veredito de zoneamento resolvido pelo Censo.
+
+**A ordem mudou em 2026-11-30, por decisão do analista de Expansão.** Era por
+mercado não atendido. O número é quantidade medida e continua na tabela, mas
+como *ordem* ele decidia quem aparece — o `--limite` corta 6 de 173 linhas — e
+mercado absoluto põe a cidade maior sempre no topo. Distância é a geometria do
+próprio pedido e não afirma nada sobre a praça ser boa ou ruim.
+
+Três mudanças da mesma data acompanham: **não há piso de receita** (o default
+de R$ 5 milhões cortava 97,6% dos municípios de até 5 mil habitantes antes de
+qualquer análise), **praça barrada aparece marcada** em vez de sumir, e **o
+raio é respeitado sempre** — não cai mais para a UF quando devolve poucas
+praças. O bloco declara quantas praças do recorte ficaram de fora pelo limite.
 
 **Cada linha é uma UTC, e diz qual localidade é.** Município grande tem várias
 — Natal tem onze, Mossoró duas —, então a mesma cidade aparece mais de uma vez.

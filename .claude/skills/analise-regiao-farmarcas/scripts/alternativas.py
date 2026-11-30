@@ -502,16 +502,58 @@ def apurar_zoneamento(c: dict, modelo) -> None:
     c["disponivel_para_grupo_novo"] = disp
 
 
+def ordenar_candidatos(lista: list, criterio: str) -> list:
+    """Ordem de saida da lista. NUNCA por qualidade.
+
+    Ate 2026-11-30 a ordem era por mercado nao atendido. Era quantidade
+    medida — nao uma nota —, mas com o --limite cortando 6 de 173 linhas ela
+    decidia QUEM aparece, e mercado absoluto devolve sempre a cidade maior.
+    Decisao do analista de Expansao em 2026-11-30: a ordem passa a ser a
+    DISTANCIA ate a ancora, que e a geometria do proprio pedido e nao afirma
+    nada sobre a praca ser boa ou ruim.
+
+    O empate tambem nao se desfaz por mercado: desfeito assim, a ordenacao
+    por qualidade voltava pela porta dos fundos toda vez que duas pracas
+    ficassem a mesma distancia — que e o caso de TODAS as UTCs da mesma
+    cidade, porque a distancia aqui e de centroide de municipio a centroide
+    de municipio. Desfaz-se pelo nome.
+    """
+    if criterio == "distancia":
+        lista.sort(key=lambda c: (c.get("distancia_km") is None,
+                                  c.get("distancia_km") or 0.0,
+                                  c["praca"]))
+    elif criterio == "mercado":
+        lista.sort(key=lambda c: -c["mercado_nao_atendido_R$"])
+    else:
+        lista.sort(key=lambda c: c["praca"])
+    return lista
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--uf", help="limita a uma UF (recomendado)")
     ap.add_argument("--excluir-municipio", help="código IBGE a tirar da lista")
     ap.add_argument("--limite", type=int, default=12)
-    ap.add_argument("--min-receita", type=float, default=5_000_000.0)
+    # SEM PISO por padrao, desde 2026-11-30 (decisao do analista de Expansao).
+    # Ate entao o default era R$ 5.000.000 de receita de mercado da UTC, e ele
+    # nao era um filtro de ruido: era um corte de porte. Medido sobre os 5.249
+    # municipios com UTC medida no dump, a passagem pelo piso ia de 2,4% dos
+    # municipios de ate 5 mil habitantes a 100% dos acima de 200 mil. O efeito
+    # pratico era a ferramenta decidir sozinha que cidade pequena nao e praca —
+    # e o motivo de um empresario querer uma praca pequena (ele e de la, tem
+    # imovel, conhece a cidade) nao esta em base nenhuma. Baldim/MG, 7.574
+    # habitantes, tinha UTC no acervo com R$ 1.844.407 e saia como "0 unidades
+    # territoriais". Continua sendo parametro: quem quiser um piso, informa.
+    ap.add_argument("--min-receita", type=float, default=0.0)
     ap.add_argument("--modelo", choices=["popular", "convencional"],
                     help="modelo pretendido; decide a faixa 60-120 mil, onde o 2o grupo tem de ser popular")
+    # NAO e mais passado por nenhum dos tres relatorios, desde 2026-11-30.
+    # Praca barrada passa a APARECER na lista, marcada como indisponivel e com
+    # o motivo: a vaga ocupada e informacao acionavel, e suprimir a linha
+    # escondia justamente o que o analista precisa saber. Continua aqui para
+    # quem quiser a lista so com as livres.
     ap.add_argument("--so-disponiveis", action="store_true",
-                    help="devolve apenas pracas onde cabe um grupo novo pela regra vigente")
+                    help="opt-in: devolve apenas pracas onde cabe um grupo novo (os relatorios NAO usam)")
     # Sem ancora geografica a lista e funcao da UF, nao do pedido: medido em
     # 2026-11-05, Pouso Alegre e Ipatinga (mesma UF, 390 km entre si) recebiam
     # listas IDENTICAS, 15 de 15 pracas iguais, nenhuma a menos de 150 km de
@@ -527,8 +569,9 @@ def main() -> int:
     # recorte por cidade e por codigo IBGE, e e exclusivo com --raio-km.
     ap.add_argument("--so-municipio", metavar="CODIGO_IBGE",
                     help="mantem apenas as pracas deste municipio; nao cai para a UF quando o resultado e curto")
-    ap.add_argument("--ordenar", choices=["mercado", "distancia"], default="mercado",
-                    help="criterio de ordenacao; distancia exige --perto-de")
+    ap.add_argument("--ordenar", choices=["mercado", "distancia", "alfabetica"], default=None,
+                    help="criterio de ordenacao; o padrao e distancia quando ha --perto-de, "
+                         "senao alfabetica. `mercado` existe mas nenhum relatorio o pede")
     # Opt-in, e nao sempre, porque `alternativas.py` e chamado por tres
     # formatos de relatorio e so a prospeccao imprime o painel. Bloco que o
     # script devolve e o gerador nao imprime e divida — ver
@@ -628,6 +671,7 @@ def main() -> int:
     precos = preco_por_municipio(args.uf.strip().upper()) if args.uf else {}
 
     candidatos = []
+    utcs_no_acervo = {}
     for linha in B.ler("mat_anterior_x_atual_utc_crescimento"):
         uid = (linha.get("utc_id_varejo") or "").strip()
         meta = utc_para_mun.get(uid)
@@ -640,6 +684,15 @@ def main() -> int:
 
         total = B.num(linha.get("receita_atual_total")) or 0.0
         nosso = B.num(linha.get("receita_atual_farmarcas")) or 0.0
+        # Contagem ANTES do piso, de proposito. O campo
+        # `utcs_do_municipio_no_acervo` era calculado DEPOIS dele e por isso
+        # dizia 0 onde havia UTC medida: Baldim/MG saiu "0 unidades
+        # territoriais no acervo" tendo uma, com R$ 1.844.407 de receita. Nome
+        # de campo que afirma cobertura tem de medir cobertura — e a leitura
+        # errada que ele induz (a base nao alcanca a cidade) e o contrario da
+        # verdadeira (a cidade foi cortada por um parametro).
+        _cod_mun = meta["codigo_ibge"]
+        utcs_no_acervo[_cod_mun] = utcs_no_acervo.get(_cod_mun, 0) + 1
         if total < args.min_receita:
             continue
 
@@ -783,6 +836,11 @@ def main() -> int:
             if c.get("motivo"):
                 c["motivo"] = f"a {c['distancia_km']:.0f} km do ponto pedido; " + c["motivo"]
 
+    criterio_ordem = args.ordenar or ("distancia" if ancora else "alfabetica")
+    if criterio_ordem == "distancia" and not ancora:
+        print("ERRO: --ordenar distancia exige --perto-de", file=sys.stderr)
+        return 2
+
     # --- so esta cidade
     # Sem queda para a UF: aqui o pedido NAO e "pracas perto", e sim "pracas
     # nesta cidade". Lista vazia e resposta — significa que nenhuma regiao do
@@ -792,27 +850,32 @@ def main() -> int:
     if args.so_municipio:
         cod = args.so_municipio.strip()
         dentro_cidade = [c for c in candidatos if c["codigo_ibge"] == cod]
-        for c in sorted(dentro_cidade, key=lambda x: -x["mercado_nao_atendido_R$"])[:LIMITE_APURACAO_NO_RAIO]:
+        for c in ordenar_candidatos(list(dentro_cidade), criterio_ordem)[:LIMITE_APURACAO_NO_RAIO]:
             apurar_zoneamento(c, args.modelo)
         uteis_cidade = ([c for c in dentro_cidade if c["disponivel_para_grupo_novo"]]
                         if args.so_disponiveis else dentro_cidade)
         so_municipio = {
             "codigo_ibge": cod,
             "municipio": (dentro_cidade[0]["municipio"] if dentro_cidade else None),
-            "utcs_do_municipio_no_acervo": len(dentro_cidade),
+            "utcs_do_municipio_no_acervo": utcs_no_acervo.get(cod, 0),
+            "utcs_acima_do_piso_de_receita": len(dentro_cidade),
             "pracas_que_sobram": len(uteis_cidade),
             "_sem_queda_para_a_uf": True,
             "_se_vazio": None if uteis_cidade else (
-                "nenhuma regiao deste municipio sobrou: ou nenhuma alcanca o piso de "
-                f"R$ {args.min_receita:,.0f}".replace(",", ".")
-                + " de receita de mercado, ou a regra de zoneamento nao deixa entrar grupo "
-                "novo em nenhuma delas. A lista vazia E o achado — o caminho e o dossie de "
-                "um ponto da cidade, que roda o gate sobre um endereco"
+                "este municipio nao tem nenhuma unidade territorial no acervo de receita "
+                "medida — a camada nao o alcanca, e isso NAO e o mesmo que ausencia de "
+                "mercado nele"
+                if not utcs_no_acervo.get(cod) else
+                "o municipio tem unidade territorial medida, mas nenhuma sobrou ao filtro "
+                f"de receita minima (R$ {args.min_receita:,.0f})".replace(",", ".")
+                + ". A lista vazia E o achado — e, sem piso informado, ela nao acontece "
+                "por porte da cidade"
             ),
         }
         candidatos = dentro_cidade
 
     disponiveis_no_raio = None
+    indisponiveis_no_raio = None
     if args.raio_km:
         dentro = [c for c in candidatos if c.get("distancia_km") is not None
                   and c["distancia_km"] <= args.raio_km]
@@ -823,14 +886,15 @@ def main() -> int:
         # ordenada por mercado absoluto e sempre a capital. Medido: com o cache
         # local vazio, a busca a partir de Pouso Alegre devolvia Belo Horizonte,
         # Juiz de Fora e Montes Claros.
-        for c in sorted(dentro, key=lambda x: -x["mercado_nao_atendido_R$"])[:LIMITE_APURACAO_NO_RAIO]:
+        for c in ordenar_candidatos(list(dentro), criterio_ordem)[:LIMITE_APURACAO_NO_RAIO]:
             apurar_zoneamento(c, args.modelo)
         # Contar o que SOBREVIVE ao filtro de disponibilidade, nao o que cai no
         # raio: medido em Araputanga/MT, havia 10 pracas a menos de 150 km e
         # NENHUMA disponivel — o raio era aplicado, a disponibilidade esvaziava
         # a lista depois, e o relatorio saia com tabela vazia e sem explicacao.
-        uteis = [c for c in dentro if c["disponivel_para_grupo_novo"]] if args.so_disponiveis else dentro
-        disponiveis_no_raio = len(uteis)
+        disponiveis_no_raio = len([c for c in dentro if c["disponivel_para_grupo_novo"]])
+        indisponiveis_no_raio = len([c for c in dentro
+                                     if c["disponivel_para_grupo_novo"] is False])
         # Raio que nao devolve nada e pior que raio nenhum: o leitor fica sem
         # caminho e sem saber por que. Cai para a lista inteira e DECLARA.
         #
@@ -839,19 +903,20 @@ def main() -> int:
         # indisponivel. O desvio erra para o lado de MOSTRAR MAIS pracas, nunca
         # de esconder — sem o raio a lista fica maior e _proximidade declara que
         # ele nao foi aplicado — e se corrige entre rodadas pelo cache.
-        raio_aplicado = disponiveis_no_raio >= 3
-        if raio_aplicado:
-            candidatos = dentro
+        # SEM QUEDA PARA A UF, desde 2026-11-30 (decisao do analista).
+        # Ate entao o raio se desligava sozinho quando sobravam menos de tres
+        # pracas disponiveis, e a lista voltava a cobrir a UF inteira sem que
+        # ninguem pedisse: quem perguntou da vizinhanca de uma cidade pequena
+        # recebia a capital, com a troca declarada num campo que o relatorio
+        # nao destacava. Raio curto ou vazio E a resposta — trocar de recorte
+        # e decisao de quem pergunta, nao do script.
+        candidatos = dentro
+        raio_aplicado = True
     else:
         raio_aplicado = False
 
-    if args.ordenar == "distancia":
-        # None por ultimo: praca sem centroide nao e praca perto.
-        candidatos.sort(key=lambda c: (c.get("distancia_km") is None,
-                                       c.get("distancia_km") or 0.0,
-                                       -c["mercado_nao_atendido_R$"]))
-    else:
-        candidatos.sort(key=lambda c: -c["mercado_nao_atendido_R$"])
+    # None por ultimo: praca sem centroide nao e praca perto.
+    candidatos = ordenar_candidatos(candidatos, criterio_ordem)
 
     # Só os finalistas puxam o Censo da API — é uma chamada por município, e
     # sem ela a coluna de zoneamento fica inconclusiva justamente onde importa.
@@ -863,6 +928,23 @@ def main() -> int:
         if args.so_disponiveis
         else candidatos[: args.limite]
     )
+    # O corte do --limite passa a ser DECLARADO, desde 2026-11-30. Tirado o
+    # piso de receita, o limite virou o maior filtro da lista: a 150 km de
+    # Baldim ha 173 pracas no recorte e o dossie de ponto mostra 6. Corte que
+    # o leitor nao ve e corte que ele nao pode discutir — foi o defeito do
+    # piso, e nao se repete aqui.
+    corte_do_limite = {
+        "limite": args.limite,
+        "linhas_no_recorte": len(candidatos),
+        "linhas_mostradas": len(melhores),
+        "linhas_omitidas": max(0, len(candidatos) - len(melhores)),
+        "criterio_do_corte": criterio_ordem,
+        "_leitura": (
+            "o recorte (raio ou municipio) e a pergunta; o limite e so quantas linhas "
+            "cabem na pagina. As omitidas nao foram julgadas piores — sairam pelo "
+            "criterio de ordenacao, que nao mede qualidade"
+        ),
+    }
 
     B.emitir(
         {
@@ -880,12 +962,26 @@ def main() -> int:
                 "_apuracao_do_grupo": "identificador de grupo econômico do cadastro de lojas. Até 2026-11-25 a contagem deduplicava pelo NOME do responsável, que quebra com grafia divergente — duas lojas do mesmo dono escritas de dois jeitos viravam dois grupos, e um grupo a mais barra um pedido que caberia. Loja ativa sem identificador preenchido conta como loja e não conta como grupo, e isso é declarado por praça",
                 "_modelo_informado": args.modelo or "não informado — a restrição da faixa 60 a 120 mil não foi aplicada",
                 "_filtro_aplicado": bool(args.so_disponiveis),
+                "_pracas_barradas_aparecem": (
+                    "nao — --so-disponiveis foi pedido e as barradas foram removidas"
+                    if args.so_disponiveis else
+                    "sim: praca onde nao cabe grupo novo sai na lista com "
+                    "disponivel_para_grupo_novo = false e o motivo em `zoneamento`. "
+                    "Desde 2026-11-30 os relatorios nao suprimem mais essas linhas"
+                ),
             },
+            "_corte_do_limite": corte_do_limite,
             "_ordenacao": (
-                "distância até o ponto pedido, pelo centroide do município; empate desfeito "
-                "pelo mercado não atendido"
-                if args.ordenar == "distancia"
-                else "mercado não atendido = receita total da UTC menos a receita Farmarcas"
+                {
+                    "distancia": "distância até a âncora, pelo centroide do município; "
+                                 "empate desfeito pelo nome da praça. NÃO é ordem de "
+                                 "qualidade: a primeira linha é a mais perto, não a melhor",
+                    "alfabetica": "alfabética pelo nome da praça — nenhuma ordem de "
+                                  "qualidade, nem geográfica",
+                    "mercado": "mercado não atendido = receita total da UTC menos a receita "
+                               "Farmarcas. É quantidade medida, não nota — e nenhum "
+                               "relatório pede este critério desde 2026-11-30",
+                }[criterio_ordem]
             ),
             "_so_municipio": so_municipio,
             "_proximidade": {
@@ -893,12 +989,20 @@ def main() -> int:
                 "raio_km_pedido": args.raio_km,
                 "raio_aplicado": raio_aplicado,
                 "pracas_disponiveis_dentro_do_raio": disponiveis_no_raio,
-                "_se_nao_aplicado": (
-                    None if raio_aplicado or not args.raio_km else
-                    f"só {disponiveis_no_raio} praça(s) disponível(is) dentro de "
-                    f"{args.raio_km:.0f} km — menos que o mínimo de 3 para a lista ter valor. "
-                    "O raio foi ignorado e a lista devolve a UF inteira; a distância de cada "
-                    "linha continua declarada, e o fato de não haver praça perto É o achado"
+                "pracas_indisponiveis_dentro_do_raio": indisponiveis_no_raio,
+                "_sem_queda_para_a_uf": (
+                    None if not args.raio_km else
+                    "o raio pedido é respeitado sempre. Até 2026-11-30 ele se desligava "
+                    "sozinho abaixo de 3 praças disponíveis e a lista voltava a cobrir a UF "
+                    "inteira; agora raio curto ou vazio é a resposta, e trocar de recorte é "
+                    "decisão de quem pergunta"
+                ),
+                "_se_vazio": (
+                    None if not args.raio_km or disponiveis_no_raio else
+                    f"nenhuma praça disponível para grupo novo dentro de {args.raio_km:.0f} km"
+                    + (f" — {indisponiveis_no_raio} praça(s) no raio estão com a vaga ocupada, "
+                       "e saem na lista marcadas" if indisponiveis_no_raio else
+                       ", e nenhuma praça do acervo cai neste raio")
                 ),
                 "pracas_sem_centroide": sem_centroide if ancora else None,
                 "_metodo": (
