@@ -31,7 +31,10 @@ Leia estas antes de qualquer outra coisa. Elas não cedem à conversa — a conv
   cita número cita número apurado **nesta sessão**.
 - **Nada é pontuado — mas cada número tem parecer.** A régua de viabilidade
   0–20 pertence ao produto e tem dono. Vale para o ponto e para a praça: a lista
-  de prospecção ordena por uma quantidade medida, não classifica. A conversa
+  de prospecção sai **ordenada por distância até a âncora**, que é a geometria do
+  pedido, e não classifica. Mercado não atendido continua na tabela, mas desde
+  2026-11-30 não ordena nada — como ordem ele decidia quem aparece, e mercado
+  absoluto põe a cidade maior sempre no topo. A conversa
   provoca e descreve — não emite veredito de viabilidade, não dá nota, não
   recomenda abrir, **não soma nem conta pareceres**. O que ela faz, por decisão
   do PM em 2026-11-27, é dizer **se cada número é bom ou ruim contra o seu
@@ -368,10 +371,43 @@ com números dentro. **Camada que é conjunto de números não vai em prosa.**
 | um ou dois números | **frase** — gráfico de duas barras é enfeite |
 | um número contra um limite (saturação, teto) | frase com a comparação junto |
 | um número contra um referente (percentil, município, UF, anel maior) | frase com a comparação **e o parecer**: "percentil 6 de renda — ruim, no terço de baixo do país" |
+| **vários números com percentil E parecer** (o painel de perfil por cidade) | **painel único**, por `show_widget` — valor, posição e parecer na mesma linha |
 
 **A tabela vai na resposta, nunca dentro do widget** — é o próprio guia da
 ferramenta que manda isso, e tabela em markdown já sai legível. O widget é para
 o gráfico.
+
+**A exceção, e ela tem uma razão só: o painel de perfil por cidade.** Ali cada
+indicador tem três coisas que se leem juntas — o valor, a posição no percentil
+e o **parecer** daquele número. Partir isso em tabela de markdown (que carrega
+valor e parecer) mais gráfico de barras (que carrega a posição) obriga o
+analista a ir e voltar na conversa para montar uma linha na cabeça. Medido em
+2026-11-30: o analista pediu que juntasse, e a razão dada foi exatamente essa.
+Então o painel sai **num widget só**, na forma da linha que o dossiê já usa e
+que ele aprovou:
+
+```
+<rótulo do indicador>  <valor>  mediana nacional <valor>
+[───────barra do percentil──┊──]        <chip do parecer>
+percentil N — <o porquê da direção, em meia linha>
+```
+
+Isso **não** reabre a porta para tabela no widget. O que entra ali é a barra
+posicional, que markdown não desenha, mais os campos que pertencem a ela. Três
+praças com receita e mercado continuam em tabela de markdown, como sempre.
+
+**E o painel junto exige as travas juntas**, porque onze chips empilhados
+convidam à varredura e **na conversa não há verificador nenhum** — a
+conferência mecânica lê o dossiê, não o widget:
+
+- **as dimensões ficam separadas**, com o nome de cada uma, e na ordem do
+  painel — nunca numa lista corrida;
+- **nenhuma linha de total, nenhuma contagem de "bons"**, nenhum "lidera em
+  três das quatro". É a composição proibida, escrita em desenho;
+- **a ordem nunca é por parecer nem por percentil.** Ordenar por parecer é
+  construir o ranking que a casa não tem;
+- **a cor é do parecer daquele indicador**, e o rótulo vai escrito ao lado —
+  cor sozinha vira placar.
 
 **A leitura continua ao lado do desenho.** O gráfico substitui o despejo de
 números, não a frase que diz o que aquilo significa — "ensinar a camada enquanto
@@ -447,9 +483,10 @@ a **âncora** e o **modelo**.
 
   No campo de escrita livre ele digita qualquer distância — diga isso no texto
   do cartão. **Raio grande responde outra pergunta:** de 80 km para cima a lista
-  vira a da região, e ordenar por mercado absoluto devolve sempre a cidade
-  maior. Medido em 2026-11-25: a 80 km de Amélia Rodrigues, sete das doze linhas
-  eram Salvador.
+  vira a da região. Medido em 2026-11-25, quando a ordem ainda era por mercado
+  absoluto: a 80 km de Amélia Rodrigues, sete das doze linhas eram Salvador.
+  Desde 2026-11-30 a ordem é por distância, o que ataca esse viés mas não o
+  elimina — raio grande continua trazendo praça que o empresário não opera.
 
 **"Só nesta cidade" não é raio pequeno, e o script trata separado.** A distância
 da lista vai de centroide de município a centroide de município, então **todas**
@@ -460,11 +497,13 @@ analista:
 
 - a coluna de distância sai **0 km em todas as linhas**, porque é a distância da
   cidade até ela mesma — não é a distância do bairro ao centro;
-- **lista curta ou vazia é a resposta**, e o script não cai para a UF inteira
-  como faz quando um raio devolve menos de três praças. Vazia significa que
-  nenhuma região da cidade alcança o piso de R$ 5 milhões de receita de mercado,
-  ou que a regra não deixa entrar grupo novo em nenhuma — e o caminho então é o
-  dossiê de um ponto da cidade, que roda o gate sobre um endereço.
+- **lista curta ou vazia é a resposta.** Desde 2026-11-30 isso vale para
+  qualquer recorte: nenhum deles cai para a UF, nem o raio. E vazia agora
+  significa uma coisa só — **o município não tem unidade territorial no acervo
+  de receita medida**, o que NÃO é o mesmo que ausência de mercado nele. Não há
+  mais piso de receita cortando praça pequena antes da análise, e praça barrada
+  pelo zoneamento aparece marcada em vez de sumir. Se vier vazia mesmo assim, o
+  caminho é o dossiê de um ponto da cidade, que roda o gate sobre um endereço.
 
 **Não pergunte perfil, empresário, responsável pelo GE nem bandeira.** Nenhum
 dos quatro muda uma linha desta lista: a vaga é sempre calculada para grupo
@@ -476,7 +515,7 @@ pede, e por isso não afirma nada sobre canibalização.
 python .claude/skills/analise-regiao-farmarcas/scripts/alternativas.py \
   --uf <UF> --perto-de <LAT>,<LNG> \
   <--raio-km 15 | --so-municipio CODIGO_IBGE> \
-  --modelo <popular|convencional> --so-disponiveis --limite 12 \
+  --modelo <popular|convencional> --limite 12 \
   --perfil-municipios
 ```
 
@@ -591,8 +630,18 @@ começa com `perfil_dos_municipios` confere-se pelo **par cidade + indicador**,
 não pelo número solto.
 
 **Travas desta fase:**
-- Ordenação é por mercado não atendido, que é quantidade medida. **Não vire
-  ranking de "melhor praça".**
+- **A ordem é por distância até a âncora**, não por mercado. A primeira linha é
+  a mais perto, nunca "a melhor" — e dizer que ela é a melhor é a régua que tem
+  dono. Mercado não atendido está na tabela e não ordena.
+- **Praça com a vaga ocupada aparece na lista, marcada.** Não some mais. Diga ao
+  analista que ela está lá e por que está barrada — é informação acionável, e
+  suprimi-la era esconder o que a linha tem de mais útil.
+- **A lista não tem piso de receita.** Praça pequena entra como qualquer outra.
+  Se o analista perguntar por que uma cidade de 7 mil habitantes aparece, a
+  resposta é que o acervo tem mercado medido nela — não que ela foi "aprovada".
+- **O corte do `--limite` é declarado**, e o documento diz quantas praças do
+  recorte ficaram de fora. Repita isso na conversa: a 150 km de uma âncora há
+  centenas de praças, e a tabela mostra a dúzia mais próxima.
 - **O painel de perfil por cidade dá parecer por número e não compõe.** Desde
   2026-11-27 cada indicador sai com Bom / Na média / Ruim, ou Ambíguo / Sem
   referência — diga-o na leitura, é ele que poupa o analista de saber se
@@ -871,7 +920,10 @@ não aparato de conferência.
 | "Ele deu a cidade, então dá para montar o dossiê dela" | sem endereço não há raio, e numa cidade grande a média entre bairro central e periferia não descreve nenhum dos dois; é mapeamento, e diga por quê |
 | "No mapeamento pergunto o perfil e a bandeira, para já adiantar" | nenhum dos dois muda uma linha da lista, e em 2026-11-25 as respostas vieram como "não tenho ainda" — perguntar ali é cobrar o que o pedido não tem |
 | "Li o número no contexto do município, posso citar na lista de praças" | a apuração da prospecção tem uma chamada só; número de outro script não tem procedência nela e a conferência reprova — use o que a linha da praça traz |
-| "A praça está no topo da lista, logo é a melhor" | a ordem é por mercado não atendido, que é uma quantidade medida, não uma nota |
+| "A praça está no topo da lista, logo é a melhor" | a ordem é por distância até a âncora: a primeira é a mais perto, e perto não é bom nem ruim |
+| "A lista voltou curta, abro o raio e sigo" | abrir o raio é decisão dele, não sua — o script parou de fazer isso sozinho em 2026-11-30 justamente porque trocava a pergunta do analista sem avisar |
+| "Essa praça está barrada, tiro da lista para não confundir" | ela aparece marcada desde 2026-11-30: que a vaga está ocupada, e por quantos grupos, é o que a linha tem de mais acionável |
+| "A cidade é pequena demais para entrar na lista" | não existe mais piso de receita, e o motivo de um empresário querer uma praça pequena não está em base nenhuma |
 | "A lente está com 2 itens, está bom" | lente rasa esconde o que decide; corte por tier até ~15 itens, não por cansaço |
 | "Ele não respondeu, mas dá para seguir" | é a falha medida em 2026-11-23: a skill avançou sem as respostas e entregou o dossiê do roteiro direto, cobrando o custo da conversa |
 | "Pergunto no meio do parágrafo, fica mais natural" | pergunta no meio da prosa não foi vista em teste; o lugar dela é o cartão de seletor |
@@ -880,6 +932,9 @@ não aparato de conferência.
 | "Ele pediu recomendação, digo qual praça vale mais a pena" | recomendar caminho de análise é ajuda; ordenar praça por qualidade é a régua que tem dono, e foi removida à mão de dois relatórios |
 | "Desenho o gráfico com a conta feita no JavaScript" | conta no widget é número do modelo com outra roupa, e a conferência não enxerga a conversa |
 | "São três números, faço um gráfico para ficar bonito" | gráfico de duas ou três barras é enfeite; três linhas comparáveis são tabela, um número é frase |
+| "O painel vai em tabela com o parecer, e o percentil num gráfico ao lado" | são as duas metades da mesma linha, e separá-las faz o analista ir e voltar na conversa para juntá-las — ele pediu o contrário em 2026-11-30 |
+| "O painel ficou melhor ordenado do maior percentil para o menor" | ordenar por percentil ou por parecer é montar o ranking que a casa não tem; a ordem é a do painel, por dimensão |
+| "Ponho só a cor do parecer, o rótulo polui" | cor sem rótulo vira placar, e placar se conta; o chip sai escrito |
 | "Pergunto ao analista por que a receita da rede caiu, ele deve saber" | quem sabe é o empresário; o analista responde "não sei", a fase trava e o fato some do documento — vai para `provocacoes_empresario` |
 | "Pergunta aberta sobre a concorrência rende conversa" | rende "não sei"; ou vira pergunta fechada que o analista responde, ou vai ao empresário |
 | "Guardo trinta provocações para o empresário, assim nada se perde" | lista longa vira questionário; alvo de 10 a 15, teto de 15 |
@@ -958,6 +1013,9 @@ Não dê a tarefa por encerrada enquanto todos estes não forem verdade:
       usado para ordenar praça
 - [ ] Camada com três ou mais linhas comparáveis foi mostrada em tabela ou
       gráfico, com a leitura ao lado
+- [ ] O painel de perfil por cidade saiu num widget só, com valor, percentil e
+      parecer na mesma linha — separado por dimensão, sem total, sem contagem
+      de "bons" e sem ordenar por parecer ou percentil
 - [ ] Nenhum número desenhado num gráfico veio de conta feita no widget
 - [ ] O resumo de fechamento foi gerado em `<arquivo>-resumo.html` e entregue
       renderizado, com `resumo_perguntas` preenchido no JSON — e, no dossiê de
