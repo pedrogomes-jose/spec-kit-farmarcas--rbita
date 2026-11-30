@@ -1,0 +1,54 @@
+{
+  "tipo": "prospeccao",
+  "referencia": "Lavras/MG",
+  "lat": -21.242921,
+  "lng": -44.99965,
+  "municipio": "Lavras",
+  "uf": "MG",
+  "codigo_ibge": "3138203",
+  "so_municipio": true,
+  "modelo": "popular",
+  "perfil": "novo",
+  "resumo": "No recorte do município de Lavras, o acervo tem uma única unidade territorial, que cobre a cidade inteira: R$ 201,1 milhões de mercado medido, nenhuma loja Farmarcas dentro e 2 vagas de grupo econômico abertas na contagem de zoneamento.",
+  "leitura": [
+    "O recorte desta lista foi o município de Lavras, por código IBGE, e não um raio. A consequência aparece na tabela: a coluna de distância sai 0,0 km, porque é a distância da cidade até ela mesma, medida de centroide de município a centroide de município. Ela não diz a que distância um bairro está do centro. O centroide usado é a farmácia real mais próxima da mediana das 44 farmácias cadastradas na cidade, com dispersão mediana de 1,0 km: aproximação para ordenar praças, nunca para medir distância entre dois endereços.",
+    "A lista tem uma linha só, e isso é o resultado, não uma falha de busca. O acervo registra 1 unidade territorial para Lavras, e ela cobre o município inteiro. Não há piso de receita cortando praça pequena antes da análise, e praça com a vaga ocupada apareceria aqui marcada em vez de sumir: a linha única significa que a cidade não é subdividida nesta camada, não que outras regiões foram reprovadas.",
+    "Na contagem de zoneamento, Lavras entra com 0 de 2 grupos econômicos e 2 vagas. Não há nenhuma loja Farmarcas no município e nenhum grupo econômico registrado no cadastro de lojas. O teto de 2 vem da faixa de população da cidade, e nessa faixa a regra exige que o segundo grupo entre com bandeira popular — exigência que ainda não incide, porque não há um primeiro. Vaga aqui é ausência de impedimento na contagem de grupos, não liberação: o gate de verdade roda sobre um endereço.",
+    "O mercado medido na praça é de R$ 201.063.721, e o mercado não atendido é exatamente o mesmo valor, porque a receita Farmarcas dentro da praça é zero. O mercado da cidade cresceu 13% entre os dois períodos da série, e o preço médio por unidade vendida está em R$ 28,19. A taxa de captura de 58,9% é indicador municipal, não da rede: diz quanto do potencial anual de consumo em drogarias da cidade passa pelo varejo que o painel do instituto mede. Captura baixa pode ser mercado não capturado ou cobertura fraca do painel naquela praça, e o acervo não separa os dois.",
+    "No painel municipal, que compara Lavras com os municípios do país e nunca com outras cidades de uma lista, a cidade aparece no percentil 96 em consumo em drogarias por habitante, com R$ 255,21 por ano contra a mediana nacional de R$ 135,02 — parecer Bom para esse indicador. No mesmo painel, o crescimento do mercado farmacêutico municipal fica no percentil 51, com 12,65% contra a mediana nacional de 12,47%, parecer Na média. São dimensões diferentes dizendo coisas diferentes, e somar as duas apagaria o contraste. Três indicadores saem Ambíguos por construção: domicílios nas classes A, B1 e B2 a 28,64%, porque concentração em D/E e concentração em A são as duas fragilidade e o que serve depende da bandeira; a captura a 58,90%, pela ressalva acima; e as farmácias credenciadas ao Farmácia Popular a 36,36%, que é perfil do parque instalado, não folga competitiva.",
+    "O que esta lista não responde, e nenhum recorte dela responderia, é onde dentro de Lavras. Com uma unidade territorial só, a pergunta sobre bairro ou endereço exige um ponto com coordenada, que roda o gate de zoneamento e a análise de concorrência num raio. O analista fechou o recorte em Lavras nesta sessão: a região em volta não foi apurada aqui."
+  ],
+  "fontes": [
+    {"titulo": "Percentis municipais do painel", "fonte": "camadas municipais do dump local das bases do Órbita, comparadas à distribuição nacional dos municípios de cada camada — de 5.249 a 5.571 municípios comparados, conforme o indicador"},
+    {"titulo": "Parecer por número", "fonte": "tabela de direção dos indicadores da casa, em scripts/_parecer.py — o rótulo sai da posição no percentil e da direção do indicador, nunca de faixa absoluta"},
+    {"titulo": "Centroide do município", "fonte": "mediana das coordenadas de farmácia da cidade na camada de concorrentes, encaixada na farmácia real mais próxima — aproximação declarada, não geometria oficial"}
+  ],
+  "nao_sabe": [
+    "Onde dentro de Lavras. O acervo tem 1 unidade territorial para o município, e ela cobre a cidade inteira, então nenhuma linha desta tabela distingue um bairro de outro. O que destravaria: um endereço com coordenada, que muda o pedido de mapeamento para dossiê de ponto e roda o gate de zoneamento, a concorrência num raio e o perfil da área.",
+    "A região em volta de Lavras. O recorte foi fechado no município por decisão do analista nesta sessão, então nenhuma praça vizinha foi apurada — nem para dizer que há, nem para dizer que não há. O que destravaria: rodar a mesma apuração com raio em quilômetros a partir da mesma âncora.",
+    "Quem está pedindo. Este mapeamento não tem solicitante declarado, e por isso a vaga foi calculada para um grupo econômico NOVO. Se quem pedir já operar em Lavras, a leitura da contagem de zoneamento é outra. O documento não afirma nada sobre canibalização, porque não sabe de quem seria.",
+    "Se os R$ 201,1 milhões são mercado nunca disputado ou praça já testada e perdida. A base é a carteira ATUAL da Farmarcas com histórico retroagido: associado que saiu não aparece como queda, some da série. O que destravaria: o histórico de entrada e saída de associado por praça, que não está neste acervo.",
+    "Se a captura de 58,9% mede mercado fora do alcance do varejo medido ou cobertura fraca do painel do instituto em Lavras. O acervo não separa as duas leituras, e por isso o indicador sai com parecer Ambíguo.",
+    "O quanto o dump envelheceu. Todos os números deste documento vêm do dump local das bases do Órbita com data de 2026-10-26. Ele é estático e não avisa quando desatualiza."
+  ],
+  "campo": [
+    "Confirmar no cadastro de lojas que não há nenhuma loja Farmarcas ativa em Lavras, por CNPJ e coordenada, e não por nome de bandeira. A contagem de 0 lojas e 0 grupos econômicos vem do cadastro; loja ativa sem identificador de grupo preenchido conta como loja e não conta como grupo, e isso mudaria a contagem do teto.",
+    "Levantar os geradores de fluxo e o parque concorrente no entorno do endereço, quando houver um. É etapa obrigatória do processo, posterior a este documento, e nenhuma camada aqui a substitui — o que ela trouxer muda a leitura da folga competitiva do município.",
+    "Rodar o gate de zoneamento sobre o endereço escolhido antes de qualquer análise de mercado do ponto. As 2 vagas desta tabela são contagem de grupos no município; a régua de distância mínima entre lojas só existe sobre uma coordenada e pode barrar um endereço dentro de uma cidade com vaga."
+  ],
+  "provocacoes_empresario": [],
+  "resumo_perguntas": [
+    {
+      "titulo": "Vale abrir o recorte para a região em volta de Lavras antes de fechar?",
+      "texto": "O recorte foi fechado no município, então nenhuma praça vizinha foi apurada. Se a resposta for sim, a lista deixa de ter uma linha e passa a ter as praças do raio, cada uma com a vaga de zoneamento marcada — inclusive as barradas, que aparecem com o motivo em vez de sumir."
+    },
+    {
+      "titulo": "Já existe um endereço candidato em Lavras?",
+      "texto": "Com uma unidade territorial só, este documento responde Lavras como praça e não onde dentro dela. Com um endereço e coordenada, o próximo passo deixa de ser mapeamento e vira dossiê de ponto, com gate de zoneamento, concorrência num raio e perfil da área."
+    },
+    {
+      "titulo": "Quem é o solicitante deste estudo?",
+      "texto": "A vaga foi calculada para um grupo econômico novo, porque o mapeamento não sabe quem pede. Se for empresário que já opera em Lavras, a contagem de 0 de 2 grupos se lê de outro jeito e a questão de canibalização passa a existir."
+    }
+  ]
+}

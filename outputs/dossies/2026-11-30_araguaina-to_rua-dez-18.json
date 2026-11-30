@@ -1,0 +1,237 @@
+{
+  "endereco": "R. Dez, 18 - Jardim Pedra Alta, Araguaína/TO, 77823-594",
+  "lat": -7.182791,
+  "lng": -48.219966,
+  "origem_da_coordenada": "informada pelo solicitante na abertura da análise, não geocodificada nesta sessão",
+  "raio_principal": 300,
+  "raio_amplo": 5000,
+  "codigo_ibge": "1702109",
+  "municipio": "Araguaína",
+  "uf": "TO",
+  "bandeira": "Ultra Popular",
+  "modelo": "popular",
+  "perfil": "novo",
+  "ge": "",
+  "receita_por_m2": null,
+  "resumo": "Esquina de avenida no Jardim Pedra Alta, em Araguaína, com três farmácias independentes a menos de 300 m, dez lojas do canal ABRAFARMA no anel de 5 km e a rede Farmarcas crescendo menos que o mercado da própria praça.",
+  "resumo_gate": "Zoneamento em alerta: na faixa de 120 a 200 mil habitantes o teto é de 3 grupos econômicos, a cidade tem 3 lojas de um único grupo e o pedido entra como grupo novo sem barrar — ficam o alerta de densidade de lojas e o alerta de alternância de bandeiras, porque as três lojas ativas já são da bandeira pretendida.",
+  "resumo_perguntas": [
+    {
+      "titulo": "Em que cidade está, de fato, a loja da rede a 1.832 m do ponto — e de que grupo econômico ela é?",
+      "texto": "O cadastro a registra em Palmas, com coordenada em Araguaína e endereço na mesma avenida do ponto, e por isso ela ficou fora da contagem de grupos que o gate aplicou. O grupo econômico dela não consta desta apuração. Se for um grupo que ainda não está na contagem, a folga do teto da faixa diminui; se for o mesmo grupo das outras três, não muda nada. O veredito continua não barrando nos dois casos — o que muda é a margem que vai à mesa de aprovação."
+    },
+    {
+      "titulo": "Por que a receita da rede em Araguaína cresceu 7% enquanto o mercado sem a rede cresceu 16%?",
+      "texto": "A base mede receita, não causa, e é a carteira atual com histórico retroagido — quem saiu some da série em vez de aparecer como queda. Com a causa nomeada, isso vira item de Dificuldades com o obstáculo concreto; sem ela, fica como lacuna, e o dossiê não diz se o problema é de praça, de operação ou de carteira."
+    },
+    {
+      "titulo": "Por que fechou a loja da rede que a camada de concorrentes localiza a 271 m, e o endereço está certo?",
+      "texto": "O cadastro não tem coordenada para ela, então o gate não avaliou a distância mínima nesse caso. Ela está desativada e não ocupa vaga, de modo que não barra — mas, se o endereço estiver certo, já houve ponto da rede nesta quadra, e a pergunta deixa de ser se o bairro comporta uma loja e passa a ser por que a anterior não ficou."
+    }
+  ],
+  "lentes": {
+    "Forças": {
+      "abertura": "O ponto é esquina de avenida no miolo mais denso e de maior renda de uma cidade que é polo regional, e a praça cresce.",
+      "itens": [
+        {
+          "titulo": "O ponto está em esquina, a 9,9 m do cruzamento da Avenida Cônego João Lima com a Rua 10",
+          "texto": "São duas faces de exposição e fluxo de duas vias, numa avenida — a via do ponto fica a 6 m. Os dois cruzamentos seguintes da Rua 10 estão a 71,1 m e 115,9 m.",
+          "fonte": "malha viária do OpenStreetMap"
+        },
+        {
+          "titulo": "O raio de 300 m tem 3.952,47 habitantes por km², contra 1.587,01 no anel de 5 km",
+          "texto": "São 1.112,71 moradores e 349,39 domicílios no círculo menor, com renda de R$ 1.517,96 por habitante contra R$ 1.287,48 no anel de 5 km, e renda domiciliar de R$ 2.692,38 contra R$ 2.203,18. A verticalização é de 2,85%: é bairro horizontal, de casa.",
+          "fonte": "camadas setoriais do acervo do Órbita sobre a malha de setores censitários do IBGE",
+          "parecer": {"indicador": "renda_por_habitante", "posicao": "acima", "referente": "anel de 5 km"}
+        },
+        {
+          "titulo": "Araguaína é polo de 25 municípios que somam 225.691 habitantes",
+          "texto": "É Capital Regional C, com forte poder de atração sobre a região e maior concentração de visitantes em horário comercial durante a semana; vincula-se à Capital Regional de Palmas e à Metrópole de Goiânia. A cidade é 97,24% urbana e cresce 1,09% ao ano, com 171.301 habitantes no Censo 2022.",
+          "fonte": "REGIC 2018 do IBGE e Censo 2022 do IBGE"
+        },
+        {
+          "titulo": "O preço médio por unidade no brick é de R$ 30,50, contra R$ 30,61 no Tocantins",
+          "texto": "Dentro do mesmo brick, os concorrentes vendem a R$ 31,86 por unidade e as lojas do Grupo Farmarcas a R$ 21,36.",
+          "fonte": "base de faturamento por brick da IQVIA",
+          "parecer": {"indicador": "preco_medio_brick", "posicao": "abaixo", "referente": "o Tocantins inteiro"}
+        },
+        {
+          "titulo": "O mercado farmacêutico da praça passou de R$ 235.975.987,01 para R$ 272.189.654,17",
+          "texto": "É crescimento de 15% entre os dois acumulados de 12 meses, numa cidade que tem uma única unidade territorial. A prescrição responde por 51% do mix e os medicamentos isentos de prescrição por 18%.",
+          "fonte": "base de crescimento por unidade territorial da IQVIA"
+        }
+      ]
+    },
+    "Fragilidades": {
+      "abertura": "O entorno imediato já está ocupado por farmácia independente, o anel de 5 km tem rede de outro porte, e a rede Farmarcas vem perdendo passo para o mercado da própria cidade.",
+      "itens": [
+        {
+          "titulo": "Três farmácias dentro de 300 m, a mais próxima a 270 m",
+          "texto": "São duas na Cônego João Lima, 1470, a 270 m, e uma na Cônego João Lima, 203, a 292 m — todas independentes, todas na mesma avenida do ponto. Pela régua de canal, a loja média do canal independente no Tocantins fatura R$ 47.772,91 por mês, e o entorno de 300 m movimenta R$ 1.719.824,76 ao ano.",
+          "fonte": "camada Concorrentes 2025 e receita por canal da IQVIA"
+        },
+        {
+          "titulo": "Dez lojas do canal ABRAFARMA dentro de 5 km",
+          "texto": "São 94 concorrentes no anel de 5 km: 73 independentes, 10 do canal ABRAFARMA, 5 de associações e franquias e 6 sem canal reconhecido. A loja média do canal ABRAFARMA no Tocantins fatura R$ 1.049.209,93 por mês, contra R$ 47.772,91 da loja média independente.",
+          "fonte": "camada Concorrentes 2025 e receita por canal da IQVIA"
+        },
+        {
+          "titulo": "A rede cresceu 7% na praça enquanto o mercado sem ela cresceu 16%",
+          "texto": "A receita Farmarcas na unidade territorial passou de R$ 23.601.521,12 para R$ 25.155.467,32. A participação da rede inferida da receita é de 9,24%, e a mesma camada registra a bandeira Ultra Popular com 9% do mercado da unidade territorial; o campo de participação medida vem zerado.",
+          "fonte": "base de crescimento por unidade territorial e base de participação por unidade territorial da IQVIA",
+          "parecer": {"indicador": "crescimento_farmarcas_vs_mercado", "posicao": "abaixo", "referente": "o crescimento do mercado sem a rede"}
+        },
+        {
+          "titulo": "A renda domiciliar per capita do município é de R$ 362,25, contra a mediana nacional de R$ 456,30",
+          "texto": "É o percentil 39 entre 5.565 municípios comparados. Os domicílios das classes D e E são 31,86% do total, e as classes A e B1 somadas não chegam a 7%.",
+          "fonte": "camada de renda média municipal e camada de classe econômica do acervo do Órbita",
+          "parecer": {"indicador": "renda_domiciliar_per_capita", "percentil": 39}
+        },
+        {
+          "titulo": "Quatorze das 32 farmácias com faixa preenchida no anel de 5 km caem na faixa mais baixa",
+          "texto": "A faixa mediana ocupada por essas 32 é a de R$ 126.120,99 por mês, e a mais alta ocupada entre elas é a de R$ 697.865,52. O dinheiro que circula no entorno é, em boa parte, de loja pequena — o que também significa que o concorrente típico do raio não tem escala de compra.",
+          "fonte": "camada Concorrentes 2025"
+        }
+      ]
+    },
+    "Oportunidades": {
+      "abertura": "Dois espaços estão em aberto aqui: o bairro em si, que a rede não ocupa, e o credenciamento ao programa público, que quase ninguém na cidade usa.",
+      "itens": [
+        {
+          "titulo": "O Jardim Pedra Alta não tem loja da rede, e o raio de 300 m em volta do ponto concentra R$ 1.824.460,85 de potencial de consumo em drogarias",
+          "texto": "As três lojas ativas da cidade ocupam o vetor central, e nenhuma delas fica no bairro do ponto. Abrir aqui é ocupar um bairro que a rede não ocupa, sobre uma demanda de escala de bairro: 49,4% dela em medicamentos e 50,6% em higiene, beleza e nutrição.",
+          "fonte": "cadastro de lojas da Farmarcas e camadas setoriais do acervo do Órbita"
+        },
+        {
+          "titulo": "O credenciamento ao Farmácia Popular é alavanca aberta: 4 das 138 farmácias da cidade o usam",
+          "texto": "São 2,90% do parque, e nenhuma loja da rede está entre as credenciadas, num município que gasta R$ 191.806.900 em medicamentos. Credenciar é ação da própria loja, disponível a partir do momento em que ela cumpre a exigência do programa, e aqui ela quase não disputa espaço: a maior parte do parque da cidade deixou esse canal de lado.",
+          "fonte": "camada do Farmácia Popular do acervo do Órbita"
+        }
+      ]
+    },
+    "Dificuldades": {
+      "abertura": "Dois alertas de zoneamento vão à mesa de aprovação com o pedido, e a sobreposição aqui é sempre com loja de outro associado.",
+      "itens": [
+        {
+          "titulo": "As três lojas ativas da cidade já são da bandeira pretendida, e a faixa prevê alternância",
+          "texto": "Na faixa de 120 a 200 mil habitantes a regra de expansão prevê alternância de bandeiras, e isso vai à mesa de aprovação junto com o pedido: a resposta não está em base nenhuma, está com quem aprova. Entrar com a quarta Ultra Popular da cidade é a conversa que precisa acontecer antes de o ponto andar.",
+          "fonte": "regras oficiais de zoneamento e expansão da Farmarcas"
+        },
+        {
+          "titulo": "Com o pedido, a cidade passa a ter 4 lojas Farmarcas para 2 grupos econômicos, num teto de 3 grupos",
+          "texto": "O teto da faixa conta grupos econômicos, e com o pedido são 2 para um teto de 3 — por isso é alerta e não impedimento. O que o alerta aponta é densidade de loja por habitante, e ele entra na mesa de aprovação com o pedido. O efeito é de quem chega por último: mais pontos da mesma rede dividem o mesmo mercado municipal, e a fatia da loja nova tem de ser conquistada das três já instaladas.",
+          "fonte": "regras oficiais de zoneamento e cadastro de lojas da Farmarcas"
+        },
+        {
+          "titulo": "Toda loja Farmarcas próxima é de outro associado, e a mais perto está a 1.217 m",
+          "texto": "O solicitante entra como grupo novo, então nenhuma sobreposição aqui é escolha estratégica dele: as três ativas respondem a um único grupo econômico, que não é o dele. É o conflito entre associados que a regra de expansão existe para evitar, e ele vai ter de ser arbitrado por alguém se a praça apertar.",
+          "fonte": "cadastro de lojas da Farmarcas"
+        }
+      ]
+    }
+  },
+  "nao_sabe": [
+    "Fluxo de passantes. Quantas pessoas passam pela calçada da Avenida Cônego João Lima não existe em base nenhuma — nem no acervo do Órbita, nem no produto, nem em fonte pública. Importa demais neste ponto porque ele é esquina de avenida, e é justamente o ponto de rua de avenida que o dossiê mais subestima: os moradores do raio de 300 m são 1.112,71, e quem compra numa esquina dessas em boa parte não mora ali. Destrava com contagem de passantes em campo, por faixa de horário e dia da semana.",
+    "Em que cidade está a loja da rede a 1.832 m do ponto, e de que grupo econômico ela é. O cadastro a registra em Palmas, bairro Plano Diretor Norte, mas com coordenada em Araguaína e endereço na mesma avenida do ponto — e, por estar cadastrada em outra cidade, ela ficou fora da contagem de grupos que o gate aplicou. O grupo econômico dela não consta desta apuração. Importa porque o teto da faixa é contado por grupo: se ela for de um grupo que ainda não está na contagem, a folga do teto é menor do que o veredito sugere; se for do mesmo grupo das outras três, nada muda. Destrava com a correção do endereço no cadastro de lojas e a leitura do identificador de grupo dela.",
+    "Por que fechou a loja da rede que a camada de concorrentes localiza a 271 m, e se o endereço do registro está certo. O cadastro não tem coordenada preenchida para ela, então a checagem de distância mínima não foi feita nesse caso. Importa porque, se o endereço estiver certo, já houve ponto da rede nesta quadra — e a pergunta deixa de ser se o bairro comporta uma loja e passa a ser por que a anterior não ficou. Destrava com o endereço geocodificado no cadastro e com o motivo do encerramento, que não está em base nenhuma.",
+    "Se a alternância de bandeiras é obrigatória nesta faixa de população. A página oficial de zoneamento prevê alternância para a faixa de 120 a 200 mil habitantes, mas não declara se ela barra ou apenas recomenda — e por isso o resultado sai como alerta, não como impedimento. Importa porque as três lojas ativas da cidade já são da bandeira pretendida, e é essa ambiguidade que vai ser arbitrada na mesa de aprovação. Destrava com o detalhamento da regra na própria página.",
+    "O que o credenciamento ao Farmácia Popular exige da loja e em que prazo. O acervo traz quantas farmácias da cidade estão credenciadas e quanto o município gasta em medicamentos, e nada sobre requisitos, documentação ou tempo de habilitação. Importa porque é a diferença entre o credenciamento ser diferencial desde a abertura ou só alguns meses depois. Destrava com a regra do programa junto ao Ministério da Saúde.",
+    "A unidade dos campos de renda das camadas setoriais. O acervo não declara se os valores são nominais do ano do censo ou corrigidos, e lê-los na moeda errada é erro de ordem de grandeza, não de alguns por cento. Importa porque a renda do raio é um dos dois números que sustentam a leitura do miolo de 300 m. Destrava com a apuração da unidade junto à origem da camada.",
+    "A defasagem das camadas setoriais, que são do Censo 2010. População, domicílios, renda e potencial do raio descrevem a área como ela era, e o município foi medido em 171.301 habitantes no Censo 2022. Importa porque bairro que verticalizou ou se adensou desde então aparece menor do que é — e aqui a verticalização medida é de 2,85%. Destrava com as camadas setoriais do Censo 2022, quando o acervo as incorporar.",
+    "Em qual brick o ponto cai de fato. O casamento foi pelo nome do município, que tem três bricks — São João, Central e Jardim Filadélfia —, e o acervo não traz a geometria deles. Importa porque o preço médio por unidade é o número que diz se a régua de preço da bandeira conversa com a praça. Destrava com a malha de bricks georreferenciada.",
+    "A dispersão dentro de cada canal. A base traz a receita da loja média do canal no estado e não a distribuição dentro dele: não há mínimo, máximo nem quartil por loja. Importa porque as três farmácias de 300 m entram todas pela mesma média de R$ 47.772,91, e duas independentes na mesma avenida podem diferir várias vezes entre si. Destrava com faturamento por CNPJ da região.",
+    "O porte das três farmácias de menos de 300 m. Nenhuma das três tem faixa de faturamento preenchida na camada de concorrentes, e a camada só preenche esse campo em menos da metade dos cadastros. Importa porque são elas que dividem a calçada com o ponto, e o dossiê não sabe o tamanho de nenhuma. Destrava com a visita de campo e com faturamento por CNPJ.",
+    "Quanto da receita medida da rede o cruzamento alcança. Dos 1.790 CNPJs da base de receita, 1.309 casam com o cadastro de lojas e 481 ficam de fora. Importa porque os quartis de receita das lojas Ultra Popular do estado descrevem só a parte que casou. Destrava com a conciliação de CNPJ entre a base de receita e o cadastro.",
+    "Área de venda, aluguel e custo de ocupação. Nenhum dos três tem fonte neste acervo: a área de venda depende de uma régua de receita por metro quadrado que não foi informada, e aluguel comercial por município não existe em fonte pública. Importa porque o custo de ocupação é metade da conta de viabilidade de um ponto de avenida. Destrava com o padrão de área por modelo que a operação já usa e com a cotação do imóvel.",
+    "Quantos grupos econômicos a cidade tem, pelo critério do cadastro. A contagem sai do identificador de grupo econômico, e loja ativa sem esse identificador preenchido conta como loja e não conta como grupo — o erro é sempre para o lado de deixar passar, nunca de barrar. Importa porque é essa contagem que decide o teto da faixa. Destrava com o preenchimento do identificador para toda loja ativa.",
+    "A posição das lojas da rede que o cadastro não localiza. Das 2.808 lojas do cadastro, 1.844 têm coordenada utilizável; 932 estão vazias e 32 caem fora do Brasil, e uma das lojas de Araguaína está entre as sem coordenada. Importa porque sem coordenada não há como checar a distância mínima dessas lojas contra este ponto. Destrava com a geocodificação dos endereços do cadastro."
+  ],
+  "campo": [
+    "Contar passantes na calçada da Avenida Cônego João Lima, na esquina com a Rua 10, por faixa de horário e dia útil contra sábado. É a etapa que produz o que nenhuma base deste dossiê responde. Se o fluxo for alto, a leitura do ponto muda de peso: a loja passa a disputar quem passa, e não só os 1.112,71 moradores do raio de 300 m.",
+    "Levantar os geradores de fluxo do entorno em campo. O mapa colaborativo registra 8 equipamentos etiquetados no raio de 500 m — quatro escolas e creches, a mais próxima a 114 m, uma unidade básica de saúde a 372 m, uma praça a 209 m e dois comércios de serviço — e nenhum mercado, banco ou ponto de transporte. Ausência no mapa não é ausência no mundo: a cobertura do mapa colaborativo é irregular fora dos grandes centros. Se houver mercado ou terminal na quadra, a leitura do entorno muda de bairro residencial para rua de passagem.",
+    "Confirmar no sistema a cidade, o endereço e o grupo econômico da loja da rede a 1.832 m, hoje cadastrada em Palmas com coordenada em Araguaína. Se ela estiver em Araguaína e for de um grupo que ainda não está na contagem, a folga do teto da faixa é menor do que a que o gate aplicou — o pedido continua cabendo, com outra margem.",
+    "Confirmar o endereço da loja da rede desativada que a camada de concorrentes localiza a 271 m, e a data e o motivo da desativação. Se ela estiver mesmo nessa quadra, já houve ponto da rede aqui, e a pergunta deixa de ser se o bairro comporta uma loja e passa a ser por que a anterior não ficou.",
+    "Visitar as três farmácias de menos de 300 m e conferir porte, horário e mix. Nenhuma das três tem faixa de faturamento preenchida na camada de concorrentes, então o dossiê não sabe o tamanho de nenhuma delas — e elas são o concorrente que divide a calçada com o ponto.",
+    "Cruzar, na visita, o endereço da loja da rede desativada com o das duas farmácias mais próximas: os três registros apontam para o mesmo número da Avenida Cônego João Lima. Se for mesmo o mesmo imóvel ou a mesma esquina, a leitura da quadra muda — o ponto que fechou e o concorrente mais próximo são vizinhos de parede."
+  ],
+  "provocacoes_empresario": [
+    {
+      "tema": "População e densidade no raio",
+      "achado": "as camadas setoriais são do Censo 2010 e medem 1.112,71 moradores no raio de 300 m, com 2,85% de verticalização",
+      "pergunta": "O Jardim Pedra Alta mudou desde 2010? Cresceu na borda ou subiu em prédio?",
+      "o_que_muda": "se cresceu na borda, o número está perto do real; se verticalizou, está muito abaixo, e o potencial do raio também."
+    },
+    {
+      "tema": "Fluxo de passantes",
+      "achado": "o ponto está em esquina de avenida, a 9,9 m do cruzamento, e nenhuma base mede quem passa por ali",
+      "pergunta": "O que traz gente a esta esquina que não mora no bairro?",
+      "o_que_muda": "define se a loja vende para o morador do raio ou para quem passa — e isso muda horário, mix e tamanho."
+    },
+    {
+      "tema": "Concorrência no raio",
+      "achado": "três farmácias independentes a menos de 300 m, duas delas no mesmo número da Cônego João Lima",
+      "pergunta": "Dessas três, quais disputam o seu cliente de verdade?",
+      "o_que_muda": "contagem não é disputa; saber quais competem de fato muda a leitura do entorno imediato."
+    },
+    {
+      "tema": "Concorrência no raio",
+      "achado": "a loja mais próxima está a 270 m e é independente, e o acervo não diz o porte de nenhuma das três",
+      "pergunta": "Como essas farmácias reagem quando abre loja nova perto?",
+      "o_que_muda": "reação de preço nos primeiros meses é o que decide o fôlego de caixa da abertura."
+    },
+    {
+      "tema": "Concorrência no anel de 5 km",
+      "achado": "dez lojas do canal ABRAFARMA no anel de 5 km, cuja loja média no estado fatura R$ 1.049.209,93 por mês",
+      "pergunta": "Essas redes puxam cliente do Jardim Pedra Alta ou o bairro compra onde mora?",
+      "o_que_muda": "se o bairro já vai ao centro comprar, o raio de 300 m descreve menos do que parece."
+    },
+    {
+      "tema": "Mercado da praça",
+      "achado": "a receita da rede na praça cresceu 7% enquanto o mercado sem ela cresceu 16%",
+      "pergunta": "O que você sabe do que aconteceu com as lojas da rede em Araguaína nos últimos anos?",
+      "o_que_muda": "perda de passo por operação, por praça ou por carteira são três problemas diferentes, e só um deles é do ponto."
+    },
+    {
+      "tema": "Histórico da praça",
+      "achado": "a camada de concorrentes localiza a 271 m do ponto uma loja da rede que o cadastro registra como desativada",
+      "pergunta": "Você sabe por que aquela farmácia fechou?",
+      "o_que_muda": "se foi ponto, é alerta direto sobre esta quadra; se foi sociedade ou operação, não diz nada sobre o endereço."
+    },
+    {
+      "tema": "Zoneamento",
+      "achado": "as três lojas ativas da cidade são de um único grupo econômico, e todas da bandeira que você pretende",
+      "pergunta": "Você já conversou com quem opera as lojas da rede em Araguaína?",
+      "o_que_muda": "o alerta de alternância de bandeiras e o conflito entre associados vão à mesa de aprovação, e a conversa prévia muda o tom dela."
+    },
+    {
+      "tema": "Preço e mix",
+      "achado": "o preço médio por unidade no brick é R$ 30,50, e as lojas do Grupo Farmarcas praticam R$ 21,36 contra R$ 31,86 dos concorrentes",
+      "pergunta": "Você entra com a régua de preço da rede ou com o preço que a praça pratica hoje?",
+      "o_que_muda": "entrar abaixo da praça muda a reação dos vizinhos e o ponto de equilíbrio da loja."
+    },
+    {
+      "tema": "Mix de categorias",
+      "achado": "nutrição e suplementos é 2% do mix da praça e cresce 23%, a categoria mais veloz da unidade territorial",
+      "pergunta": "Que mix você pretende montar nesta loja?",
+      "o_que_muda": "se o plano é mix de prescrição, a categoria que mais cresce na praça fica fora — e o dossiê não sabe quem a atende hoje."
+    },
+    {
+      "tema": "Farmácia Popular",
+      "achado": "4 das 138 farmácias da cidade são credenciadas ao Farmácia Popular, nenhuma delas da rede, num município que gasta R$ 191.806.900 em medicamentos",
+      "pergunta": "Você pretende credenciar esta loja ao Farmácia Popular?",
+      "o_que_muda": "é ação da própria loja e quase ninguém na cidade a usa; se entrar no plano, vira diferencial de abertura."
+    },
+    {
+      "tema": "Imóvel e implantação",
+      "achado": "o ponto é esquina de avenida, com duas faces de exposição e a via a 6 m",
+      "pergunta": "Para qual via vai ficar a entrada, e como estão a entrada do imóvel e o prazo de contrato?",
+      "o_que_muda": "custo de ocupação e reforma não têm fonte neste dossiê, e são metade da conta de viabilidade."
+    },
+    {
+      "tema": "Apetite e alcance",
+      "achado": "Araguaína é polo de 25 municípios que somam 225.691 habitantes, e há praças no estado onde a regra não barra a entrada de grupo novo",
+      "pergunta": "Araguaína é a única praça que te interessa, ou você aceita operar em outra cidade do Tocantins?",
+      "o_que_muda": "se aceitar, a lista de praças onde a regra não barra passa a valer como caminho paralelo a este ponto."
+    }
+  ]
+}
