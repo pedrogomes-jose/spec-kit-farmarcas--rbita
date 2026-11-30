@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órbita · Onde olhar — Porto Seguro/BA</title>
+<style>
+:root{--roxo:#5b2a8c;--linha:#e3e1e8;--texto:#1d1b22;--fraco:#6c6878;--fundo:#f6f5f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);
+ font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.pag{max-width:1040px;margin:0 auto;padding:24px 16px 60px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.marca{font-size:22px;font-weight:700;color:var(--roxo)}
+.sub{color:var(--fraco);font-size:13px}
+.faixa-end{background:var(--roxo);color:#fff;padding:11px 16px;border-radius:8px;
+ font-weight:600;font-size:13.5px;letter-spacing:.2px}
+.topo{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:14px;margin:14px 0 26px}
+.gate,.resumo{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:14px 16px}
+.gate{border-left:5px solid #444}
+.gate .val{font-size:24px;font-weight:700;margin:2px 0}
+.resumo p{margin:4px 0 10px;font-size:16px}
+.meta{font-size:12.5px;color:var(--fraco)}
+section{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+h3{font-size:14px;margin:20px 0 8px;color:var(--fraco);text-transform:uppercase;letter-spacing:.6px}
+h4{font-size:12.5px;margin:16px 0 7px;color:var(--roxo);font-weight:700}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+ border-radius:7px;background:var(--roxo);color:#fff;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.card{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--roxo);
+ border-radius:8px;padding:11px 13px}
+.rot{font-size:11.5px;color:var(--fraco);text-transform:uppercase;letter-spacing:.5px}
+.val{font-size:19px;font-weight:700;margin-top:3px;word-break:break-word}
+.nota{font-size:11.5px;color:var(--fraco);margin-top:4px}
+/* Alerta de cadastro. Cor própria porque ele não descreve a praça: diz que o
+   número ao lado pode estar errado, e isso tem de se distinguir da nota comum
+   sem virar semáforo de qualidade — não há escala, só presença ou ausência. */
+.alerta-cad{color:#8a5a00}
+
+/* ---------------------------------------------------------------------------
+   Perfil por cidade.
+   O cabeçalho NÃO leva a faixa roxa da tabela de praças, e a seção tem borda e
+   ícone próprios: colada e igual, ela seria lida como continuação da lista e
+   herdaria a ordem por mercado, que é justamente o que não vale aqui.
+   A tira de percentil continua com UMA matiz: ela mostra posição, não
+   qualidade. O juízo vem no chip de parecer ao lado (decisão do PM em
+   2026-11-27), que é por indicador e depende da direção dele — a mesma
+   posição pode ser boa num e ruim noutro, e por isso a tira não é colorida.
+   Não existe tfoot: linha de total ou de média seria a composição que o script
+   se recusa a emitir, reintroduzida pelo CSS. */
+section.painel{border-left:3px solid #2f6b8f;padding-left:14px}
+table.painel-mun{width:100%;border-collapse:collapse;margin-top:10px}
+table.painel-mun th{background:#eef3f6;color:#24323a;text-align:left;
+  font-size:12px;font-weight:700;padding:7px 9px;border-bottom:1px solid #cfdae1}
+table.painel-mun td{padding:8px 9px;border-bottom:1px solid #eef1f3;vertical-align:top}
+table.painel-mun .nota-th{font-weight:400;font-size:10.5px;color:#6b7c86;margin-top:2px}
+.painel-mun .ind{margin-bottom:7px;font-size:11.5px;line-height:1.35}
+.painel-mun .ind:last-child{margin-bottom:0}
+.painel-mun .rot{display:block;color:var(--fraco)}
+.painel-mun .val{font-weight:700;color:#24323a}
+.painel-mun .pn{color:#6b7c86;margin-left:5px}
+.painel-mun .faixa-pct{display:inline-block;position:relative;width:54px;height:4px;
+  background:#dfe6ea;border-radius:2px;margin:0 2px 0 6px;vertical-align:middle}
+.painel-mun .faixa-pct i{position:absolute;top:-2px;width:2px;height:8px;
+  background:#2f6b8f;border-radius:1px}
+@media print{section.painel{break-inside:avoid}}
+/* Parecer por número (2026-11-27). Cinco rótulos discretos, sem escala
+   contínua e sem total: cada chip fala de um número contra o referente dele. */
+.parecer{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;
+  padding:1px 7px;border-radius:9px;border:1px solid;vertical-align:middle;white-space:nowrap}
+.p-bom{color:#0f6b3c;background:#e6f4ec;border-color:#9fd3b5}
+.p-medio{color:#4a4a55;background:#f0f0f3;border-color:#cfcfd8}
+.p-ruim{color:#9a2f1f;background:#fbeae6;border-color:#eab3a8}
+.p-ambiguo{color:#7a5600;background:#fdf3dc;border-color:#ecd394}
+.p-semref{color:#6c6878;background:#fff;border-color:#dcdae2;font-weight:600}
+.parecer-porque{font-size:11.5px;color:var(--fraco);margin-left:5px}
+.parecer-linha{display:block;margin-top:5px}
+.painel-mun .parecer-ind{margin-top:2px}
+table.parecer-tab{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+table.parecer-tab th{text-align:left;font-size:11.5px;color:var(--fraco);font-weight:700;
+  padding:6px 8px;border-bottom:1px solid var(--linha)}
+table.parecer-tab td{padding:7px 8px;border-bottom:1px solid #f0eff3;vertical-align:top}
+/* Para conversar com o empresário. */
+section.provocacoes{border-left:4px solid #5b2a8c}
+.prov-intro{margin:0 0 10px;color:var(--fraco);font-size:13.5px}
+ol.prov{list-style:none;margin:0;padding:0}
+ol.prov li{padding:10px 0;border-bottom:1px solid #f0eff3}
+ol.prov li:last-child{border-bottom:0}
+.prov-perg{font-size:15px}
+.prov-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  border-radius:11px;background:#5b2a8c;color:#fff;font-size:11.5px;font-weight:700;margin-right:8px}
+.prov-tema{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;
+  color:#5b2a8c;border:1px solid #d9c9ec;border-radius:9px;padding:0 7px;margin-right:7px}
+.prov-achado{font-size:13px;color:var(--texto);margin:5px 0 0 30px}
+.prov-muda{font-size:12.5px;color:var(--fraco);margin:4px 0 0 30px}
+@media print{section.provocacoes{break-inside:avoid}}
+.lente{border:1px solid;border-left-width:4px;border-radius:8px;padding:11px 14px;margin-bottom:10px}
+.lente-tit{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.lente p{margin:9px 0 0;text-align:justify}
+.lente p.abertura{font-size:15.5px;margin-top:7px}
+.lente b{font-weight:700}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swot .lente{margin-bottom:0}
+.swot .lente p{text-align:left;font-size:14.5px}
+.swot .lente p.abertura{font-size:15px}
+.swot-eixo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:7px}
+.swot-eixo span{font-size:11px;color:var(--fraco);text-transform:uppercase;letter-spacing:.6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--roxo);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:7px 10px;border-bottom:1px solid var(--linha)}
+tr.tem td{background:#fbf9ff;font-weight:600}
+.faixa{display:inline-block;min-width:26px;text-align:center;border-radius:4px;
+ padding:1px 7px;color:#fff;font-weight:700;font-size:12px;background:#888}
+.f1{background:#e3b505}.f2{background:#1f9d55}.f3{background:#e8730c}.f4{background:#2563eb}
+.f5{background:#06b6d4}.f6{background:#dc2626}.f7{background:#7c3aed}.f8{background:#a3a635}
+.split{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.split-cards{display:grid;gap:10px}
+.split-graf{text-align:center}
+.legenda{font-size:12px;color:var(--fraco);margin-top:6px}
+.p{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 12px}
+.azul{background:#3b7ddd}.rosa{background:#e8558f}
+.vazio{color:var(--fraco);font-size:12.5px;margin-top:9px}
+/* Ressalva de qualidade do dado: fica do lado do numero que ela ressalva, e
+   nao na secao recolhida de lacunas — e defeito conhecido do registro, nao
+   coisa que o dossie deixou de saber. */
+.alerta-dado{margin:14px 0 0;padding:12px 14px;border-radius:9px;
+ background:#fdf3e8;border:1px solid #e3b887;font-size:13px;line-height:1.5}
+.alerta-dado ul{margin:7px 0 0;padding-left:19px}
+.alerta-dado li{margin:3px 0}
+sup.ref{color:var(--roxo);font-weight:700;font-size:11px;margin-left:2px}
+table.fontes td{vertical-align:top;font-size:13px}
+table.fontes td.n{color:var(--roxo);font-weight:700;width:34px}
+ul.proc{margin:0;padding-left:19px;font-size:13.5px}
+ul.proc li{margin:4px 0}
+.explica{background:#faf9fc;border-left:3px solid var(--roxo);border-radius:0 6px 6px 0;
+ padding:10px 13px;margin:0 0 14px;font-size:13.5px;color:#3a3744;text-align:justify}
+td .nota{margin-top:2px;max-width:330px}
+.lacunas ul{margin:0;padding-left:19px}.lacunas li{margin:5px 0}
+details.lacunas{background:#fff;border:1px solid var(--linha);border-radius:10px;
+ padding:18px;margin-bottom:16px}
+details.lacunas>summary{font-size:17px;font-weight:700;display:flex;align-items:center;
+ gap:9px;cursor:pointer;list-style:none;margin:0}
+details.lacunas>summary::-webkit-details-marker{display:none}
+details.lacunas>summary .qtd{font-size:12px;font-weight:600;color:var(--fraco)}
+details.lacunas>summary .seta{margin-left:auto;font-size:12px;font-weight:600;color:var(--roxo)}
+details.lacunas:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.lacunas[open]>summary .seta::after{content:"ocultar ▾"}
+details.lacunas>.corpo-lac{margin-top:14px}
+/* Fontes: mesma regra da secao de lacunas, em bloco proprio. Ela e o lastro do
+   dossie e nao sai do documento — so deixa de ocupar a tela inteira no fim. */
+details.recolhido{background:#fff;border:1px solid var(--linha);border-radius:10px;
+ padding:18px;margin-bottom:16px}
+details.recolhido>summary{font-size:17px;font-weight:700;display:flex;align-items:center;
+ gap:9px;cursor:pointer;list-style:none;margin:0}
+details.recolhido>summary::-webkit-details-marker{display:none}
+details.recolhido>summary .qtd{font-size:12px;font-weight:600;color:var(--fraco)}
+details.recolhido>summary .seta{margin-left:auto;font-size:12px;font-weight:600;color:var(--roxo)}
+details.recolhido:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.recolhido[open]>summary .seta::after{content:"ocultar ▾"}
+details.recolhido>.corpo-rec{margin-top:14px}
+/* Explicacao de bloco: o rotulo fica a vista, o texto a um clique. Discreta de
+   proposito — ela acompanha um numero, nao disputa com ele. */
+details.explica-rec{background:#faf9fc;border-left:3px solid var(--roxo);
+ border-radius:0 6px 6px 0;padding:8px 13px;margin:0 0 14px}
+details.explica-rec>summary{display:flex;align-items:center;gap:9px;cursor:pointer;
+ list-style:none;font-size:12.5px;font-weight:700;color:var(--roxo)}
+details.explica-rec>summary::-webkit-details-marker{display:none}
+details.explica-rec>summary .seta{margin-left:auto;font-size:11px;font-weight:600;
+ color:var(--fraco)}
+details.explica-rec:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.explica-rec[open]>summary .seta::after{content:"ocultar ▾"}
+details.explica-rec>.corpo-exp{margin-top:8px;font-size:13.5px;color:#3a3744;
+ text-align:justify}
+/* Impressao abre o bloco: em PDF nao ha clique, e lacuna que some do papel
+   volta a ser lacuna silenciada. Vale igual para Fontes e para as explicacoes:
+   no papel elas sao exatamente o que alguem conferindo o dossie procura. */
+@media print{details.lacunas>.corpo-lac,details.recolhido>.corpo-rec,
+ details.explica-rec>.corpo-exp{display:block!important;
+ content-visibility:visible!important}details.lacunas>summary .seta,
+ details.recolhido>summary .seta,details.explica-rec>summary .seta{display:none}}
+footer{color:var(--fraco);font-size:12px;text-align:center;padding:10px 4px}
+@media(max-width:760px){.topo,.split,.swot{grid-template-columns:1fr}.swot-eixo{display:none}}
+@media print{body{background:#fff}section{break-inside:avoid;box-shadow:none}
+ .swot .lente{break-inside:avoid}}
+</style></head>
+<body><div class="pag"><header>
+  <div class="marca">Órbita · Onde olhar</div>
+  <div class="sub">Praças a conferir — <b>sem análise de ponto e sem score</b> ·
+    acervo de camadas de 2026-10-26 · cadastro de lojas de 2026-11-10 ·
+    população do Censo extraída em 2026-11-30</div>
+</header>
+<div class="faixa-end">A partir de Porto Seguro/BA · somente neste município</div>
+<section class="topo">
+  <div class="gate" style="border-color:#6b2fb5">
+    <div class="rot">Ordenado por</div>
+    <div class="val" style="color:#6b2fb5">Mercado não atendido</div>
+    <div class="nota">receita que circula na praça sem passar pela rede</div>
+  </div>
+  <div class="resumo">
+    <div class="rot">Em uma linha</div>
+    <p>Porto Seguro aparece com o mercado inteiro sem receita da rede dentro e as três vagas de grupo econômico abertas, numa cidade cujo crescimento demográfico está no percentil 97 do país.</p>
+    <div class="meta">Solicitante: <b>empresário novo</b> ·
+      Modelo pretendido: <b>popular</b> ·
+      Praças listadas: <b>1</b></div>
+  </div>
+</section>
+<section>
+  <h2><span class="ic">■</span> O que esta lista é, e o que ela não é</h2>
+  <p class="explica"><b>É o ponto de partida de uma análise, não o resultado dela.</b>
+  Nenhuma praça abaixo foi analisada: não houve gate de zoneamento em endereço nenhum e
+  não se olhou concorrência num raio. Renda, população e potencial de consumo aparecem
+  mais adiante <b>por cidade</b>, e nessa granularidade não distinguem uma praça da outra
+  dentro do mesmo município. O que está apurado por praça é outra coisa, e só ela —
+  <b>onde a regra de expansão não barra a entrada de um grupo novo</b>, e <b>quanto
+  mercado farmacêutico circula ali hoje sem passar pela rede</b>. Escolher entre duas
+  praças desta lista ainda exige o dossiê de cada uma. E "cabe no teto" é ausência de impedimento na contagem de grupos, não
+  liberação: o gate de verdade roda sobre um endereço, com bandeira e distância mínima,
+  e pode barrar um ponto dentro de uma praça que aparece aqui como disponível.</p>
+</section>
+<section>
+  <h2><span class="ic">→</span> Praças a conferir — onde a regra não barra a entrada</h2>
+  <p class="explica"><b>Isto é lista de onde vale rodar um dossiê, não recomendação de abertura.</b> Nenhuma destas praças foi analisada: o que foi apurado é que a regra de expansão não barra a entrada de um grupo novo nelas, e quanto mercado farmacêutico circula ali hoje sem passar pela rede. Mercado grande sem nós pode ser oportunidade ou praça já testada e perdida, e <b>esta apuração não separa os dois</b>: sob o mercado de cada linha vem quantas lojas a rede já tem na cidade e se a receita dela caiu ali — que é o que foi medido. A causa da queda não está em base nenhuma deste acervo. Cada linha é uma unidade de mercado, por isso a mesma cidade pode aparecer mais de uma vez, sempre nomeando a localidade — ou dizendo "município inteiro", quando a unidade cobre a cidade toda. A lista já considera que a bandeira pretendida é <b>popular</b>. Praça com mercado abaixo de R$ 5.000.000,00 não entra na lista — piso desta busca, premissa e não regra da casa.</p>
+  <p class="explica">A lista cobre a UF inteira, sem filtro de distância — as praças podem estar longe do endereço analisado.</p>
+  <table><thead><tr><th>Praça</th><th>Distância</th><th>Mercado não atendido</th>
+  <th>Grupos / teto</th><th>Cresc.</th></tr></thead><tbody><tr><td><b>PORTO SEGURO/BA</b><div class="nota">município inteiro</div></td><td>0 km</td><td>R$ 240,6 milhões<div class="nota">0 loja(s) da rede na cidade</div></td><td>0 de 3<div class="nota">cabe grupo novo — 0 de 3, 3 vaga(s)</div></td><td>14,0%</td></tr></tbody></table>
+  <p class="vazio"><b>Como a disponibilidade é apurada.</b> cabe grupo novo quando os grupos econômicos com loja ativa na cidade são MENOS que o teto da faixa — e, na faixa de 60 a 120 mil, o 2º grupo só entra com bandeira popular.
+  O grupo sai do identificador de grupo econômico do cadastro de lojas. Até 2026-11-25 a contagem deduplicava pelo NOME do responsável, que quebra com grafia divergente — duas lojas do mesmo dono escritas de dois jeitos viravam dois grupos, e um grupo a mais barra um pedido que caberia. Loja ativa sem identificador preenchido conta como loja e não conta como grupo, e isso é declarado por praça Esta lista escolhe
+  a <b>praça</b>, não o ponto: cada uma ainda precisa do seu próprio dossiê.</p>
+  
+</section>
+<section class="painel">
+  <h2><span class="ic">◎</span> Como é cada cidade — valor e posição nacional</h2>
+  <p class="explica"><b>Aqui a unidade muda: cada linha é uma cidade, não uma praça.</b>
+  Estes indicadores são do município inteiro e seriam idênticos nas regiões da mesma
+  cidade — cada cidade aparece uma vez. Cada indicador aparece com o valor, a posição dele na distribuição
+  dos municípios brasileiros da própria camada e um <b>parecer</b>: se aquela posição é
+  boa, na média ou ruim <b>para aquele indicador</b> — percentil alto é bom em renda e
+  seria ruim num indicador em que mais é pior —, ou "Ambíguo" quando a casa não tem
+  direção defensável. O parecer é por número e não pontua a cidade, a praça nem o
+  município: <b>nenhuma linha é melhor que outra</b>, e indicadores de três dimensões
+  de um lado e da quarta de outro não viram um placar — o perfil, indicador a
+  indicador, é o conteúdo.</p>
+  <p class="explica"><b>O que o percentil compara, e o que ele não compara.</b> Comparar
+  cada cidade com a distribuição nacional da própria camada é o referente que esta análise
+  usa. Comparar entre si os <b>percentis</b> destas cidades <b>não</b> é: quatro ou doze
+  casos não são uma distribuição, e ordená-los criaria uma régua de qualidade que não
+  existe. Contagens do cadastro — quantas lojas, quantos grupos — comparam-se à vontade,
+  porque são o que a lista mede. A ordem das
+  linhas é alfabética e não significa nada. Dentro de uma mesma dimensão os indicadores
+  podem apontar em direções opostas — renda baixa com consumo de farmácia alto é um achado,
+  e qualquer média entre os dois apagaria justamente ele.</p>
+  <p class="explica"><b>Três ressalvas que mudam a leitura.</b> A captura do potencial pode
+  ser baixa porque há mercado que ninguém atende <b>ou</b> porque a medição de mercado cobre
+  mal aquela praça — nada neste acervo separa os dois casos, e por isso o parecer dela é
+  "Ambíguo". <b>Habitantes por farmácia alto tem ambiguidade parecida</b>: pode ser parque
+  subdimensionado ou cobertura parcial da base de farmácias — o parecer "Bom" para percentil
+  alto assume que a base cobre bem a cidade. Essa base sustenta três dos indicadores deste
+  painel — habitantes por farmácia, o percentual de credenciadas e as classes de renda dos
+  domicílios —, então uma falha de cobertura nela afetaria os três juntos. E a razão de habitantes por
+  farmácia usa uma contagem de população que é estimativa, cerca de 4% acima do Censo 2022:
+  a <b>posição</b> na distribuição não é afetada, porque todas as cidades entram pela mesma
+  régua, mas o <b>valor</b> é, e ele não é comparável com a população do Censo que aparece
+  na tabela de praças acima.</p>
+  <table class="painel-mun">
+    <thead><tr>
+      <th>Município<div class="nota-th">ordem alfabética</div></th>
+      <th>Poder de compra</th><th>Folga competitiva</th><th>Dinamismo</th><th>Centralidade urbana</th>
+    </tr></thead>
+    <tbody><tr><td><b>PORTO SEGURO/BA</b><div class="nota">1 linha(s) na tabela acima</div><div class="nota">Centro Sub-Regional A na rede urbana</div></td><td><div class="ind"><span class="rot">renda domiciliar per capita</span><span class="val">319,9 R$</span><span class="faixa-pct" title="percentil 34 — mediana nacional 456,3 R$"><i style="left:34%"></i></span><span class="pn">p34</span><div class="parecer-ind"><span class="parecer p-medio" title="no terço do meio (referente: municípios do país); aqui mais é melhor · renda abaixo da mediana é Fragilidade nas lentes da casa">Na média</span></div></div><div class="ind"><span class="rot">consumo em drogarias por habitante</span><span class="val">195,8 R$/ano</span><span class="faixa-pct" title="percentil 78 — mediana nacional 135,0 R$/ano"><i style="left:78%"></i></span><span class="pn">p78</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · gasto em medicamentos e potencial de consumo são Força nas lentes da casa">Bom</span></div></div><div class="ind"><span class="rot">domicílios nas classes A, B1 e B2</span><span class="val">16,5 %</span><span class="faixa-pct" title="percentil 50 — mediana nacional 17,0 %"><i style="left:50%"></i></span><span class="pn">p50</span><div class="parecer-ind"><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — concentração em D/E e concentração em A são, as duas, Fragilidade — o que serve depende da bandeira">Ambíguo</span></div></div></td><td><div class="ind"><span class="rot">habitantes por farmácia</span><span class="val">1.616,2 hab</span><span class="faixa-pct" title="percentil 59 — mediana nacional 1.492,6 hab"><i style="left:59%"></i></span><span class="pn">p59</span><div class="parecer-ind"><span class="parecer p-medio" title="no terço do meio (referente: municípios do país); aqui mais é melhor · percentil alto = menos saturado; saturação é Fragilidade nas lentes — vale se a base de farmácias cobrir bem a cidade">Na média</span></div></div><div class="ind"><span class="rot">captura do potencial pelo varejo medido</span><span class="val">55,6 %</span><span class="faixa-pct" title="percentil 76 — mediana nacional 39,7 %"><i style="left:76%"></i></span><span class="pn">p76</span><div class="parecer-ind"><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — baixa pode ser mercado não atendido ou cobertura fraca da medição; o acervo não separa os dois">Ambíguo</span></div></div><div class="ind"><span class="rot">farmácias credenciadas ao Farmácia Popular</span><span class="val">4,4 %</span><span class="faixa-pct" title="percentil 13 — mediana nacional 29,0 %"><i style="left:13%"></i></span><span class="pn">p13</span><div class="parecer-ind"><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — é perfil do parque, não folga">Ambíguo</span></div></div></td><td><div class="ind"><span class="rot">crescimento demográfico</span><span class="val">2,4 % a.a.</span><span class="faixa-pct" title="percentil 97 — mediana nacional 0,1 % a.a."><i style="left:97%"></i></span><span class="pn">p97</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · cidade encolhendo é Fragilidade nas lentes da casa">Bom</span></div></div><div class="ind"><span class="rot">crescimento do mercado farmacêutico do município</span><span class="val">14,0 %</span><span class="faixa-pct" title="percentil 58 — mediana nacional 12,5 %"><i style="left:58%"></i></span><span class="pn">p58</span><div class="parecer-ind"><span class="parecer p-medio" title="no terço do meio (referente: municípios do país); aqui mais é melhor · mercado farmacêutico local crescendo é Força nas lentes da casa">Na média</span></div></div></td><td><div class="ind"><span class="rot">municípios que este influencia</span><span class="val">2 cidades</span><span class="faixa-pct" title="percentil 82 — mediana nacional 0,0 cidades"><i style="left:82%"></i></span><span class="pn">p82</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · cidade que puxa público de fora é Força; em arranjo metropolitano a contagem é do arranjo">Bom</span></div></div><div class="ind"><span class="rot">população urbana</span><span class="val">90,0 %</span><span class="faixa-pct" title="percentil 82 — mediana nacional 71,0 %"><i style="left:82%"></i></span><span class="pn">p82</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · alta urbanização é Força nas lentes da casa">Bom</span></div></div><div class="ind"><span class="rot">densidade demográfica</span><span class="val">80,6 hab/km²</span><span class="faixa-pct" title="percentil 82 — mediana nacional 24,9 hab/km²"><i style="left:82%"></i></span><span class="pn">p82</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · mais gente por km² concentra a demanda a pé; leitura de centralidade, como a urbanização">Bom</span></div></div></td></tr></tbody>
+  </table>
+</section>
+<section>
+  <h2><span class="ic">◆</span> Leitura da lista</h2>
+  <div class="lente" style="border-color:#6b2fb5;background:#faf7fd"><p>A lista cobre somente o município de Porto Seguro, por escolha do alcance. O acervo guarda uma única unidade territorial para a cidade, então a tabela sai com uma linha — não é filtro de disponibilidade cortando praças, é a granularidade do dado: não existe no acervo um recorte que separe o centro de Arraial d&#x27;Ajuda, de Trancoso ou de Caraíva. A coluna de distância sai 0 km porque é a distância da cidade de referência até ela mesma, medida entre centroides de município, e não a distância de um bairro ao centro.</p><p>A linha é de uma praça onde a rede não está. O mercado da unidade territorial é de R$ 240,57 milhões e a receita Farmarcas dentro dele é zero, o que faz o mercado não atendido ser o mercado inteiro. Não há loja Farmarcas ativa no município e não há grupo econômico instalado: zero de três, três vagas. O mercado cresceu 14% contra o período anterior, quando somava R$ 211,08 milhões. O potencial de consumo em drogarias do município é de R$ 432,84 milhões ao ano, dos quais 55,58% já passam pelo varejo medido, e o preço médio por unidade na praça é de R$ 23,65. A população do Censo 2022 é de 168.326 habitantes, o que coloca a cidade na faixa de teto de três grupos com alternância de bandeiras.</p><p>No perfil do município, cada indicador é comparado com a distribuição nacional dos municípios brasileiros da própria camada, e cada um sai com o parecer dele. O crescimento demográfico de 2,4% ao ano está no percentil 97 contra uma mediana nacional de 0,13%, e o consumo em drogarias por habitante, de R$ 195,77 ao ano, está no percentil 78 contra uma mediana de R$ 135,02 — os dois com parecer Bom. A renda domiciliar per capita de R$ 319,92 fica no percentil 34, abaixo da mediana nacional de R$ 456,30, com parecer Na média. Renda e gasto em farmácia por pessoa estão na mesma dimensão e apontam em direções opostas, e é esse contraste que vale levar para a análise do ponto: a cidade gasta em farmácia acima do que a renda por si sugeriria.</p><p>Os indicadores de centralidade urbana ficam todos no percentil 82, com parecer Bom: 90,02% de população urbana, 80,61 habitantes por quilômetro quadrado e dois municípios influenciados na rede urbana. A folga competitiva fica no meio do caminho — 1.616 habitantes por farmácia, percentil 59, parecer Na média — e dois dos seus indicadores saem Ambíguos por decisão da casa: a captura de 55,58% do potencial, no percentil 76, porque captura baixa pode ser mercado livre ou cobertura fraca do painel do instituto e o acervo não separa os dois, e os 4,39% de farmácias credenciadas ao Farmácia Popular, no percentil 13, porque credenciamento descreve o perfil do parque e não a folga. Os 16,53% de domicílios nas classes A, B1 e B2, no percentil 50, também saem Ambíguos, porque a direção depende do modelo da bandeira. Nenhum desses pareceres se soma com outro: cada um fala do seu indicador e de mais nada.</p><p>Esta lista diz onde vale rodar um dossiê, não onde abrir. A vaga de três grupos é ausência de impedimento na contagem de grupos econômicos, calculada para um grupo novo, e não liberação: o gate de zoneamento roda sobre um endereço com coordenada, e é lá que a checagem de distância mínima acontece. Mercado grande sem receita nossa dentro pode ser oportunidade ou praça já testada e perdida, e esta apuração não separa os dois — a base é a carteira atual com histórico retroagido, então associado que saiu some da série em vez de aparecer como queda.</p></div>
+</section>
+<details class="lacunas">
+  <summary><span class="ic">!</span> O que esta lista NÃO sabe
+    <span class="qtd">10 itens</span><span class="seta"></span></summary>
+  <div class="corpo-lac"><ul><li>Em que parte de Porto Seguro está o mercado. O acervo guarda uma única unidade territorial para a cidade, então nada nesta lista distingue o centro de Arraial d&#x27;Ajuda, Trancoso ou Caraíva, e os R$ 240,57 milhões são da cidade inteira. O que destravaria: o dossiê de um endereço, que trabalha sobre raio e traz a camada de setores censitários rateada pela fração dentro dele.</li><li>Quem está pedindo. As três vagas de grupo econômico são calculadas para um grupo novo, e a lista não sabe se o solicitante já opera na praça — se operar, o pedido não mexe na contagem que barra e a leitura de canibalização é outra. O que destravaria: o perfil do solicitante e o nome do empresário, que são a primeira pergunta do dossiê de ponto.</li><li>Se a captura de 55,58% do potencial mede mercado efetivamente capturado ou cobertura do painel do instituto naquela praça. O acervo não separa os dois, e por isso o indicador sai com parecer Ambíguo. O que destravaria: a cobertura declarada do painel por praça.</li><li>Quanta gente está na cidade sem morar nela. Nenhuma camada do acervo mede população não residente, e o potencial de consumo por habitante é calculado sobre a população residente. Onde a diferença for grande, o mercado medido e o potencial por habitante descrevem coisas diferentes. O que destravaria: fonte de fluxo ou de pernoite, que hoje não existe nem no acervo nem em API pública consultável.</li><li>O quanto da receita de R$ 240,57 milhões é sazonal. A camada traz o acumulado do período e o do período anterior, e nenhuma das duas se abre por mês. O que destravaria: a série mensal da própria camada aberta por praça.</li><li>A renda domiciliar per capita, o preço médio por unidade e todos os percentis do perfil são do município inteiro. Eles não descrevem nenhuma região dentro de Porto Seguro, e usá-los como se descrevessem seria afirmar sobre o ponto o que só se mediu sobre a cidade.</li><li><b>Como é cada praça por dentro.</b> A unidade desta lista é territorial e cobre a cidade ou uma parte dela, não um raio em volta de um endereço. Renda, população e potencial de consumo aparecem no perfil <b>por cidade</b>, e nessa granularidade não distinguem uma praça da outra dentro do mesmo município; <b>por praça</b> seguem desconhecidos, junto com a concorrência no raio. Destrava rodando o dossiê da praça escolhida.</li><li><b>Se a vaga vale para quem está perguntando.</b> A disponibilidade é calculada para a entrada de um grupo <b>novo</b>, e a apuração não sabe quem fez o pedido. Para solicitante que já responde por loja numa destas cidades, o pedido não acrescenta grupo e a leitura da linha é outra. Destrava informando em quais cidades ele já opera.</li><li><b>O que ficou fora desta cidade.</b> O recorte é o município de Porto Seguro/BA, por escolha de quem pediu, e não uma medida: praça da cidade vizinha não aparece aqui, por perto que seja. Destrava rodando a mesma busca com um raio em volta da cidade.</li><li><b>Se alguma loja ficou fora da contagem de grupos.</b> A contagem usa o identificador de grupo econômico do cadastro, e loja ativa sem esse identificador preenchido conta como loja e <b>não</b> conta como grupo. Onde isso acontece, a praça aparece com menos grupos do que tem — e pode aparecer disponível sem estar. A lista declara, em cada cidade, quando há loja nessa situação. Destrava conferindo o cadastro das lojas da praça.</li></ul></div>
+</details>
+<section>
+  <h2><span class="ic">✓</span> Para confirmar antes de escolher</h2>
+  <ul class="proc"><li>Conferir no cadastro de lojas se existe loja ativa em Porto Seguro que esta apuração não enxergou. A lista parte de zero loja e zero grupo, e é esse zero que abre as três vagas: uma loja a mais muda a contagem, e loja ativa sem identificador de grupo preenchido conta como loja e não conta como grupo.</li><li>Rodar o gate de zoneamento sobre o endereço escolhido antes de qualquer análise de mercado do ponto. A vaga desta lista é da contagem de grupos no município; a checagem de distância mínima só roda sobre coordenada, e é ela que pode barrar um endereço numa cidade com vaga.</li><li>O levantamento de geradores de fluxo no entorno do endereço, que é etapa obrigatória do processo. É ele que responde o que traz gente à rua em cada parte da cidade — e, numa cidade sem recorte intramunicipal no acervo, é a única coisa que distingue uma região da outra.</li><li>Conferir a data do acervo contra o cadastro vivo antes de levar qualquer destes números a reunião. O dump é estático e envelhece em silêncio; a contagem de lojas e grupos é a parte que muda mais rápido.</li><li>Confirmar com o time qual modelo de bandeira o pedido vai seguir. A faixa de população em que Porto Seguro cai não exige bandeira popular — ela pede alternância de bandeiras —, e a premissa de modelo popular usada aqui só altera a disponibilidade de praças na faixa de população imediatamente abaixo, que não é a desta cidade. Para esta lista, portanto, a premissa não mudou nenhuma linha.</li></ul>
+</section>
+
+<footer>
+  Órbita · Onde olhar · a partir de Porto Seguro/BA ·
+  insumo para escolher onde analisar, não recomendação de abertura
+</footer></div></body></html>

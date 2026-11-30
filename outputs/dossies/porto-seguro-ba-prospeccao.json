@@ -1,0 +1,64 @@
+{
+  "tipo": "prospeccao",
+  "referencia": "Porto Seguro/BA",
+  "lat": -16.443363,
+  "lng": -39.07501,
+  "municipio": "Porto Seguro",
+  "uf": "BA",
+  "codigo_ibge": "2925303",
+  "so_municipio": true,
+  "modelo": "popular",
+  "perfil": "novo",
+  "resumo": "Porto Seguro aparece com o mercado inteiro sem receita da rede dentro e as três vagas de grupo econômico abertas, numa cidade cujo crescimento demográfico está no percentil 97 do país.",
+  "leitura": [
+    "A lista cobre somente o município de Porto Seguro, por escolha do alcance. O acervo guarda uma única unidade territorial para a cidade, então a tabela sai com uma linha — não é filtro de disponibilidade cortando praças, é a granularidade do dado: não existe no acervo um recorte que separe o centro de Arraial d'Ajuda, de Trancoso ou de Caraíva. A coluna de distância sai 0 km porque é a distância da cidade de referência até ela mesma, medida entre centroides de município, e não a distância de um bairro ao centro.",
+    "A linha é de uma praça onde a rede não está. O mercado da unidade territorial é de R$ 240,57 milhões e a receita Farmarcas dentro dele é zero, o que faz o mercado não atendido ser o mercado inteiro. Não há loja Farmarcas ativa no município e não há grupo econômico instalado: zero de três, três vagas. O mercado cresceu 14% contra o período anterior, quando somava R$ 211,08 milhões. O potencial de consumo em drogarias do município é de R$ 432,84 milhões ao ano, dos quais 55,58% já passam pelo varejo medido, e o preço médio por unidade na praça é de R$ 23,65. A população do Censo 2022 é de 168.326 habitantes, o que coloca a cidade na faixa de teto de três grupos com alternância de bandeiras.",
+    "No perfil do município, cada indicador é comparado com a distribuição nacional dos municípios brasileiros da própria camada, e cada um sai com o parecer dele. O crescimento demográfico de 2,4% ao ano está no percentil 97 contra uma mediana nacional de 0,13%, e o consumo em drogarias por habitante, de R$ 195,77 ao ano, está no percentil 78 contra uma mediana de R$ 135,02 — os dois com parecer Bom. A renda domiciliar per capita de R$ 319,92 fica no percentil 34, abaixo da mediana nacional de R$ 456,30, com parecer Na média. Renda e gasto em farmácia por pessoa estão na mesma dimensão e apontam em direções opostas, e é esse contraste que vale levar para a análise do ponto: a cidade gasta em farmácia acima do que a renda por si sugeriria.",
+    "Os indicadores de centralidade urbana ficam todos no percentil 82, com parecer Bom: 90,02% de população urbana, 80,61 habitantes por quilômetro quadrado e dois municípios influenciados na rede urbana. A folga competitiva fica no meio do caminho — 1.616 habitantes por farmácia, percentil 59, parecer Na média — e dois dos seus indicadores saem Ambíguos por decisão da casa: a captura de 55,58% do potencial, no percentil 76, porque captura baixa pode ser mercado livre ou cobertura fraca do painel do instituto e o acervo não separa os dois, e os 4,39% de farmácias credenciadas ao Farmácia Popular, no percentil 13, porque credenciamento descreve o perfil do parque e não a folga. Os 16,53% de domicílios nas classes A, B1 e B2, no percentil 50, também saem Ambíguos, porque a direção depende do modelo da bandeira. Nenhum desses pareceres se soma com outro: cada um fala do seu indicador e de mais nada.",
+    "Esta lista diz onde vale rodar um dossiê, não onde abrir. A vaga de três grupos é ausência de impedimento na contagem de grupos econômicos, calculada para um grupo novo, e não liberação: o gate de zoneamento roda sobre um endereço com coordenada, e é lá que a checagem de distância mínima acontece. Mercado grande sem receita nossa dentro pode ser oportunidade ou praça já testada e perdida, e esta apuração não separa os dois — a base é a carteira atual com histórico retroagido, então associado que saiu some da série em vez de aparecer como queda."
+  ],
+  "fontes": [
+    {
+      "titulo": "Perfil do município em percentis nacionais",
+      "fonte": "camadas municipais do acervo do Órbita (renda média, potencial de consumo, densidade demográfica, situação do território, dados de farmácia popular e REGIC 2018), comparadas contra a distribuição nacional dos municípios da própria camada"
+    },
+    {
+      "titulo": "População de referência da faixa de zoneamento",
+      "fonte": "IBGE, Censo 2022"
+    },
+    {
+      "titulo": "Parecer de cada indicador",
+      "fonte": "tabela de direção de indicadores da casa, com corte por tercil da distribuição"
+    }
+  ],
+  "nao_sabe": [
+    "Em que parte de Porto Seguro está o mercado. O acervo guarda uma única unidade territorial para a cidade, então nada nesta lista distingue o centro de Arraial d'Ajuda, Trancoso ou Caraíva, e os R$ 240,57 milhões são da cidade inteira. O que destravaria: o dossiê de um endereço, que trabalha sobre raio e traz a camada de setores censitários rateada pela fração dentro dele.",
+    "Quem está pedindo. As três vagas de grupo econômico são calculadas para um grupo novo, e a lista não sabe se o solicitante já opera na praça — se operar, o pedido não mexe na contagem que barra e a leitura de canibalização é outra. O que destravaria: o perfil do solicitante e o nome do empresário, que são a primeira pergunta do dossiê de ponto.",
+    "Se a captura de 55,58% do potencial mede mercado efetivamente capturado ou cobertura do painel do instituto naquela praça. O acervo não separa os dois, e por isso o indicador sai com parecer Ambíguo. O que destravaria: a cobertura declarada do painel por praça.",
+    "Quanta gente está na cidade sem morar nela. Nenhuma camada do acervo mede população não residente, e o potencial de consumo por habitante é calculado sobre a população residente. Onde a diferença for grande, o mercado medido e o potencial por habitante descrevem coisas diferentes. O que destravaria: fonte de fluxo ou de pernoite, que hoje não existe nem no acervo nem em API pública consultável.",
+    "O quanto da receita de R$ 240,57 milhões é sazonal. A camada traz o acumulado do período e o do período anterior, e nenhuma das duas se abre por mês. O que destravaria: a série mensal da própria camada aberta por praça.",
+    "A renda domiciliar per capita, o preço médio por unidade e todos os percentis do perfil são do município inteiro. Eles não descrevem nenhuma região dentro de Porto Seguro, e usá-los como se descrevessem seria afirmar sobre o ponto o que só se mediu sobre a cidade."
+  ],
+  "campo": [
+    "Conferir no cadastro de lojas se existe loja ativa em Porto Seguro que esta apuração não enxergou. A lista parte de zero loja e zero grupo, e é esse zero que abre as três vagas: uma loja a mais muda a contagem, e loja ativa sem identificador de grupo preenchido conta como loja e não conta como grupo.",
+    "Rodar o gate de zoneamento sobre o endereço escolhido antes de qualquer análise de mercado do ponto. A vaga desta lista é da contagem de grupos no município; a checagem de distância mínima só roda sobre coordenada, e é ela que pode barrar um endereço numa cidade com vaga.",
+    "O levantamento de geradores de fluxo no entorno do endereço, que é etapa obrigatória do processo. É ele que responde o que traz gente à rua em cada parte da cidade — e, numa cidade sem recorte intramunicipal no acervo, é a única coisa que distingue uma região da outra.",
+    "Conferir a data do acervo contra o cadastro vivo antes de levar qualquer destes números a reunião. O dump é estático e envelhece em silêncio; a contagem de lojas e grupos é a parte que muda mais rápido.",
+    "Confirmar com o time qual modelo de bandeira o pedido vai seguir. A faixa de população em que Porto Seguro cai não exige bandeira popular — ela pede alternância de bandeiras —, e a premissa de modelo popular usada aqui só altera a disponibilidade de praças na faixa de população imediatamente abaixo, que não é a desta cidade. Para esta lista, portanto, a premissa não mudou nenhuma linha."
+  ],
+  "resumo_perguntas": [
+    {
+      "titulo": "Em que parte de Porto Seguro está esse mercado?",
+      "texto": "Os R$ 240,57 milhões são da cidade inteira, porque o acervo guarda uma unidade territorial só. Com um endereço, a análise troca a unidade territorial por raio e a camada de setores censitários entra rateada pela fração dentro dele — é a única forma de separar uma região da outra aqui."
+    },
+    {
+      "titulo": "Quem está pedindo?",
+      "texto": "As três vagas são calculadas para um grupo novo. Se o solicitante já responder por loja em Porto Seguro, o pedido não mexe na contagem que barra, e a leitura de canibalização passa a ser sobre loja dele mesmo, não sobre conflito entre associados."
+    },
+    {
+      "titulo": "Os 55,58% de captura medem mercado capturado ou cobertura do painel?",
+      "texto": "O acervo não separa os dois, e é por isso que o indicador sai com parecer Ambíguo. A resposta decide se os R$ 192,27 milhões de potencial não capturado são mercado livre ou artefato de medição."
+    }
+  ],
+  "provocacoes_empresario": []
+}
