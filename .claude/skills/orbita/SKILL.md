@@ -114,6 +114,7 @@ Leia estas antes de qualquer outra coisa. Elas não cedem à conversa — a conv
 | Limites e vieses | `.claude/skills/analise-regiao-farmarcas/references/limites-e-vieses.md` | o que o dado não diz |
 | Modelo do dossiê | `.claude/skills/analise-regiao-farmarcas/references/modelo-de-dossie.md` | estrutura do entregável |
 | Provocações | `references/provocacoes.md` | o que perguntar em cima de cada camada, e a quem — analista ou empresário |
+| Desenho na conversa | `references/desenho-na-conversa.md` | a forma única de todo gráfico e tabela, e qual camada ganha chip de parecer e qual não ganha |
 | Parecer por número | `.claude/skills/analise-regiao-farmarcas/scripts/_parecer.py` e `benchmarks.md`, seção `## Parecer por número` | a direção de cada indicador, os rótulos e o que o parecer não pode virar |
 | Aprendizados | `references/learnings.md` | o que já deu errado nesta skill. Se não existir, prossiga sem ele |
 
@@ -377,37 +378,48 @@ com números dentro. **Camada que é conjunto de números não vai em prosa.**
 ferramenta que manda isso, e tabela em markdown já sai legível. O widget é para
 o gráfico.
 
-**A exceção, e ela tem uma razão só: o painel de perfil por cidade.** Ali cada
-indicador tem três coisas que se leem juntas — o valor, a posição no percentil
-e o **parecer** daquele número. Partir isso em tabela de markdown (que carrega
-valor e parecer) mais gráfico de barras (que carrega a posição) obriga o
-analista a ir e voltar na conversa para montar uma linha na cabeça. Medido em
+**A exceção, e ela vale para todo desenho: valor, posição e parecer na mesma
+linha.** Sempre que a camada tiver uma **posição** a mostrar — percentil,
+faixa, distância, participação —, o desenho carrega junto o valor, o referente
+e, quando cabe, o **chip do parecer**. Partir isso em tabela de markdown (que
+carrega valor e parecer) mais gráfico (que carrega a posição) obriga o analista
+a ir e voltar na conversa para montar uma linha na cabeça. Medido em
 2026-11-30: o analista pediu que juntasse, e a razão dada foi exatamente essa.
-Então o painel sai **num widget só**, na forma da linha que o dossiê já usa e
-que ele aprovou:
+A forma é a da linha que o dossiê já usa e que ele aprovou:
 
 ```
-<rótulo do indicador>  <valor>  mediana nacional <valor>
-[───────barra do percentil──┊──]        <chip do parecer>
-percentil N — <o porquê da direção, em meia linha>
+<rótulo do que é>  <valor>  <referente, quando existe>
+[───────a posição, desenhada──┊──]      <chip do parecer>
+<a meia linha que diz o que aquilo significa>
 ```
 
 Isso **não** reabre a porta para tabela no widget. O que entra ali é a barra
 posicional, que markdown não desenha, mais os campos que pertencem a ela. Três
 praças com receita e mercado continuam em tabela de markdown, como sempre.
 
-**E o painel junto exige as travas juntas**, porque onze chips empilhados
-convidam à varredura e **na conversa não há verificador nenhum** — a
-conferência mecânica lê o dossiê, não o widget:
+**O chip não é enfeite que cabe em qualquer número**, e esta é a parte que mais
+erra: ele exige **direção declarada** na tabela da casa (`_parecer.py`,
+`DIRECAO`) **e** um referente coerente. Sem direção, sai "Sem referência". Sem
+referente, não sai chip. E **quando a linha do desenho é um lugar** — praça,
+cidade, município, concorrente —, **nunca sai chip**: ali o rótulo deixaria de
+falar do indicador e passaria a julgar o lugar, que é a régua que tem dono.
 
-- **as dimensões ficam separadas**, com o nome de cada uma, e na ordem do
-  painel — nunca numa lista corrida;
+**A forma junta exige as travas juntas**, porque chips empilhados convidam à
+varredura e **na conversa não há verificador nenhum** — a conferência mecânica
+lê o dossiê, não o widget:
+
+- **as dimensões ficam separadas**, com o nome de cada uma, e na ordem da
+  camada — nunca numa lista corrida;
 - **nenhuma linha de total, nenhuma contagem de "bons"**, nenhum "lidera em
   três das quatro". É a composição proibida, escrita em desenho;
 - **a ordem nunca é por parecer nem por percentil.** Ordenar por parecer é
   construir o ranking que a casa não tem;
 - **a cor é do parecer daquele indicador**, e o rótulo vai escrito ao lado —
   cor sozinha vira placar.
+
+A anatomia inteira, mais a tabela de qual camada ganha chip e qual não ganha,
+está em `references/desenho-na-conversa.md`. **Consulte-a antes do primeiro
+desenho de cada sessão** — decidir chip de cabeça é como se inventa direção.
 
 **A leitura continua ao lado do desenho.** O gráfico substitui o despejo de
 números, não a frase que diz o que aquilo significa — "ensinar a camada enquanto
@@ -933,6 +945,8 @@ não aparato de conferência.
 | "Desenho o gráfico com a conta feita no JavaScript" | conta no widget é número do modelo com outra roupa, e a conferência não enxerga a conversa |
 | "São três números, faço um gráfico para ficar bonito" | gráfico de duas ou três barras é enfeite; três linhas comparáveis são tabela, um número é frase |
 | "O painel vai em tabela com o parecer, e o percentil num gráfico ao lado" | são as duas metades da mesma linha, e separá-las faz o analista ir e voltar na conversa para juntá-las — ele pediu o contrário em 2026-11-30 |
+| "O padrão é pôr o parecer em todo desenho, então ponho em todos" | o chip exige direção na tabela da casa e um referente; sem os dois ele é direção inventada, que é o que a casa proíbe por escrito |
+| "A barra é de praças, mas o chip ajuda o analista a ver qual é melhor" | é exatamente o que ele não pode ver aqui: parecer de lugar é a régua de viabilidade com outro nome, e ela tem dono |
 | "O painel ficou melhor ordenado do maior percentil para o menor" | ordenar por percentil ou por parecer é montar o ranking que a casa não tem; a ordem é a do painel, por dimensão |
 | "Ponho só a cor do parecer, o rótulo polui" | cor sem rótulo vira placar, e placar se conta; o chip sai escrito |
 | "Pergunto ao analista por que a receita da rede caiu, ele deve saber" | quem sabe é o empresário; o analista responde "não sei", a fase trava e o fato some do documento — vai para `provocacoes_empresario` |
@@ -1013,9 +1027,12 @@ Não dê a tarefa por encerrada enquanto todos estes não forem verdade:
       usado para ordenar praça
 - [ ] Camada com três ou mais linhas comparáveis foi mostrada em tabela ou
       gráfico, com a leitura ao lado
-- [ ] O painel de perfil por cidade saiu num widget só, com valor, percentil e
-      parecer na mesma linha — separado por dimensão, sem total, sem contagem
-      de "bons" e sem ordenar por parecer ou percentil
+- [ ] Todo desenho com posição a mostrar saiu num widget só, com valor,
+      referente e parecer na mesma linha — separado por dimensão, sem total,
+      sem contagem de "bons" e sem ordenar por parecer ou percentil
+- [ ] Nenhum chip de parecer saiu em indicador fora da tabela de direção, e
+      nenhum saiu numa linha cujo rótulo é um lugar — praça, cidade, município
+      ou concorrente
 - [ ] Nenhum número desenhado num gráfico veio de conta feita no widget
 - [ ] O resumo de fechamento foi gerado em `<arquivo>-resumo.html` e entregue
       renderizado, com `resumo_perguntas` preenchido no JSON — e, no dossiê de
