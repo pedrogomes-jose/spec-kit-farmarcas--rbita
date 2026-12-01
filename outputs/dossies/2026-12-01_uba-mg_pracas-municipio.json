@@ -1,0 +1,69 @@
+{
+  "tipo": "prospeccao",
+  "referencia": "Ubá/MG",
+  "lat": -21.120301,
+  "lng": -42.9419,
+  "municipio": "Ubá",
+  "uf": "MG",
+  "codigo_ibge": "3169901",
+  "so_municipio": true,
+  "modelo": "popular",
+  "perfil": "novo",
+  "resumo": "No recorte do município de Ubá, o acervo tem uma única unidade territorial, que cobre a cidade inteira: R$ 159,8 milhões de mercado medido, R$ 8,6 milhões de receita Farmarcas dentro e 1 vaga de grupo econômico aberta na contagem de zoneamento, numa faixa de população em que o 2º grupo só entra com bandeira popular.",
+  "leitura": [
+    "O recorte desta lista foi o município de Ubá, por código IBGE, e não um raio. A consequência aparece na tabela: a coluna de distância sai 0,0 km, porque é a distância da cidade até ela mesma, medida de centroide de município a centroide de município. Ela não diz a que distância um bairro está do centro. O centroide usado é a farmácia real mais próxima da mediana das 62 farmácias cadastradas na cidade, com dispersão mediana de 0,9 km: aproximação para ordenar praças, nunca para medir distância entre dois endereços.",
+    "A lista tem uma linha só, e isso é o resultado, não uma falha de busca. O acervo registra 1 unidade territorial para Ubá, e ela cobre o município inteiro. Não há piso de receita cortando praça pequena antes da análise, e praça com a vaga ocupada apareceria aqui marcada em vez de sumir: a linha única significa que a cidade não é subdividida nesta camada, não que outras regiões foram reprovadas.",
+    "Na contagem de zoneamento, Ubá entra com 1 de 2 grupos econômicos e 1 vaga. Há 2 lojas Farmarcas ativas no município, pertencentes a um único grupo econômico do cadastro. O teto de 2 vem da faixa de população da cidade, 103.365 habitantes no Censo 2022, e nessa faixa a regra exige que o segundo grupo entre com bandeira popular — exigência que incide aqui, porque já existe um primeiro grupo instalado, e que o modelo popular declarado neste estudo atende. Vaga aqui é ausência de impedimento na contagem de grupos, não liberação: o gate de verdade roda sobre um endereço, e a régua de distância mínima entre lojas só existe sobre uma coordenada.",
+    "O mercado medido na praça é de R$ 159.831.827, contra R$ 142.220.718 no período anterior da série, crescimento de 12%. A receita Farmarcas dentro da praça é de R$ 8.643.522, o que deixa R$ 151.188.305 de mercado não atendido e um share de 5,41% para a rede. A receita da rede na carteira atual, com histórico retroagido, cresceu 50% entre os dois períodos da série. O preço médio por unidade vendida está em R$ 28,81. A taxa de captura de 50,22% é indicador municipal, não da rede: diz quanto do potencial anual de consumo em drogarias da cidade, R$ 318.254.397, passa pelo varejo que o painel do instituto mede — restam R$ 158.422.570 de potencial não capturado. Captura baixa pode ser mercado não capturado ou cobertura fraca do painel naquela praça, e o acervo não separa os dois.",
+    "No painel municipal, que compara Ubá com os municípios do país e nunca com outras cidades de uma lista, a dimensão de poder de compra traz dois indicadores que apontam em direções opostas, e é esse contraste que vale conversar. A renda domiciliar per capita está no percentil 17, com R$ 244,82 contra a mediana nacional de R$ 456,30 — parecer Ruim para esse indicador, possível dificuldade. O consumo em drogarias por habitante está no percentil 95, com R$ 246,48 por ano contra a mediana nacional de R$ 135,02 — parecer Bom. São dimensões diferentes dizendo coisas diferentes sobre o mesmo município, e o acervo não explica a causa da divergência.",
+    "Ubá é classificada como Centro Sub-Regional A na rede urbana do IBGE — categoria ordinal, que não vira percentil sem inventar escala. Influencia 10 municípios, percentil 90, parecer Bom. Tem 95,93% de população urbana, percentil 92, parecer Bom, e 264,08 habitantes por km², percentil 94, parecer Bom. Nenhuma dessas camadas mede quanto do movimento de farmácia da cidade vem de fora dela.",
+    "Habitantes por farmácia está em 1.494 contra mediana nacional de 1.493, percentil 50, parecer Na média. O crescimento demográfico está em 0,15% ao ano, percentil 51, e o crescimento do mercado farmacêutico municipal em 12,38% contra mediana nacional de 12,47%, percentil 50 — os dois Na média. Três indicadores saem Ambíguos por construção, e nenhum deles vira posição boa ou ruim: domicílios nas classes A, B1 e B2 a 24,74%, percentil 78, porque concentração em D/E e concentração em A são as duas fragilidade e o que serve depende da bandeira; a captura a 50,22%, percentil 69, pela ressalva acima; e as farmácias credenciadas ao Farmácia Popular a 27,78%, percentil 49, que é perfil do parque instalado, não folga competitiva.",
+    "O que esta lista não responde, e nenhum recorte dela responderia, é onde dentro de Ubá. Com uma unidade territorial só, a pergunta sobre bairro ou endereço exige um ponto com coordenada, que roda o gate de zoneamento e a análise de concorrência num raio. O analista fechou o recorte em Ubá nesta sessão: a região em volta não foi apurada aqui."
+  ],
+  "fontes": [
+    {
+      "titulo": "Percentis municipais do painel",
+      "fonte": "camadas municipais do dump local das bases do Órbita, comparadas à distribuição nacional dos municípios de cada camada — de 5.249 a 5.571 municípios comparados, conforme o indicador"
+    },
+    {
+      "titulo": "Parecer por número",
+      "fonte": "tabela de direção de indicadores da casa — o rótulo sai da posição no percentil e da direção do indicador, nunca de faixa absoluta"
+    },
+    {
+      "titulo": "Centroide do município",
+      "fonte": "mediana das coordenadas de farmácia da cidade na camada de concorrentes, encaixada na farmácia real mais próxima — aproximação declarada, não geometria oficial"
+    }
+  ],
+  "nao_sabe": [
+    "Onde dentro de Ubá. O acervo tem 1 unidade territorial para o município, e ela cobre a cidade inteira, então nenhuma linha desta tabela distingue um bairro de outro. O que destravaria: um endereço com coordenada, que muda o pedido de mapeamento para dossiê de ponto e roda o gate de zoneamento, a concorrência num raio e o perfil da área.",
+    "A região em volta de Ubá. O recorte foi fechado no município por decisão do analista nesta sessão, então nenhuma praça vizinha foi apurada — nem para dizer que há, nem para dizer que não há. O que destravaria: rodar a mesma apuração com raio em quilômetros a partir da mesma âncora.",
+    "Onde estão as 2 lojas Farmarcas da cidade e a que distância ficam de um endereço candidato. A contagem de lojas e de grupos é do cadastro, por município; este documento não mede distância entre endereços. O que destravaria: a régua de distância mínima do gate de zoneamento, que só roda sobre uma coordenada.",
+    "Quem está pedindo. Este mapeamento não tem solicitante declarado, e por isso a vaga foi calculada para um grupo econômico NOVO. Se quem pedir já for o grupo que opera em Ubá, a leitura da contagem de 1 de 2 é outra e a questão de canibalização passa a existir. O documento não afirma nada sobre canibalização, porque não sabe de quem seria.",
+    "Por que a renda domiciliar per capita está no percentil 17 e o consumo em drogarias por habitante no percentil 95. As duas camadas medem coisas diferentes e o acervo não explica a divergência entre elas. O que destravaria: a composição do gasto das famílias da cidade, que não está neste acervo, e a conversa com quem opera farmácia ali.",
+    "Quanto do movimento de farmácia em Ubá vem dos 10 municípios que ela influencia. A classificação de Centro Sub-Regional A e a contagem de municípios influenciados dizem que a cidade polariza, não quanto fluxo isso traz à porta de uma loja. População flutuante não existe em fonte nenhuma deste acervo. O que destravaria: contagem de passantes em campo no endereço candidato, ou uma fonte de mobilidade contratada — nenhuma das duas está neste acervo, e a primeira é etapa de campo posterior a este documento.",
+    "Se os R$ 151,2 milhões não atendidos são mercado nunca disputado ou praça já testada e perdida. A base é a carteira ATUAL da Farmarcas com histórico retroagido: associado que saiu não aparece como queda, some da série. O que destravaria: o histórico de entrada e saída de associado por praça, que não está neste acervo.",
+    "Se a captura de 50,22% mede mercado fora do alcance do varejo medido ou cobertura fraca do painel do instituto em Ubá. O acervo não separa as duas leituras, e por isso o indicador sai com parecer Ambíguo. O que destravaria: a cobertura do painel do instituto por município, que diria quanto do varejo de Ubá está dentro da medição — essa informação não está neste acervo.",
+    "O quanto o dump envelheceu. Todos os números deste documento vêm do dump local das bases do Órbita com data de 2026-10-26. O que destravaria: uma extração nova das mesmas camadas."
+  ],
+  "campo": [
+    "Confirmar no cadastro de lojas quais são as 2 lojas Farmarcas ativas em Ubá, por CNPJ e coordenada, e não por nome de bandeira, e confirmar que ambas pertencem ao mesmo grupo econômico. Loja ativa sem identificador de grupo preenchido conta como loja e não conta como grupo — se a contagem de grupos subir de 1 para 2, a vaga desta tabela desaparece.",
+    "Levantar os geradores de fluxo e o parque concorrente no entorno do endereço, quando houver um. É etapa obrigatória do processo, posterior a este documento, e nenhuma camada aqui a substitui — o que ela trouxer muda a leitura da folga competitiva do município, que neste painel está no percentil 50.",
+    "Rodar o gate de zoneamento sobre o endereço escolhido antes de qualquer análise de mercado do ponto. A vaga desta tabela é contagem de grupos no município; a régua de distância mínima entre lojas só existe sobre uma coordenada e pode barrar um endereço dentro de uma cidade com vaga, ainda mais com 2 lojas da rede já instaladas.",
+    "Confirmar a bandeira pretendida como popular junto a quem pedir o estudo. Na faixa de população em que Ubá se encontra, a regra de expansão exige bandeira popular do segundo grupo econômico que entra, e é essa exigência que torna a vaga da cidade utilizável — com bandeira convencional, a leitura da mesma linha é outra."
+  ],
+  "provocacoes_empresario": [],
+  "resumo_perguntas": [
+    {
+      "titulo": "A bandeira pretendida é mesmo popular?",
+      "texto": "É a premissa que sustenta a vaga. Ubá tem 103.365 habitantes, 1 de 2 grupos ocupados, e nessa faixa a regra só admite o 2º grupo com bandeira popular. Se a intenção for convencional, a mesma linha passa a ler praça fechada para grupo novo, e o documento inteiro muda de conclusão."
+    },
+    {
+      "titulo": "Quem é o solicitante deste estudo?",
+      "texto": "A vaga foi calculada para um grupo econômico novo, porque o mapeamento não sabe quem pede. Se quem pedir já for o grupo que opera as 2 lojas de Ubá, a contagem de 1 de 2 se lê de outro jeito, a exigência de bandeira popular do 2º grupo não incide sobre ele, e a questão de canibalização passa a existir."
+    },
+    {
+      "titulo": "Já existe um endereço candidato em Ubá?",
+      "texto": "Com uma unidade territorial só, este documento responde Ubá como praça e não onde dentro dela. Com um endereço e coordenada, o próximo passo deixa de ser mapeamento e vira dossiê de ponto, com gate de zoneamento, régua de distância mínima contra as 2 lojas já instaladas, concorrência num raio e perfil da área."
+    }
+  ]
+}
