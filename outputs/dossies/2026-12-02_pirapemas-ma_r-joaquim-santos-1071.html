@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órbita · R. Joaquim Santos, 1071 - Res. Ver. Raimundo Peres, Pirapemas/MA, 65460-000</title>
+<style>
+:root{--roxo:#5b2a8c;--linha:#e3e1e8;--texto:#1d1b22;--fraco:#6c6878;--fundo:#f6f5f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);
+ font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.pag{max-width:1040px;margin:0 auto;padding:24px 16px 60px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.marca{font-size:22px;font-weight:700;color:var(--roxo)}
+.sub{color:var(--fraco);font-size:13px}
+.faixa-end{background:var(--roxo);color:#fff;padding:11px 16px;border-radius:8px;
+ font-weight:600;font-size:13.5px;letter-spacing:.2px}
+.topo{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:14px;margin:14px 0 26px}
+.gate,.resumo{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:14px 16px}
+.gate{border-left:5px solid #444}
+.gate .val{font-size:24px;font-weight:700;margin:2px 0}
+.resumo p{margin:4px 0 10px;font-size:16px}
+.meta{font-size:12.5px;color:var(--fraco)}
+section{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+h3{font-size:14px;margin:20px 0 8px;color:var(--fraco);text-transform:uppercase;letter-spacing:.6px}
+h4{font-size:12.5px;margin:16px 0 7px;color:var(--roxo);font-weight:700}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+ border-radius:7px;background:var(--roxo);color:#fff;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.card{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--roxo);
+ border-radius:8px;padding:11px 13px}
+.rot{font-size:11.5px;color:var(--fraco);text-transform:uppercase;letter-spacing:.5px}
+.val{font-size:19px;font-weight:700;margin-top:3px;word-break:break-word}
+.nota{font-size:11.5px;color:var(--fraco);margin-top:4px}
+/* Alerta de cadastro. Cor própria porque ele não descreve a praça: diz que o
+   número ao lado pode estar errado, e isso tem de se distinguir da nota comum
+   sem virar semáforo de qualidade — não há escala, só presença ou ausência. */
+.alerta-cad{color:#8a5a00}
+
+/* ---------------------------------------------------------------------------
+   Perfil por cidade.
+   O cabeçalho NÃO leva a faixa roxa da tabela de praças, e a seção tem borda e
+   ícone próprios: colada e igual, ela seria lida como continuação da lista e
+   herdaria a ordem por mercado, que é justamente o que não vale aqui.
+   A tira de percentil continua com UMA matiz: ela mostra posição, não
+   qualidade. O juízo vem no chip de parecer ao lado (decisão do PM em
+   2026-11-27), que é por indicador e depende da direção dele — a mesma
+   posição pode ser boa num e ruim noutro, e por isso a tira não é colorida.
+   Não existe tfoot: linha de total ou de média seria a composição que o script
+   se recusa a emitir, reintroduzida pelo CSS. */
+section.painel{border-left:3px solid #2f6b8f;padding-left:14px}
+table.painel-mun{width:100%;border-collapse:collapse;margin-top:10px}
+table.painel-mun th{background:#eef3f6;color:#24323a;text-align:left;
+  font-size:12px;font-weight:700;padding:7px 9px;border-bottom:1px solid #cfdae1}
+table.painel-mun td{padding:8px 9px;border-bottom:1px solid #eef1f3;vertical-align:top}
+table.painel-mun .nota-th{font-weight:400;font-size:10.5px;color:#6b7c86;margin-top:2px}
+.painel-mun .ind{margin-bottom:7px;font-size:11.5px;line-height:1.35}
+.painel-mun .ind:last-child{margin-bottom:0}
+.painel-mun .rot{display:block;color:var(--fraco)}
+.painel-mun .val{font-weight:700;color:#24323a}
+.painel-mun .pn{color:#6b7c86;margin-left:5px}
+.painel-mun .faixa-pct{display:inline-block;position:relative;width:54px;height:4px;
+  background:#dfe6ea;border-radius:2px;margin:0 2px 0 6px;vertical-align:middle}
+.painel-mun .faixa-pct i{position:absolute;top:-2px;width:2px;height:8px;
+  background:#2f6b8f;border-radius:1px}
+@media print{section.painel{break-inside:avoid}}
+/* Parecer por número (2026-11-27). Cinco rótulos discretos, sem escala
+   contínua e sem total: cada chip fala de um número contra o referente dele. */
+.parecer{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;
+  padding:1px 7px;border-radius:9px;border:1px solid;vertical-align:middle;white-space:nowrap}
+.p-bom{color:#0f6b3c;background:#e6f4ec;border-color:#9fd3b5}
+.p-medio{color:#4a4a55;background:#f0f0f3;border-color:#cfcfd8}
+.p-ruim{color:#9a2f1f;background:#fbeae6;border-color:#eab3a8}
+.p-ambiguo{color:#7a5600;background:#fdf3dc;border-color:#ecd394}
+.p-semref{color:#6c6878;background:#fff;border-color:#dcdae2;font-weight:600}
+.parecer-porque{font-size:11.5px;color:var(--fraco);margin-left:5px}
+.parecer-linha{display:block;margin-top:5px}
+.painel-mun .parecer-ind{margin-top:2px}
+table.parecer-tab{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+table.parecer-tab th{text-align:left;font-size:11.5px;color:var(--fraco);font-weight:700;
+  padding:6px 8px;border-bottom:1px solid var(--linha)}
+table.parecer-tab td{padding:7px 8px;border-bottom:1px solid #f0eff3;vertical-align:top}
+/* Para conversar com o empresário. */
+section.provocacoes{border-left:4px solid #5b2a8c}
+.prov-intro{margin:0 0 10px;color:var(--fraco);font-size:13.5px}
+ol.prov{list-style:none;margin:0;padding:0}
+ol.prov li{padding:10px 0;border-bottom:1px solid #f0eff3}
+ol.prov li:last-child{border-bottom:0}
+.prov-perg{font-size:15px}
+.prov-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  border-radius:11px;background:#5b2a8c;color:#fff;font-size:11.5px;font-weight:700;margin-right:8px}
+.prov-tema{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;
+  color:#5b2a8c;border:1px solid #d9c9ec;border-radius:9px;padding:0 7px;margin-right:7px}
+.prov-achado{font-size:13px;color:var(--texto);margin:5px 0 0 30px}
+.prov-muda{font-size:12.5px;color:var(--fraco);margin:4px 0 0 30px}
+@media print{section.provocacoes{break-inside:avoid}}
+.lente{border:1px solid;border-left-width:4px;border-radius:8px;padding:11px 14px;margin-bottom:10px}
+.lente-tit{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.lente p{margin:9px 0 0;text-align:justify}
+.lente p.abertura{font-size:15.5px;margin-top:7px}
+.lente b{font-weight:700}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swot .lente{margin-bottom:0}
+.swot .lente p{text-align:left;font-size:14.5px}
+.swot .lente p.abertura{font-size:15px}
+.swot-eixo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:7px}
+.swot-eixo span{font-size:11px;color:var(--fraco);text-transform:uppercase;letter-spacing:.6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--roxo);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:7px 10px;border-bottom:1px solid var(--linha)}
+tr.tem td{background:#fbf9ff;font-weight:600}
+.faixa{display:inline-block;min-width:26px;text-align:center;border-radius:4px;
+ padding:1px 7px;color:#fff;font-weight:700;font-size:12px;background:#888}
+.f1{background:#e3b505}.f2{background:#1f9d55}.f3{background:#e8730c}.f4{background:#2563eb}
+.f5{background:#06b6d4}.f6{background:#dc2626}.f7{background:#7c3aed}.f8{background:#a3a635}
+.split{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.split-cards{display:grid;gap:10px}
+.split-graf{text-align:center}
+.legenda{font-size:12px;color:var(--fraco);margin-top:6px}
+.p{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 12px}
+.azul{background:#3b7ddd}.rosa{background:#e8558f}
+.vazio{color:var(--fraco);font-size:12.5px;margin-top:9px}
+/* Ressalva de qualidade do dado: fica do lado do numero que ela ressalva, e
+   nao na secao recolhida de lacunas — e defeito conhecido do registro, nao
+   coisa que o dossie deixou de saber. */
+.alerta-dado{margin:14px 0 0;padding:12px 14px;border-radius:9px;
+ background:#fdf3e8;border:1px solid #e3b887;font-size:13px;line-height:1.5}
+.alerta-dado ul{margin:7px 0 0;padding-left:19px}
+.alerta-dado li{margin:3px 0}
+sup.ref{color:var(--roxo);font-weight:700;font-size:11px;margin-left:2px}
+table.fontes td{vertical-align:top;font-size:13px}
+table.fontes td.n{color:var(--roxo);font-weight:700;width:34px}
+ul.proc{margin:0;padding-left:19px;font-size:13.5px}
+ul.proc li{margin:4px 0}
+.explica{background:#faf9fc;border-left:3px solid var(--roxo);border-radius:0 6px 6px 0;
+ padding:10px 13px;margin:0 0 14px;font-size:13.5px;color:#3a3744;text-align:justify}
+td .nota{margin-top:2px;max-width:330px}
+.lacunas ul{margin:0;padding-left:19px}.lacunas li{margin:5px 0}
+details.lacunas{background:#fff;border:1px solid var(--linha);border-radius:10px;
+ padding:18px;margin-bottom:16px}
+details.lacunas>summary{font-size:17px;font-weight:700;display:flex;align-items:center;
+ gap:9px;cursor:pointer;list-style:none;margin:0}
+details.lacunas>summary::-webkit-details-marker{display:none}
+details.lacunas>summary .qtd{font-size:12px;font-weight:600;color:var(--fraco)}
+details.lacunas>summary .seta{margin-left:auto;font-size:12px;font-weight:600;color:var(--roxo)}
+details.lacunas:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.lacunas[open]>summary .seta::after{content:"ocultar ▾"}
+details.lacunas>.corpo-lac{margin-top:14px}
+/* Fontes: mesma regra da secao de lacunas, em bloco proprio. Ela e o lastro do
+   dossie e nao sai do documento — so deixa de ocupar a tela inteira no fim. */
+details.recolhido{background:#fff;border:1px solid var(--linha);border-radius:10px;
+ padding:18px;margin-bottom:16px}
+details.recolhido>summary{font-size:17px;font-weight:700;display:flex;align-items:center;
+ gap:9px;cursor:pointer;list-style:none;margin:0}
+details.recolhido>summary::-webkit-details-marker{display:none}
+details.recolhido>summary .qtd{font-size:12px;font-weight:600;color:var(--fraco)}
+details.recolhido>summary .seta{margin-left:auto;font-size:12px;font-weight:600;color:var(--roxo)}
+details.recolhido:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.recolhido[open]>summary .seta::after{content:"ocultar ▾"}
+details.recolhido>.corpo-rec{margin-top:14px}
+/* Explicacao de bloco: o rotulo fica a vista, o texto a um clique. Discreta de
+   proposito — ela acompanha um numero, nao disputa com ele. */
+details.explica-rec{background:#faf9fc;border-left:3px solid var(--roxo);
+ border-radius:0 6px 6px 0;padding:8px 13px;margin:0 0 14px}
+details.explica-rec>summary{display:flex;align-items:center;gap:9px;cursor:pointer;
+ list-style:none;font-size:12.5px;font-weight:700;color:var(--roxo)}
+details.explica-rec>summary::-webkit-details-marker{display:none}
+details.explica-rec>summary .seta{margin-left:auto;font-size:11px;font-weight:600;
+ color:var(--fraco)}
+details.explica-rec:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.explica-rec[open]>summary .seta::after{content:"ocultar ▾"}
+details.explica-rec>.corpo-exp{margin-top:8px;font-size:13.5px;color:#3a3744;
+ text-align:justify}
+/* Impressao abre o bloco: em PDF nao ha clique, e lacuna que some do papel
+   volta a ser lacuna silenciada. Vale igual para Fontes e para as explicacoes:
+   no papel elas sao exatamente o que alguem conferindo o dossie procura. */
+@media print{details.lacunas>.corpo-lac,details.recolhido>.corpo-rec,
+ details.explica-rec>.corpo-exp{display:block!important;
+ content-visibility:visible!important}details.lacunas>summary .seta,
+ details.recolhido>summary .seta,details.explica-rec>summary .seta{display:none}}
+footer{color:var(--fraco);font-size:12px;text-align:center;padding:10px 4px}
+@media(max-width:760px){.topo,.split,.swot{grid-template-columns:1fr}.swot-eixo{display:none}}
+@media print{body{background:#fff}section{break-inside:avoid;box-shadow:none}
+ .swot .lente{break-inside:avoid}}
+</style></head>
+<body><div class="pag"><header>
+  <div class="marca">Órbita · Dossiê de Região</div>
+  <div class="sub">Leitura de região para análise de ponto — <b>sem score</b> ·
+    dump de 2026-10-26 · cadastro de lojas de 2026-11-10</div>
+</header>
+<div class="faixa-end">R. Joaquim Santos, 1071 - Res. Ver. Raimundo Peres, Pirapemas/MA, 65460-000</div>
+<section class="topo">
+  <div class="gate" style="border-color:#0f7b45">
+    <div class="rot">Zoneamento</div>
+    <div class="val" style="color:#0f7b45">Liberado</div>
+    <div class="nota">Até 60 mil → 1 grupo econômico, sem expansão adicional</div>
+    
+  </div>
+  <div class="resumo">
+    <div class="rot">Em uma linha</div>
+    <p>Ponto novo de bandeira popular numa praça de 17.714 habitantes onde a rede não opera e o teto de zoneamento tem uma única vaga, ainda livre.</p>
+    <div class="meta">Solicitante: <b>já associado</b> ·
+      Bandeira: <b>Ultra Popular</b> (popular) ·
+      População do município (Censo 2022): <b>17.714</b></div>
+  </div>
+</section>
+<section>
+  <h2><span class="ic">◆</span> Leitura da região</h2>
+  <div class="swot-eixo"><span>A favor</span><span>Contra</span></div><div class="swot"><div class="lente" style="border-color:#0f7b45;background:#e8f6ee"><div class="lente-tit" style="color:#0f7b45">Forças</div><p class="abertura">O que a praça é hoje, a favor: um mercado medido que cresce, sem nenhuma presença da rede, e um miolo de 300 m mais denso e mais rico que o entorno.</p><p><b>A receita medida na praça cresceu 7,32% sobre o acumulado anterior</b> O acumulado de 12 meses anterior era de R$ 4.429.904,30 na única unidade territorial do município, e a receita medida da rede nela é de R$ 0,00 — o mercado medido da praça está inteiro com concorrentes.</p><p><b>A densidade no raio de 300 m é de 4.232,1 habitantes por km²</b> No anel de 5 km ela cai para 195,1 habitantes por km². O ponto está no trecho adensado da cidade, e a demanda a pé se concentra aí — fora do miolo, o entorno é rural.<span class="parecer-linha"><span class="parecer p-bom" title="acima (referente: anel de 5 km); aqui mais é melhor · mais gente por km² concentra a demanda a pé; leitura de centralidade, como a urbanização">Bom</span> <span class="parecer-porque">acima (referente: anel de 5 km); aqui mais é melhor</span></span></p><p><b>A renda por habitante no raio de 300 m é de R$ 644,36</b> No anel de 5 km ela é de R$ 434,32. O miolo em volta do ponto tem poder de compra acima do resto da área de influência, ainda que o município inteiro esteja no terço de baixo do país.<span class="parecer-linha"><span class="parecer p-bom" title="acima (referente: anel de 5 km); aqui mais é melhor · renda abaixo da mediana é Fragilidade nas lentes da casa">Bom</span> <span class="parecer-porque">acima (referente: anel de 5 km); aqui mais é melhor</span></span></p><p><b>O preço médio por unidade nos bricks vizinhos, de 39,9 a 59,8 km do ponto, vai de R$ 22,19 a R$ 24,67</b> No Maranhão inteiro ele é de R$ 27,32. Para uma bandeira popular, o patamar de preço mais baixo da região conversa com o formato.<span class="parecer-linha"><span class="parecer p-bom" title="abaixo (referente: Maranhão); aqui menos é melhor · bandeira popular conversa melhor com preço baixo; para convencional a casa não tem direção">Bom</span> <span class="parecer-porque">abaixo (referente: Maranhão); aqui menos é melhor</span></span></p></div><div class="lente" style="border-color:#b4503c;background:#fdeee9"><div class="lente-tit" style="color:#b4503c">Fragilidades</div><p class="abertura">O que a praça é hoje, contra: um município pobre pela distribuição nacional e um concorrente colado no endereço.</p><p><b>A renda domiciliar per capita do município é de R$ 230,52</b> A mediana nacional é de R$ 456,30, e Pirapemas fica no percentil 13 entre 5.565 municípios comparados. É metade da mediana do país, e isso limita o ticket que a loja consegue praticar.<span class="parecer-linha"><span class="parecer p-ruim" title="no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade · renda abaixo da mediana é Fragilidade nas lentes da casa">Ruim</span> <span class="parecer-porque">no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade</span></span></p><p><b>O desenvolvimento municipal está em 0,4555, no percentil 11 do país</b> A mediana nacional é 0,61, e o que puxa o índice para baixo é emprego e renda, em 0,2907 — contra 0,5571 em educação e 0,5188 em saúde. A fragilidade da praça é de ocupação e renda, não de infraestrutura social.<span class="parecer-linha"><span class="parecer p-ruim" title="no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade · desenvolvimento acima da mediana é Força nas lentes da casa">Ruim</span> <span class="parecer-porque">no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade</span></span></p><p><b>Há uma farmácia independente a 130 m, na mesma rua do ponto</b> É a única dentro do raio de 300 m. Em 5 km são quatro, todas no Centro: duas a 433 m e uma a 543 m, sendo três independentes e uma de associação.<span class="parecer-linha"><span class="parecer p-semref" title="sem referente coerente — não há distribuição de referência para contagem de farmácias num raio">Sem referência</span> <span class="parecer-porque">sem referente coerente — não há distribuição de referência para contagem de farmácias num raio</span></span></p><p><b>54,35% dos domicílios do município estão nas classes D e E</b> A classe C2 responde por 25,66% e a C1 por 11,73%; na ponta de cima, B2 fica em 6,59%, B1 em 1,39% e A em 0,28%. O município é de base popular por construção.<span class="parecer-linha"><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — concentração em D/E e concentração em A são, as duas, Fragilidade — o que serve depende da bandeira">Ambíguo</span> <span class="parecer-porque">bom ou ruim depende do contexto — concentração em D/E e concentração em A são, as duas, Fragilidade — o que serve depende da bandeira</span></span></p></div><div class="lente" style="border-color:#1a5fb4;background:#e9f0fb"><div class="lente-tit" style="color:#1a5fb4">Oportunidades</div><p class="abertura">O que este grupo passa a ter aqui que hoje não tem, e que a concorrência da região não tem.</p><p><b>O credenciamento ao Farmácia Popular é alavanca em aberto</b> Apenas 2 das 12 farmácias da cidade operam credenciadas, e o gasto estimado da população em medicamentos é de R$ 8.148.384, sem periodicidade declarada na base. Dez farmácias deixam esse canal de lado, e quem entra credenciado disputa demanda que hoje nenhuma delas atende por ele.</p><p><b>Entrar com porte de rede num parque de farmácia independente e de associação</b> A loja média do canal independente fatura R$ 39.157,58 por mês no Maranhão e a de associações e franquias, R$ 138.908,62, contra R$ 561.401,74 da loja média do grupo no mesmo estado. Nenhuma das quatro concorrentes do raio de 5 km opera com essa estrutura.</p></div><div class="lente" style="border-color:#8b3a62;background:#fbeaf2"><div class="lente-tit" style="color:#8b3a62">Dificuldades</div><p class="abertura">O que vai ter de ser atravessado para a operação dar certo neste endereço.</p><p><b>O dimensionamento da loja tem de partir do quartil inferior da bandeira, não da mediana</b> A receita medida na unidade territorial de Pirapemas é de R$ 4.753.969,55 ao ano. Entre as 90 lojas Ultra Popular no modelo popular do Maranhão, o quartil inferior é de R$ 341.485,77 por mês e a menor receita medida é de R$ 58.633,59 — é desse patamar que o dimensionamento tem de partir, e não da mediana estadual de R$ 556.652,10: numa cidade de 17.714 habitantes, a referência comparável está na ponta de baixo dessa distribuição, que é apurada em praças de todos os portes.</p><p><b>Sem público vindo de fora, o crescimento depende de recompra dos mesmos moradores</b> Na classificação da rede urbana de 2018 a cidade é hierarquia 5 e influencia 0 municípios, com a demanda de maior complexidade atendida em São Luís. Não há fluxo pendular a captar: a receita terá de ser construída sobre recompra dos 17.714 habitantes do próprio município, o que cobra frequência de visita e uma política de preço que a sustente.</p><p><b>O que a praça compra na farmácia e o que a área teria para gastar apontam para lados opostos</b> O mix medido de venda na unidade territorial é 64% prescrição e 26% MIP e OTC, com beleza, pele e cabelos em 3%, higiene em 1% e nutrição e suplementos em 1%; já o potencial de consumo dos setores do raio de 300 m põe R$ 659.295,84 em higiene, beleza e nutrição, ou 60,8% do total, contra R$ 424.321,98 em medicamentos. O sortimento terá de ser decidido sem que as duas leituras se reconciliem.</p></div></div>
+</section>
+<section>
+  <h2><span class="ic">◉</span> Detalhes da região analisada</h2>
+  <div class="cards">
+    <div class="card" style="border-left-color:#6b2fb5"><div class="rot">População na área</div><div class="val">1.191 habitantes</div><div class="nota">4 setores censitários no raio</div></div>
+    <div class="card" style="border-left-color:#6b2fb5"><div class="rot">Raio de estudo</div><div class="val">300 m</div><div class="nota">comparado também a 5.000 m</div></div>
+    <div class="card" style="border-left-color:#6b2fb5"><div class="rot">Domicílios</div><div class="val">299</div><div class="nota">3,96 moradores por domicílio</div></div>
+    <div class="card" style="border-left-color:#6b2fb5"><div class="rot">Potencial de consumo</div><div class="val">R$ 1.083.617,82</div><div class="nota">drogarias, rateado pela fração de cada setor no raio</div></div>
+    <div class="card" style="border-left-color:#6b2fb5"><div class="rot">Método de rateio</div><div class="val">proporcional por área</div><div class="nota">cobertura do círculo: 100,0% · 4 setores</div></div>
+  </div>
+</section>
+<section>
+  <h2><span class="ic">↗</span> Contexto macroeconômico</h2>
+  
+  <div class="cards">
+    <div class="card" style="border-left-color:#1a5fb4"><div class="rot">Densidade demográfica</div><div class="val">4.232 hab/km²</div><div class="nota">média dos setores do raio</div></div>
+    <div class="card" style="border-left-color:#0f7b45"><div class="rot">Renda média por habitante</div><div class="val">R$ 644,36</div><div class="nota">setores do raio</div></div>
+    <div class="card" style="border-left-color:#0f7b45"><div class="rot">Renda média domiciliar</div><div class="val">R$ 1.174,50</div><div class="nota">setores do raio</div></div>
+    <div class="card" style="border-left-color:#6b2fb5"><div class="rot">Verticalização</div><div class="val">0,0%</div><div class="nota">domicílios em apartamento — casas x apartamentos</div></div>
+    
+  </div>
+  
+  <h3>Cada indicador do município contra o país — se aquele número é bom ou ruim</h3>
+  
+  <table class="parecer-tab"><thead><tr><th>Indicador</th><th>Valor</th><th>Mediana nacional</th>
+  <th>Posição</th><th>Parecer</th></tr></thead><tbody><tr><td>Renda domiciliar per capita</td><td>R$ 230,52</td><td>R$ 456,30</td><td>p13 de 5.565</td><td><span class="parecer p-ruim" title="no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade · renda abaixo da mediana é Fragilidade nas lentes da casa">Ruim</span> <span class="parecer-porque">no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade</span></td></tr><tr><td>Índice de potencial de consumo (IPC)</td><td>0,0033</td><td>0,0000</td><td>p47 de 5.571</td><td><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — é total, proxy de porte; porte do mercado local não prevê faturamento de loja (correlação medida −0,003)">Ambíguo</span> <span class="parecer-porque">bom ou ruim depende do contexto — é total, proxy de porte; porte do mercado local não prevê faturamento de loja (correlação medida −0,003)</span></td></tr><tr><td>PIB per capita</td><td>R$ 10.470,22</td><td>R$ 29.893,52</td><td>p2 de 5.571</td><td><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — em cidade industrial ou de mineração mede a planta, não a carteira de quem entra na loja">Ambíguo</span> <span class="parecer-porque">bom ou ruim depende do contexto — em cidade industrial ou de mineração mede a planta, não a carteira de quem entra na loja</span></td></tr><tr><td>Desenvolvimento municipal (IFDM)</td><td>0,4555</td><td>0,6100</td><td>p11 de 5.549</td><td><span class="parecer p-ruim" title="no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade · desenvolvimento acima da mediana é Força nas lentes da casa">Ruim</span> <span class="parecer-porque">no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade</span></td></tr><tr><td>Habitantes por farmácia</td><td>1.511,8</td><td>1.492,6</td><td>p51 de 5.541</td><td><span class="parecer p-medio" title="no terço do meio (referente: municípios do país); aqui mais é melhor · percentil alto = menos saturado; saturação é Fragilidade nas lentes — vale se a base de farmácias cobrir bem a cidade">Na média</span> <span class="parecer-porque">no terço do meio (referente: municípios do país); aqui mais é melhor</span></td></tr></tbody></table>
+</section>
+<section>
+  <h2><span class="ic">$</span> Microterritório e concorrência</h2>
+  <div class="cards">
+    <div class="card" style="border-left-color:#c0397a"><div class="rot">Vendas totais na cidade</div><div class="val">R$ 378.362,98</div><div class="nota">3 lojas com faixa declarada no município · soma de rótulos de faixa — o campo tem 8 valores, um por faixa, e classifica a loja em vez de medir a venda</div></div>
+    <div class="card" style="border-left-color:#1a5fb4"><div class="rot">Média da faixa por loja</div><div class="val">—</div><div class="nota">média mensal dos rótulos de faixa das lojas do raio — não é faturamento medido</div></div>
+    <div class="card" style="border-left-color:#c0397a"><div class="rot">Vendas totais no raio</div><div class="val">—</div><div class="nota">soma das faixas de 0 lojas classificadas · o campo tem 8 valores, um por faixa — classifica a loja, não mede a venda</div></div>
+    <div class="card" style="border-left-color:#b4503c"><div class="rot">Concorrentes em 300 m</div><div class="val">1</div><div class="nota">4 em 5.000 m</div></div>
+    <div class="card" style="border-left-color:#0f7b45"><div class="rot">Lojas Farmarcas no raio</div><div class="val">0</div><div class="nota">pelo cadastro de lojas (CNPJ + coordenada)</div></div>
+    
+  </div>
+  
+  <h3>Quanto vende uma loja — três fontes independentes</h3>
+  
+  <h4>Concorrentes da praça — em que faixa de faturamento eles caem</h4>
+  
+  <div class="cards">
+    <div class="card" style="border-left-color:#1a5fb4"><div class="rot">Faixa mais baixa ocupada</div><div class="val">R$ 126.120,99</div><div class="nota">faixa, entre as 3 lojas do município classificadas · o campo tem 8 valores, um por faixa — não mede a loja</div></div>
+    <div class="card" style="border-left-color:#0f7b45"><div class="rot">Faixa mediana</div><div class="val">R$ 126.120,99</div><div class="nota">faixa, entre as 3 lojas do município classificadas · o campo tem 8 valores, um por faixa — não mede a loja</div></div>
+    <div class="card" style="border-left-color:#c0397a"><div class="rot">Faixa mais alta ocupada</div><div class="val">R$ 126.120,99</div><div class="nota">faixa, entre as 3 lojas do município classificadas · o campo tem 8 valores, um por faixa — não mede a loja</div></div>
+  </div>
+  <h4>Mercado do raio — régua medida por canal</h4>
+  <div class="cards">
+    <div class="card" style="border-left-color:#6b2fb5"><div class="rot">Mercado em 300 m</div><div class="val">R$ 39.157,58</div><div class="nota">1 de 1 lojas em 300 m · fonte: receita e PDVs por canal da IQVIA</div></div>
+    <div class="card" style="border-left-color:#b4503c"><div class="rot">Mercado em 5.000 m</div><div class="val">R$ 256.381,36</div><div class="nota">4 de 4 lojas em 5.000 m · fonte: receita e PDVs por canal da IQVIA</div></div>
+  </div>
+  <table><thead><tr><th>Canal</th><th>Por loja/mês</th><th>Lojas em 300 m</th><th>Lojas em 5.000 m</th></tr></thead><tbody><tr><td>ABRAFARMA</td><td>R$ 792.043,63</td><td>—</td><td>—</td></tr><tr><td>Grupo Farmarcas</td><td>R$ 561.401,74</td><td>—</td><td>—</td></tr><tr><td>FEBRAFAR</td><td>R$ 157.549,40</td><td>—</td><td>—</td></tr><tr class="tem"><td>Associações e franquias</td><td>R$ 138.908,62</td><td>—</td><td>1</td></tr><tr><td>Outras redes corporativas</td><td>R$ 125.381,12</td><td>—</td><td>—</td></tr><tr class="tem"><td>Independentes</td><td>R$ 39.157,58</td><td>1</td><td>3</td></tr></tbody></table>
+  
+
+  <h4>Lojas do grupo — receita medida · Ultra Popular em MA</h4>
+  <div class="cards">
+    <div class="card" style="border-left-color:#1a5fb4"><div class="rot">Menor receita medida</div><div class="val">R$ 58.633,59</div><div class="nota">90 loja(s) do grupo em MA, receita apurada por instituto e cruzada por CNPJ · fonte: base de faturamento da IQVIA e cadastro de lojas</div></div>
+    <div class="card" style="border-left-color:#0f7b45"><div class="rot">Receita mediana medida</div><div class="val">R$ 556.652,10</div><div class="nota">90 loja(s) do grupo em MA, receita apurada por instituto e cruzada por CNPJ · fonte: base de faturamento da IQVIA e cadastro de lojas</div></div>
+    <div class="card" style="border-left-color:#c0397a"><div class="rot">Maior receita medida</div><div class="val">R$ 2.613.181,71</div><div class="nota">90 loja(s) do grupo em MA, receita apurada por instituto e cruzada por CNPJ · fonte: base de faturamento da IQVIA e cadastro de lojas</div></div>
+    <div class="card" style="border-left-color:#6b2fb5"><div class="rot">Mesma bandeira, rede inteira</div><div class="val">R$ 442.847,15</div><div class="nota">mediana de 890 loja(s) · mesma fonte, recorte nacional</div></div>
+  </div>
+
+  <h3>Venda mensal aproximada — raio de estudo</h3>
+  <table><thead><tr><th>Máxima</th><th>Mínima</th><th>Classificação</th><th>Concorrentes no raio</th></tr></thead><tbody><tr><td>Acima</td><td>R$ 1.336.854,12</td><td><span class="faixa f1">1</span></td><td>—</td></tr><tr><td>R$ 1.336.854,11</td><td>R$ 846.655,41</td><td><span class="faixa f2">2</span></td><td>—</td></tr><tr><td>R$ 846.655,40</td><td>R$ 549.075,62</td><td><span class="faixa f3">3</span></td><td>—</td></tr><tr><td>R$ 549.075,61</td><td>R$ 388.442,64</td><td><span class="faixa f4">4</span></td><td>—</td></tr><tr><td>R$ 388.442,63</td><td>R$ 271.181,25</td><td><span class="faixa f5">5</span></td><td>—</td></tr><tr><td>R$ 271.181,24</td><td>R$ 162.244,26</td><td><span class="faixa f6">6</span></td><td>—</td></tr><tr><td>R$ 162.244,25</td><td>R$ 89.997,74</td><td><span class="faixa f7">7</span></td><td>—</td></tr><tr><td>R$ 89.997,74</td><td>Abaixo</td><td><span class="faixa f8">8</span></td><td>—</td></tr></tbody></table>
+</section>
+<section>
+  <h2><span class="ic">◷</span> Potencial de consumo da região analisada</h2>
+  
+  <div class="split">
+    <div class="split-cards">
+      <div class="card" style="border-left-color:#6b2fb5"><div class="rot">Potencial de consumo total</div><div class="val">R$ 1.083.617,82</div><div class="nota">médio potencial de captura</div></div>
+      <div class="card" style="border-left-color:#3b7ddd"><div class="rot">Medicamentos</div><div class="val">R$ 424.321,98</div><div class="nota">39,2% do total</div></div>
+      <div class="card" style="border-left-color:#e8558f"><div class="rot">Higiene, Beleza &amp; Nutrição</div><div class="val">R$ 659.295,84</div><div class="nota">60,8% do total</div></div>
+    </div>
+    <div class="split-graf">
+      <svg viewBox="0 0 180 180" width="190" height="190" role="img"
+  aria-label="Medicamentos 39%, Higiene, Beleza &amp; Nutrição 61%">
+  <circle cx="90" cy="90" r="70" fill="none" stroke="#e8558f" stroke-width="34"/>
+  <circle cx="90" cy="90" r="70" fill="none" stroke="#3b7ddd" stroke-width="34"
+     stroke-dasharray="172.41 267.41" transform="rotate(-90 90 90)"/>
+</svg>
+      <div class="legenda"><span class="p azul"></span>Medicamentos
+        <span class="p rosa"></span>Higiene, Beleza &amp; Nutrição</div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2><span class="ic">⚑</span> Geradores de fluxo em 500 m</h2>
+  
+  
+  <table><thead><tr><th>Categoria e por que gera fluxo</th><th>Em 500 m</th><th>Em 1.500 m</th><th>Mais próximo</th><th>Exemplos nomeados</th></tr></thead><tbody><tr><td><b>Saude</b><div class='nota'>consulta e exame trazem paciente e acompanhante, muitos com receita na mão ao sair</div></td><td>0</td><td>0</td><td>—</td><td></td></tr><tr><td><b>Creche Escola</b><div class='nota'>entrada e saída concentram pais e responsáveis em horário fixo, todo dia útil</div></td><td>1</td><td>3</td><td>464 m</td><td>Centro de Ensino Ribamar Pinheiro, Ji Pato Donald, Centro de Ensino Pirapemas</td></tr><tr><td><b>Mercado Supermercado</b><div class='nota'>compra de rotina puxa a mesma pessoa várias vezes por semana</div></td><td>0</td><td>0</td><td>—</td><td></td></tr><tr><td><b>Banco Loteria</b><div class='nota'>fila e pagamento prendem a pessoa no quarteirão, e o idoso é público de medicamento contínuo</div></td><td>0</td><td>0</td><td>—</td><td></td></tr><tr><td><b>Transporte</b><div class='nota'>ponto e terminal despejam fluxo de passagem — o passante que não mora nem trabalha aqui</div></td><td>1</td><td>1</td><td>486 m</td><td>Pirapemas</td></tr><tr><td><b>Moradia Coletiva</b><div class='nota'>prédio concentra muita gente em pouca área, com compra de conveniência a pé</div></td><td>0</td><td>0</td><td>—</td><td></td></tr><tr><td><b>Moradia Individual</b><div class='nota'>casa indica bairro residencial, de compra planejada e menos passagem</div></td><td>0</td><td>0</td><td>—</td><td></td></tr><tr><td><b>Comercio Servicos</b><div class='nota'>densidade comercial é o que faz a rua ter movimento ao longo do dia</div></td><td>0</td><td>0</td><td>—</td><td></td></tr><tr><td><b>Lazer Culto</b><div class='nota'>igreja, praça e academia concentram fluxo em horários e dias específicos</div></td><td>1</td><td>2</td><td>450 m</td><td></td></tr></tbody></table><p class='vazio'>Equipamento sem nome no mapa entra na contagem e fica fora da coluna de exemplos. Cobertura é colaborativa: ausência aqui não é ausência no mundo.</p>
+</section>
+<section>
+  <h2><span class="ic">↗</span> Onde mais olhar — mesma UF</h2>
+  <table><thead><tr><th>Praça (município — localidade) e por que olhar</th><th>Mercado não atendido</th><th>Potencial e captura do município</th><th>Preço médio</th><th>Cresc.</th><th>Lojas</th><th>Zoneamento</th></tr></thead><tbody><tr><td><b>CANTANHEDE/MA</b><div class='nota'>a 20 km do ponto pedido; mercado de R$ 5,5 milhões sem receita nossa dentro, no município; nenhuma loja Farmarcas na cidade; mercado crescendo 17%; 22% do potencial anual do município já capturado.</div></td><td><b>R$ 5,5 milhões</b><div class='nota'>R$ 5.466.635</div></td><td>R$ 24.862.923<div class='nota'>potencial anual do município · captura de 22,0% pelo município</div></td><td>—<div class='nota'>por unidade</div></td><td>17,0%</td><td>0</td><td style='color:#0f7b45;font-weight:600'>cabe grupo novo — 0 de 1, 1 vaga(s)</td></tr><tr><td><b>MATÕES DO NORTE/MA</b><div class='nota'>a 32 km do ponto pedido; mercado de R$ 817 mil sem receita nossa dentro, no município; nenhuma loja Farmarcas na cidade; mercado crescendo 20%; 6% do potencial anual do município já capturado.</div></td><td><b>R$ 817 mil</b><div class='nota'>R$ 817.195</div></td><td>R$ 12.756.834<div class='nota'>potencial anual do município · captura de 6,4% pelo município</div></td><td>—<div class='nota'>por unidade</div></td><td>20,0%</td><td>0</td><td style='color:#0f7b45;font-weight:600'>cabe grupo novo — 0 de 1, 1 vaga(s)</td></tr><tr><td><b>ITAPECURU MIRIM/MA</b><div class='nota'>a 39 km do ponto pedido; mercado de R$ 51,5 milhões sem receita nossa dentro, no município; 1 loja(s) Farmarcas já na cidade; mercado crescendo 16%; 85% do potencial anual do município já capturado.</div></td><td><b>R$ 51,5 milhões</b><div class='nota'>R$ 51.540.350</div></td><td>R$ 71.631.127<div class='nota'>potencial anual do município · captura de 85,2% pelo município</div></td><td>—<div class='nota'>por unidade</div></td><td>16,0%</td><td>1</td><td style='color:#0f7b45;font-weight:600'>cabe grupo novo — 1 de 2, 1 vaga(s)</td></tr><tr><td><b>VARGEM GRANDE/MA</b><div class='nota'>a 40 km do ponto pedido; mercado de R$ 18,9 milhões sem receita nossa dentro, no município; nenhuma loja Farmarcas na cidade; mercado crescendo 13%; 39% do potencial anual do município já capturado; preço médio de R$ 22,19 por unidade.</div></td><td><b>R$ 18,9 milhões</b><div class='nota'>R$ 18.929.080</div></td><td>R$ 48.772.559<div class='nota'>potencial anual do município · captura de 38,8% pelo município</div></td><td>R$ 22,19<div class='nota'>por unidade</div></td><td>13,0%</td><td>0</td><td style='color:#0f7b45;font-weight:600'>cabe grupo novo — 0 de 1, 1 vaga(s)</td></tr><tr><td><b>PRESIDENTE VARGAS/MA</b><div class='nota'>a 42 km do ponto pedido; mercado de R$ 1,4 milhões sem receita nossa dentro, no município; nenhuma loja Farmarcas na cidade; mercado crescendo 17%; 16% do potencial anual do município já capturado.</div></td><td><b>R$ 1,4 milhões</b><div class='nota'>R$ 1.360.534</div></td><td>R$ 8.497.474<div class='nota'>potencial anual do município · captura de 16,0% pelo município</div></td><td>—<div class='nota'>por unidade</div></td><td>17,0%</td><td>0</td><td style='color:#0f7b45;font-weight:600'>cabe grupo novo — 0 de 1, 1 vaga(s)</td></tr><tr><td><b>MIRANDA DO NORTE/MA</b><div class='nota' style='color:#b4503c'><b>Vaga ocupada</b> — esta praça entra na lista marcada, não é removida</div><div class='nota'>a 43 km do ponto pedido; mercado de R$ 11,0 milhões sem receita nossa dentro, no município; 1 loja(s) Farmarcas já na cidade; mercado crescendo 19%; 40% do potencial anual do município já capturado.</div></td><td><b>R$ 11,0 milhões</b><div class='nota'>R$ 11.013.939</div></td><td>R$ 35.476.535<div class='nota'>potencial anual do município · captura de 39,5% pelo município</div></td><td>—<div class='nota'>por unidade</div></td><td>19,0%</td><td>1</td><td style='color:#b4503c;font-weight:600'>sem vaga — 1 grupo(s) para um teto de 1</td></tr></tbody></table><p class='vazio'>Lista de onde vale rodar um dossiê, não recomendação de abertura. Mercado grande sem a rede dentro pode ser praça aberta ou praça já testada e perdida — crescimento Farmarcas negativo é o segundo caso. UTC não é raio nem bairro: serve para escolher a praça, não o ponto.</p><p class='vazio'><b>A lista está limitada a 150 km deste endereço</b>, medidos até o centro aproximado de cada município — premissa desta análise, não regra da casa. O raio é respeitado sempre: lista curta ou vazia é a resposta, e não vira a lista da UF inteira sem aviso.</p><p class='vazio'><b>Esta tabela mostra 6 das 84 praças do recorte</b>, as mais próximas — 78 ficaram de fora por limite de página. As omitidas não foram julgadas piores: a ordem é por distância, que não mede qualidade de praça.</p><p class='vazio'>Preço médio em branco quando o nome do município aparece abreviado na base de preço e o casamento por nome falha — é ausência da chave, não do dado. Atinge sobretudo as capitais.</p>
+</section>
+<details class="lacunas">
+  <summary><span class="ic">!</span> O que este dossiê NÃO sabe
+    <span class="qtd">30 itens</span><span class="seta"></span></summary>
+  <div class="corpo-lac"><ul><li>Quantas pessoas passam na porta do ponto. O fluxo de passantes não existe em base nenhuma do acervo nem no produto, e é a variável que mais distorce ponto de rua. Aqui ela pesa porque o endereço fica num trecho adensado de uma cidade pequena, onde a diferença entre rua de passagem e rua residencial muda o formato da loja. Destrava com contagem de passantes em campo, em dia útil e em fim de semana, nos turnos de maior movimento.</li><li>O que existe de verdade no entorno de 500 m. O levantamento de equipamentos devolveu apenas 3 etiquetados — uma escola a 464 m, uma estação a 486 m e um parque a 450 m — e nenhum equipamento de saúde, mercado, banco ou comércio. Com tão poucos objetos, o diagnóstico correto é de área não mapeada, não de área vazia, e concluir que não há gerador de fluxo seria ler falta de mapa como falta de equipamento. Destrava com o levantamento de geradores de fluxo em campo, que já é etapa obrigatória do processo.</li><li>Em qual brick o ponto cai. Nenhum brick leva o nome de Pirapemas, então não há preço médio por unidade medido para esta praça: o que existe é a vizinhança, entre 39,9 e 59,8 km, que é proximidade entre centroides e não pertencimento. Sem isso, o patamar de preço que a loja vai praticar é inferido da região e não da cidade. Destrava com o mapa de bricks com polígono, que o acervo não traz.</li><li>Qual é a participação da rede na unidade territorial. A unidade está ausente da base de participação de mercado, então o valor de 0% é inferido da receita medida, e participação ausente não é a mesma coisa que participação zero. Isso importa porque a leitura de praça inteiramente concorrente se apoia nesse número. Destrava com a base de participação por unidade territorial contemplando esta praça.</li><li>Se o ponto respeita a distância mínima entre lojas. A checagem de distância mínima não roda abaixo de 60 mil habitantes, e Pirapemas tem 17.714 pelo Censo 2022 — é premissa de implementação, não texto da regra. Como não há loja da rede na cidade, não há contra o que medir hoje, mas o dossiê não pode afirmar que a régua de 300 m para mesma bandeira e 500 m para outra foi verificada. Destrava com a aplicação explícita da régua pela área responsável pela regra.</li><li>Quantas farmácias a cidade tem. Duas camadas discordam: a do Farmácia Popular registra 12 farmácias no município e a camada de concorrentes localiza 4 dentro de 5 km. A diferença muda a leitura de disputa e o indicador de saturação de 1.511,8 habitantes por farmácia, que foi calculado sobre as 12 e sobre a população de 18.141 do acervo — com a população de 17.714 do Censo 2022, que é a do cabeçalho deste dossiê, o mesmo indicador cai para 1.476,2 e o percentil vai de 51 para 49. Destrava com a consulta ao cadastro de estabelecimentos de saúde para o município, que o acervo só traz por endereço.</li><li>Quanto da praça é medido. A base de faturamento por unidade territorial devolve a receita de R$ 4.753.969,55 com contagem de pontos de venda em 0, sem declarar sobre quantas lojas esse valor foi apurado. Isso importa porque é esse número que serve de tamanho da praça no item de dimensionamento: se a medição cobre parte do parque, a cidade movimenta mais do que o dossiê diz. Destrava com a contagem de pontos de venda por unidade territorial na base de origem.</li><li>Qual dos dois tamanhos do mercado de medicamento da cidade vale. O gasto estimado da população em medicamentos é de R$ 8.148.384 e a receita medida na unidade territorial é de R$ 4.753.969,55 — são demanda estimada e venda realizada, medidas por bases diferentes, e o documento usa as duas em lentes opostas. Sem conciliar as duas, o tamanho da oportunidade do credenciamento e o tamanho do teto de captura ficam em escalas que não se comparam. Destrava com a periodicidade e o método da camada de gasto estimado, ou com a receita medida por CNPJ da cidade.</li><li>Qual é o porte da farmácia a 130 m. A faixa de faturamento está preenchida em 1 das 4 farmácias do raio de 5 km, e não é a vizinha do ponto; para as outras três, o porte sai da régua de canal, que traz a média do canal no estado e não a distribuição dentro dele. A concorrente colada ao ponto é classificada como independente, ou seja, está sendo lida pela média de 2.492 lojas do Maranhão. Isso importa porque essa mesma régua sustenta o dimensionamento do mercado nos dois raios e o argumento de entrar com porte de rede: se a vizinha for uma independente grande, a disputa a pé é outra. Destrava com faturamento por CNPJ das farmácias da região.</li><li>Se o imóvel está em esquina ou em meio de quadra. A classificação de implantação não saiu: o levantamento devolveu o ponto a 29,6 m da via mapeada mais próxima, sem confiança para afirmar a posição. Esquina e meio de quadra mudam a visibilidade e a captação de quem passa. Destrava com a conferência presencial do imóvel.</li><li>Que tamanho de loja a praça comporta e quanto custa ocupá-la. Área de venda, aluguel e custo de ocupação dependem de uma régua de R$/m² de faturamento que não foi informada nesta análise, e aluguel comercial por município não existe em fonte pública. Sem os três, o dossiê não diz nada sobre viabilidade de ocupação. Destrava com a régua de R$/m² da bandeira e com cotação de aluguel no local.</li><li>O que há no trecho do anel de 5 km sem cobertura cartográfica. Apenas 76,72% da área desse círculo é coberta por setor censitário com geometria, contra 99,99% no raio de 300 m. População, renda e potencial do anel maior descrevem a parte coberta, e o vazio não é necessariamente vazio populacional. Destrava com a malha completa de setores para a área, que o acervo não cobre nesse recorte.</li><li>Onde estão um terço das lojas do cadastro. A cobertura de coordenada utilizável é de 1.844 de 2.808 lojas, ou 66%, com 932 vazias e 32 fora do Brasil. Loja sem coordenada não entra em checagem de distância nenhuma, então a afirmação de que não há loja da rede no raio vale para as que têm coordenada. Destrava com o preenchimento de coordenada no cadastro.</li><li>Zoneamento — cobertura de coordenada no cadastro de lojas — fora dessa fatia não há como medir distância entre lojas, nem confirmar em que cidade cada uma está. Destrava com o preenchimento da coordenada no cadastro, que é base interna e não depende de fonte externa.</li><li>Zoneamento — abaixo de 60 mil habitantes a distância mínima entre lojas não é checada — premissa herdada de quando o teto contava lojas e barrava antes. Com o teto contando grupos, uma cidade desta faixa pode passar no gate e seguir sem a checagem, e então a segunda regra de zoneamento fica sem veredito e o resultado do gate não avisa. Destrava com a regra oficial declarando se a distância vale em toda faixa.</li><li>Zoneamento — quais status ocupam vaga no teto é premissa adotada aqui, não texto da regra — se loja desativada passasse a contar, cidades hoje dentro do teto passariam a estourá-lo. Destrava com a definição escrita na regra.</li><li>Zoneamento — a regra escreve as faixas de população com limites sobrepostos — exatamente nos cortes, duas faixas descrevem a mesma cidade e o teto fica ambíguo. Destrava com a correção da página.</li><li>Zoneamento — a regra afirma que popular e convencional seguem critérios diferentes sem dizer quais — só a exigência explícita da faixa de 60 a 120 mil habitantes foi aplicada. Destrava com o detalhamento da página.</li><li>Concorrência — dispersão dentro do canal: a base traz a média do canal e não a distribuição dentro dele: não há mínimo, máximo nem quartil por loja. Duas farmácias independentes no mesmo quarteirão podem diferir várias vezes entre si, e isso não aparece. Destrava com faturamento por CNPJ da região.</li><li>Concorrência — enquadramento das redes nomeadas: em que canal cada rede corporativa nomeada se encaixa é critério do método desta análise, não campo da base. Ler a mesma rede como ABRAFARMA ou como outra rede corporativa muda a referência de porte dela em mais de duas vezes. Destrava com a classificação de canal por CNPJ na própria base do instituto.</li><li>Concorrência — 18 registros da camada de concorrentes existem na base sem coordenada e por isso não entram em contagem por raio nenhuma — a concorrência medida aqui é um piso, não um total. Destrava com a geocodificação desses registros.</li><li>Concorrência — 32 lojas da rede, no cadastro inteiro, têm coordenada fora do território brasileiro e são descartadas para não medir distância errada. Destrava com a correção do cadastro.</li><li>Concorrência — 3.700 registros da camada, em todo o país, foram descartados por coordenada fora do território brasileiro — parte deles pode ser desta região e está fora da contagem. Destrava com a correção da coordenada na origem.</li><li>Concorrência — camada Farmácias Populares 2025: só endereço. Sem ela não dá para localizar no raio quem já é credenciado ao Farmácia Popular. Destrava geocodificando os endereços da camada.</li><li>Concorrência — camada Bancos: só endereço. Sem ela falta um gerador de fluxo relevante — fila de banco prende a pessoa no quarteirão. Destrava geocodificando os endereços.</li><li>Concorrência — camada Clínicas Oftalmológicas: só endereço. Sem ela falta um gerador de fluxo de saúde no entorno. Destrava geocodificando os endereços.</li><li>Concorrência — camada Barreiras Geográficas: polígono/linha ficou no asset, não no CSV. Num ponto de passagem é o que diria se a via corta ou conecta os dois lados da área de influência. Destrava recuperando os polígonos da camada.</li><li>Concorrência — camada Setor Censitário: polígono ficou no asset — habilita na Fase 2 com a malha do IBGE. A geometria dos setores vem do asset do Órbita, não do próprio arquivo; é ela que sustenta população, renda e potencial no raio.</li><li>Concorrência — quanta gente passa na calçada não existe em fonte nenhuma — nem nas bases do acervo, nem no produto, nem em API pública —, e é justamente o que separa um ponto de passagem de um ponto de bairro com a mesma população residente. Destrava com contagem de passantes em campo, em dia útil e em sábado, nos horários de pico.</li><li>Mercado por UTC — base de market share por UTC (IQVIA): UTC ausente nesta base. Sem ela o share da rede na praça não é medido, só inferido pela receita — e share ausente não é share zero. Destrava quando a IQVIA passar a publicar a UTC.</li></ul></div>
+</details>
+<section>
+  <h2><span class="ic">✓</span> Para confirmar em campo</h2>
+  <ul class="proc"><li>Contar passantes na porta do imóvel, em dia útil e em fim de semana, nos turnos de maior movimento. Movimento alto sustenta formato de rua com frente de loja voltada ao passante; movimento baixo empurra a operação para atendimento de bairro e giro de medicamento contínuo, com mix e horário diferentes.</li><li>Conferir no local se a farmácia a 130 m está operando, e com que porte. Operando, ela é a disputa direta e o raio de 300 m tem concorrente colado; fechada, o raio principal fica sem concorrência e a leitura do microterritório se inverte.</li><li>Levantar os geradores de fluxo do entorno em campo — equipamentos de saúde, escolas, mercado, banco, ponto de ônibus e comércio de rua. O levantamento automático só encontrou 3 equipamentos etiquetados em 500 m, o que indica área não mapeada; o que a equipe encontrar define se o ponto tem âncora de fluxo ou depende só de quem mora em volta.</li><li>Conferir se o imóvel é de esquina ou de meio de quadra, e qual a visibilidade da frente. A classificação automática não saiu, e esquina muda tanto a captação de quem passa quanto o valor de ocupação aceitável.</li><li>Conferir o parque real de farmácias do município junto ao cadastro de estabelecimentos de saúde. Se forem as 12 da camada do Farmácia Popular, há oito farmácias que o raio não enxerga e a disputa é maior do que o dossiê descreve; se forem as 4 localizadas, o indicador de saturação da cidade está subestimado.</li><li>Levantar valor de aluguel comercial praticado no trecho. Não existe fonte pública de aluguel por município. Com a cotação em mãos, o teste é direto: o patamar de aluguel que não fecha a conta contra uma receita de quartil inferior da bandeira, de R$ 341.485,77 por mês, tira este formato deste endereço.</li></ul>
+</section>
+<section class="provocacoes">
+  <h2><span class="ic">?</span> Para conversar com o empresário</h2>
+  <p class="prov-intro">Roteiro para a conversa do analista com o empresário: o que este dossiê levanta e só quem vai operar o ponto sabe responder.
+  Cada pergunta parte de um número deste documento. Não é questionário — a resposta é dele,
+  e é ela que completa a leitura.</p>
+  <ol class="prov"><li><div class="prov-perg"><span class="prov-n">1</span><span class="prov-tema">Histórico da praça</span><b>A rede já tentou entrar em Pirapemas antes? Se tentou e não foi, o que travou?</b></div><div class="prov-achado">O cadastro não registra nenhuma loja da rede em Pirapemas, e o mercado medido da cidade é de R$ 4.753.969,55 ao ano.</div><div class="prov-muda"><b>O que a resposta muda:</b> Praça nunca testada e praça já perdida têm a mesma aparência no dado. Se houve tentativa, o motivo dela é a informação que falta no dossiê.</div></li><li><div class="prov-perg"><span class="prov-n">2</span><span class="prov-tema">Concorrência vista de dentro</span><b>Quem é essa farmácia da esquina na prática — há quanto tempo opera, quem é o dono, como ela atende?</b></div><div class="prov-achado">Há uma farmácia independente a 130 m, na mesma rua do ponto, e é a única dentro do raio de 300 m.</div><div class="prov-muda"><b>O que a resposta muda:</b> Concorrente tradicional com clientela fidelizada e concorrente fraco exigem entradas diferentes de preço e de mix, e nada disso está em base nenhuma.</div></li><li><div class="prov-perg"><span class="prov-n">3</span><span class="prov-tema">Concorrência vista de dentro</span><b>Qual dessas farmácias realmente disputa o cliente, e qual é figurante?</b></div><div class="prov-achado">Das 4 farmácias do raio de 5 km, só 1 tem faixa de faturamento preenchida, na faixa de R$ 89.997,74 a R$ 162.244,25 por mês.</div><div class="prov-muda"><b>O que a resposta muda:</b> A contagem trata as quatro como iguais. Saber quais duas concentram o movimento muda o dimensionamento da loja e a praça de preço.</div></li><li><div class="prov-perg"><span class="prov-n">4</span><span class="prov-tema">Concorrência vista de dentro</span><b>Como as farmácias daí costumam reagir quando abre uma loja de rede na cidade?</b></div><div class="prov-achado">Os dois canais presentes no entorno são de baixo faturamento por loja no estado: a loja média independente fatura R$ 39.157,58 por mês e a de associações e franquias, R$ 138.908,62, contra R$ 561.401,74 da loja média do grupo.</div><div class="prov-muda"><b>O que a resposta muda:</b> Reação de preço no primeiro semestre muda a curva de maturação e o capital de giro necessário para atravessar a abertura.</div></li><li><div class="prov-perg"><span class="prov-n">5</span><span class="prov-tema">Mercado da praça</span><b>O que mudou em Pirapemas nos últimos dois anos — emprego, obra, programa, gente chegando?</b></div><div class="prov-achado">O mercado medido da cidade cresceu 7,32% entre os dois acumulados de 12 meses.</div><div class="prov-muda"><b>O que a resposta muda:</b> Crescimento com causa conhecida se projeta; crescimento sem causa identificada pode ser oscilação de medição, e o dossiê não distingue os dois.</div></li><li><div class="prov-perg"><span class="prov-n">6</span><span class="prov-tema">Mix e formato</span><b>Que mix você pretende praticar aqui, e ele bate com uma praça que vive de receita médica?</b></div><div class="prov-achado">O mix da praça é 64% prescrição e 26% MIP e OTC, com beleza em 3% e queda de 13%.</div><div class="prov-muda"><b>O que a resposta muda:</b> O que a praça compra hoje na farmácia é prescrição; o que os moradores do raio teriam para gastar é, em 60,8%, higiene, beleza e nutrição. A intenção dele é o terceiro dado, e é o que decide o sortimento — nenhuma das duas leituras decide sozinha.</div></li><li><div class="prov-perg"><span class="prov-n">7</span><span class="prov-tema">Dimensionamento</span><b>Com que faturamento mensal essa loja fecha a conta para você?</b></div><div class="prov-achado">A receita medida na unidade territorial de Pirapemas é de R$ 4.753.969,55 ao ano, e entre as 90 lojas Ultra Popular do modelo popular no Maranhão o quartil inferior é de R$ 341.485,77 por mês.</div><div class="prov-muda"><b>O que a resposta muda:</b> Se a expectativa for a mediana estadual, apurada em praças de todos os portes, ela não se sustenta nesta; se for o quartil inferior, a conversa é outra — e essa é a decisão dele, não do dado.</div></li><li><div class="prov-perg"><span class="prov-n">8</span><span class="prov-tema">Imóvel</span><b>Como é o imóvel — frente, visibilidade, estacionamento, e qual a entrada que o proprietário está pedindo?</b></div><div class="prov-achado">A classificação de implantação não saiu: o ponto está a 29,6 m da via mapeada mais próxima, sem confiança para afirmar esquina ou meio de quadra.</div><div class="prov-muda"><b>O que a resposta muda:</b> Entrada e custo de ocupação não estão em base nenhuma, e são o que decide a viabilidade depois que o mercado já foi dimensionado.</div></li><li><div class="prov-perg"><span class="prov-n">9</span><span class="prov-tema">Imóvel</span><b>Que tamanho de loja você pretende montar aqui, em metros quadrados de área de venda?</b></div><div class="prov-achado">Área de venda, aluguel e custo de ocupação ficaram fora do relatório por falta de régua de R$/m² informada.</div><div class="prov-muda"><b>O que a resposta muda:</b> O tamanho pretendido é o que permite fechar custo de ocupação contra a receita esperada, e sem ele os três cards não existem.</div></li><li><div class="prov-perg"><span class="prov-n">10</span><span class="prov-tema">Fluxo</span><b>O que traz gente para essa rua durante a semana — feira, escola, posto, igreja, ponto de ônibus?</b></div><div class="prov-achado">O levantamento automático encontrou 3 equipamentos etiquetados em 500 m, e fluxo de passantes não existe em base nenhuma.</div><div class="prov-muda"><b>O que a resposta muda:</b> É a única fonte disponível sobre fluxo neste momento, e ela define se o ponto é de passagem ou de bairro.</div></li><li><div class="prov-perg"><span class="prov-n">11</span><span class="prov-tema">Perfil do consumidor</span><b>Como as pessoas pagam remédio aí — dinheiro, fiado, programa, convênio?</b></div><div class="prov-achado">54,35% dos domicílios do município estão nas classes D e E, e a renda domiciliar per capita é de R$ 230,52.</div><div class="prov-muda"><b>O que a resposta muda:</b> Forma de pagamento predominante muda capital de giro, inadimplência e a viabilidade de trabalhar com crediário, e não há dado sobre isso.</div></li><li><div class="prov-perg"><span class="prov-n">12</span><span class="prov-tema">Estratégia de praça</span><b>Essa loja é um ponto isolado ou o começo de uma frente nesta região?</b></div><div class="prov-achado">O teto de zoneamento da cidade é de 1 grupo econômico e há 0 instalados; a vaga é única.</div><div class="prov-muda"><b>O que a resposta muda:</b> Ocupar a vaga fecha a praça para qualquer outro grupo. Se a intenção for adensar a região, isso muda a ordem em que as praças vizinhas devem ser atacadas.</div></li><li><div class="prov-perg"><span class="prov-n">13</span><span class="prov-tema">Alcance</span><b>Até que distância você aceita operar a partir da sua base atual?</b></div><div class="prov-achado">As praças com vaga para grupo novo mais próximas são Cantanhede, a 19,6 km, com 24.303 habitantes e nenhuma loja da rede, e Matões do Norte, a 31,9 km, com 17.432 habitantes e nenhuma loja da rede; a 39,4 km, Itapecuru Mirim tem vaga mas já opera com 1 loja da rede.</div><div class="prov-muda"><b>O que a resposta muda:</b> Nenhuma fonte diz a que distância um empresário aceita operar. A resposta define se as praças vizinhas são alternativa real ou lista de papel.</div></li></ol>
+</section>
+
+
+<footer>
+  Órbita · Dossiê de Região · R. Joaquim Santos, 1071 - Res. Ver. Raimundo Peres, Pirapemas/MA, 65460-000 · coordenada de origem não declarada · acervo de 2026-10-26
+</footer></div></body></html>
