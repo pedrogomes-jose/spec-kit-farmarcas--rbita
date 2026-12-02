@@ -1591,8 +1591,8 @@ def construir(cfg: dict, zon: dict | None = None) -> str:
   venda realizada. Cada setor censitário entra pela <b>fração que de fato cai dentro
   do círculo</b>, não inteiro: um setor que só encosta na borda contribui com a parte
   dele que está dentro. <b>A base não declara a periodicidade</b>: o teste de ordem de
-  grandeza aponta valor anual (ver as lacunas), embora o relatório do produto rotule o
-  mesmo campo como mensal. Nenhuma loja captura o potencial inteiro — ele se divide
+  grandeza aponta valor anual, embora o relatório do produto rotule o mesmo campo como
+  mensal. Nenhuma loja captura o potencial inteiro — ele se divide
   entre todos os concorrentes do entorno e o que vaza para fora da região.</p>
   {bloco_split}
 </section>""")

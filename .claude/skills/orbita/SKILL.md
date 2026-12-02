@@ -367,16 +367,40 @@ com números dentro. **Camada que é conjunto de números não vai em prosa.**
 
 | O que você tem | Como mostra |
 |---|---|
-| 3 ou mais linhas comparáveis (praças, concorrentes, faixas) | **tabela markdown** na sua resposta |
+| 3 ou mais linhas comparáveis (praças, concorrentes, faixas, canais) | **tabela desenhada**, por `show_widget` |
 | série, distribuição, composição, percentil | **gráfico**, por `show_widget` |
 | um ou dois números | **frase** — gráfico de duas barras é enfeite |
 | um número contra um limite (saturação, teto) | frase com a comparação junto |
 | um número contra um referente (percentil, município, UF, anel maior) | frase com a comparação **e o parecer**: "percentil 6 de renda — ruim, no terço de baixo do país" |
 | **vários números com percentil E parecer** (o painel de perfil por cidade) | **painel único**, por `show_widget` — valor, posição e parecer na mesma linha |
 
-**A tabela vai na resposta, nunca dentro do widget** — é o próprio guia da
-ferramenta que manda isso, e tabela em markdown já sai legível. O widget é para
-o gráfico.
+**Todo desenho vai no widget — tabela inclusive** (decisão do analista de
+Expansão em 2026-12-02). Até então a tabela ia em markdown na resposta, porque
+é o que o guia da ferramenta de visualização manda. O que o uso mostrou é que a
+regra certa para uma resposta avulsa é errada para **esta** conversa: a Fase C
+entrega painel desenhado e tabela crua no mesmo turno, e as duas formas no
+mesmo turno quebram a leitura — o analista atravessa um painel legível e cai
+em duas tabelas sem layout logo abaixo. A coerência visual é o que faz ele ler
+até o fim, e ler até o fim é o produto.
+
+**O que isso custa, e o custo é real:** markdown é texto selecionável, copiável
+e que quebra sozinho em tela estreita; no widget a tabela é bloco renderizado
+num quadro de 680 px, mais difícil de copiar e capaz de estourar na horizontal.
+Por isso toda tabela desenhada carrega **largura de coluna explícita**
+(`table-layout: fixed`), no máximo **cinco colunas**, e o valor que o analista
+mais vai querer copiar — CNPJ, código IBGE, identificador — **não entra na
+tabela**: ele vive na saída do script, como sempre viveu.
+
+**A tabela desenhada não veste a pele do painel: ela É o painel.** A forma da
+conversa é uma só — a linha de rótulo, valor, barra e meia linha —, e a tabela
+é essa linha repetida. Toda linha com **magnitude** (distância, contagem,
+receita, participação) ganha barra, proporcional à maior linha do bloco; linha
+sem magnitude fica em rótulo e valor, na mesma hierarquia. Grade com bordas,
+linhas apertadas e coluna de números soltos à direita foi o que o analista
+recusou em 2026-12-02. Chip de parecer obedece à mesma tabela de quem ganha
+chip e quem não ganha — e **linha cujo rótulo é um lugar continua sem chip**.
+A anatomia está em `references/desenho-na-conversa.md`, seção
+`## A tabela desenhada`.
 
 **A exceção, e ela vale para todo desenho: valor, posição e parecer na mesma
 linha.** Sempre que a camada tiver uma **posição** a mostrar — percentil,
@@ -393,9 +417,10 @@ A forma é a da linha que o dossiê já usa e que ele aprovou:
 <a meia linha que diz o que aquilo significa>
 ```
 
-Isso **não** reabre a porta para tabela no widget. O que entra ali é a barra
-posicional, que markdown não desenha, mais os campos que pertencem a ela. Três
-praças com receita e mercado continuam em tabela de markdown, como sempre.
+Essa forma é a do **painel**, e ela não vira o formato de tudo: três praças com
+receita e mercado continuam sendo uma **tabela** — desenhada, desde 2026-12-02,
+mas tabela. O painel existe onde há **posição a desenhar**; onde não há, a
+barra seria enfeite e a tabela diz mais em menos espaço.
 
 **O chip não é enfeite que cabe em qualquer número**, e esta é a parte que mais
 erra: ele exige **direção declarada** na tabela da casa (`_parecer.py`,
@@ -755,7 +780,9 @@ por um turno longo, vira garimpo e não é respondida.
 
 **Traga as camadas desenhadas.** Este é o turno mais denso da conversa, e é onde
 a regra de `## Como mostrar número na conversa` mais pesa: praças, concorrentes,
-faixas etárias e percentis vão em tabela ou gráfico, com a leitura ao lado.
+faixas etárias e percentis vão em tabela desenhada ou gráfico — **nunca em
+markdown solto, nunca em prosa** —, com a leitura ao lado. Num turno que
+alterna painel desenhado e tabela crua, a tabela crua é lida como rascunho.
 
 Fica no corpo, junto do número:
 
@@ -943,7 +970,10 @@ não aparato de conferência.
 | "Junto duas perguntas num cartão só, para economizar" | o cartão tem uma resposta; duas perguntas nele devolvem metade da informação e você não sabe qual metade |
 | "Ele pediu recomendação, digo qual praça vale mais a pena" | recomendar caminho de análise é ajuda; ordenar praça por qualidade é a régua que tem dono, e foi removida à mão de dois relatórios |
 | "Desenho o gráfico com a conta feita no JavaScript" | conta no widget é número do modelo com outra roupa, e a conferência não enxerga a conversa |
-| "São três números, faço um gráfico para ficar bonito" | gráfico de duas ou três barras é enfeite; três linhas comparáveis são tabela, um número é frase |
+| "São três números, faço um gráfico para ficar bonito" | gráfico de duas ou três barras é enfeite; três linhas comparáveis são tabela desenhada, um número é frase |
+| "A tabela é simples, mando em markdown mesmo" | no mesmo turno em que há painel desenhado, a tabela em markdown é lida como rascunho e quebra a leitura — foi o que o analista apontou em 2026-12-02; desenhe-a |
+| "A tabela tem oito colunas, mas cabe apertando a fonte" | não cabe: o quadro tem 680 px e a tabela estoura na horizontal, que é justamente o que markdown resolvia sozinho; corte para cinco colunas ou parta em duas tabelas |
+| "Ponho o CNPJ na tabela, o analista vai querer copiar" | é o valor mais difícil de copiar dentro do widget e o que menos pertence ao corpo: identificador de base vive na saída do script |
 | "O painel vai em tabela com o parecer, e o percentil num gráfico ao lado" | são as duas metades da mesma linha, e separá-las faz o analista ir e voltar na conversa para juntá-las — ele pediu o contrário em 2026-11-30 |
 | "O padrão é pôr o parecer em todo desenho, então ponho em todos" | o chip exige direção na tabela da casa e um referente; sem os dois ele é direção inventada, que é o que a casa proíbe por escrito |
 | "A barra é de praças, mas o chip ajuda o analista a ver qual é melhor" | é exatamente o que ele não pode ver aqui: parecer de lugar é a régua de viabilidade com outro nome, e ela tem dono |
@@ -1025,8 +1055,12 @@ Não dê a tarefa por encerrada enquanto todos estes não forem verdade:
 - [ ] Todo número com referente saiu com parecer — na conversa e, no dossiê,
       no campo `parecer` do item — e nenhum parecer foi somado, contado ou
       usado para ordenar praça
-- [ ] Camada com três ou mais linhas comparáveis foi mostrada em tabela ou
-      gráfico, com a leitura ao lado
+- [ ] Camada com três ou mais linhas comparáveis foi mostrada em tabela
+      desenhada ou gráfico, com a leitura ao lado — nenhuma tabela em markdown
+      solto na resposta
+- [ ] Toda tabela desenhada saiu com largura de coluna explícita, no máximo
+      cinco colunas, sem identificador de base no corpo e sem chip em linha
+      cujo rótulo é um lugar
 - [ ] Todo desenho com posição a mostrar saiu num widget só, com valor,
       referente e parecer na mesma linha — separado por dimensão, sem total,
       sem contagem de "bons" e sem ordenar por parecer ou percentil
