@@ -1591,8 +1591,8 @@ def construir(cfg: dict, zon: dict | None = None) -> str:
   venda realizada. Cada setor censitário entra pela <b>fração que de fato cai dentro
   do círculo</b>, não inteiro: um setor que só encosta na borda contribui com a parte
   dele que está dentro. <b>A base não declara a periodicidade</b>: o teste de ordem de
-  grandeza aponta valor anual (ver as lacunas), embora o relatório do produto rotule o
-  mesmo campo como mensal. Nenhuma loja captura o potencial inteiro — ele se divide
+  grandeza aponta valor anual, embora o relatório do produto rotule o mesmo campo como
+  mensal. Nenhuma loja captura o potencial inteiro — ele se divide
   entre todos os concorrentes do entorno e o que vaza para fora da região.</p>
   {bloco_split}
 </section>""")
@@ -2466,6 +2466,17 @@ def bloco_onde_mais_olhar(alt: dict, cfg: dict, contexto: str = "impedimento") -
             f"volta a cobrir a UF por conta própria: trocar o recorte é decisão de quem "
             f"pergunta, não do relatório."
         )
+    elif (alt or {}).get("_so_municipio"):
+        # Recorte municipal nao e "sem filtro": e o filtro mais estreito que
+        # existe neste formato. Dizer aqui que a lista cobre a UF contradizia,
+        # tres linhas abaixo, a nota que declara o recorte por codigo IBGE — e
+        # contradicao interna sobre escopo manda o leitor conferir por fora.
+        nota_raio = (
+            "<b>A lista está limitada às praças deste município</b>, por código IBGE, e não "
+            "a um raio em quilômetros. A coluna de distância sai 0 km em todas as linhas "
+            "porque é a distância da cidade até ela mesma, e a lista <b>não</b> volta a "
+            "cobrir a UF quando fica curta: trocar o recorte é decisão de quem pergunta."
+        )
     else:
         nota_raio = (
             "A lista cobre a UF inteira, sem filtro de distância — as praças podem estar "
@@ -2816,6 +2827,23 @@ def construir_prospeccao(cfg: dict) -> str:
     listadas = len((alt or {}).get("melhores") or [])
     referencia = cfg.get("referencia") or f"{cfg.get('municipio', '')}/{cfg.get('uf', '')}"
 
+    # O rotulo da ordenacao sai da apuracao, nunca escrito aqui. Ate 2026-12-01
+    # este card dizia "Mercado nao atendido" fixo, enquanto o script ordenava
+    # por distancia desde 2026-11-30: o documento declarava um metodo que nao
+    # foi o aplicado, e logo o metodo que a casa removeu por por a cidade maior
+    # sempre no topo.
+    ORDENACAO_HUMANA = {
+        "distancia": ("Distância até a referência",
+                      "a praça mais perto primeiro — não é ordem de qualidade"),
+        "mercado": ("Mercado não atendido",
+                    "receita que circula na praça sem passar pela rede"),
+        "alfabetica": ("Ordem alfabética",
+                       "sem critério de porte nem de distância — o alfabeto não ordena qualidade"),
+    }
+    criterio = ((alt or {}).get("_corte_do_limite") or {}).get("criterio_do_corte")
+    ord_rotulo, ord_nota = ORDENACAO_HUMANA.get(
+        criterio, ("não declarada", "a apuração não informou o critério de ordenação"))
+
     partes = [f"""<header>
   <div class="marca">Órbita · Onde olhar</div>
   <div class="sub">Praças a conferir — <b>sem análise de ponto e sem score</b> ·
@@ -2826,13 +2854,13 @@ def construir_prospeccao(cfg: dict) -> str:
 <section class="topo">
   <div class="gate" style="border-color:#6b2fb5">
     <div class="rot">Ordenado por</div>
-    <div class="val" style="color:#6b2fb5">Mercado não atendido</div>
-    <div class="nota">receita que circula na praça sem passar pela rede</div>
+    <div class="val" style="color:#6b2fb5">{e(ord_rotulo)}</div>
+    <div class="nota">{e(ord_nota)}</div>
   </div>
   <div class="resumo">
     <div class="rot">Em uma linha</div>
     <p>{rico(limpar_tecnico(cfg.get('resumo')))}</p>
-    <div class="meta">Solicitante: <b>{e(PERFIL_HUMANO.get(cfg.get("perfil"), cfg.get("perfil") or "não informado"))}</b> ·
+    <div class="meta">Vaga calculada para: <b>grupo econômico novo</b> (premissa — este formato não sabe quem pede) ·
       Modelo pretendido: <b>{e(cfg.get('modelo') or 'não informado')}</b> ·
       Praças listadas: <b>{num(listadas)}</b></div>
   </div>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antes de gerar — Francisco Morato/SP</title>
+<style>
+:root{
+  --roxo:#5b2a8c; --texto:#1d1b22; --fraco:#6c6878; --linha:#e3e1e8;
+  --fundo:#faf9fc; --papel:#ffffff;
+  --rascunho:#8a5a00; --rascunho-fundo:#fdf3e8; --rascunho-linha:#e8c99a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --texto:#ece9f2; --fraco:#a9a4b5; --linha:#35323d;
+    --fundo:#17151c; --papel:#201d26; --roxo:#c4a2ef;
+    --rascunho:#e8b765; --rascunho-fundo:#2a2113; --rascunho-linha:#5c4824;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+
+.faixa{background:var(--rascunho-fundo);border:1px dashed var(--rascunho-linha);
+ border-radius:8px;padding:10px 14px;margin:20px 0 22px;display:flex;gap:12px;
+ align-items:baseline;flex-wrap:wrap}
+.faixa .tag{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ letter-spacing:.12em;text-transform:uppercase;color:var(--rascunho);white-space:nowrap}
+.faixa .txt{color:var(--rascunho);font-size:13.5px}
+
+h1{font-size:23px;line-height:1.25;margin:0 0 6px;letter-spacing:-.015em}
+.local{color:var(--fraco);font-size:14px;margin:0 0 20px}
+
+.ficha{background:var(--papel);border:1px solid var(--linha);border-radius:10px;
+ padding:14px 16px;margin:0 0 26px}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.ficha dt{font:600 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ letter-spacing:.08em;text-transform:uppercase;color:var(--fraco);white-space:nowrap}
+.ficha dd{margin:0}
+
+h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fraco);
+ margin:30px 0 12px;font-weight:600}
+h2 .n{color:var(--texto);font-weight:700}
+
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.quad{grid-template-columns:1fr}}
+.lente{background:var(--papel);border:1px solid var(--linha);border-radius:10px;
+ padding:12px 14px;border-top:3px solid var(--c)}
+.lente h3{margin:0 0 8px;font-size:13px;letter-spacing:.02em;color:var(--c)}
+.lente h3 .c{color:var(--fraco);font-weight:500}
+.lente ul{margin:0;padding-left:17px}
+.lente li{margin:0 0 6px}
+.lente li:last-child{margin-bottom:0}
+.vazia{color:var(--fraco);font-style:italic;margin:0}
+
+.linhas{background:var(--papel);border:1px solid var(--linha);border-radius:10px;
+ padding:12px 16px}
+.linhas ul{margin:0;padding-left:17px}
+.linhas li{margin:0 0 6px}
+.linhas li:last-child{margin-bottom:0}
+
+.perg{border-left:3px solid var(--roxo);background:var(--papel);
+ border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 10px}
+.perg .t{font-weight:600;display:block;margin-bottom:4px}
+.perg .d{color:var(--fraco);font-size:14px}
+.parecer{font-size:12px;color:var(--fraco);font-weight:600}
+.sem-perg{border-left:3px dashed var(--rascunho-linha);background:var(--rascunho-fundo);
+ color:var(--rascunho);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px}
+
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--linha);
+ color:var(--fraco);font-size:12.5px}
+</style></head><body><div class="wrap">
+
+<div class="faixa">
+  <span class="tag">Pré-leitura</span>
+  <span class="txt">Isto não é o relatório. É o que a narrativa vai virar, para
+  você conferir antes de autorizar. Número só vale no dossiê, que ainda passa
+  pela conferência mecânica e pelo auditor de evidência.</span>
+</div>
+
+<h1>Francisco Morato/SP</h1>
+<p class="local">Francisco Morato/SP · IBGE 3516309</p>
+
+<div class="ficha"><dl><dt>A partir de</dt><dd>Francisco Morato/SP</dd>
+<dt>Recorte</dt><dd>somente este município</dd>
+<dt>Modelo</dt><dd>convencional</dd>
+<dt>Vaga de zoneamento</dt><dd>calculada para grupo novo — esta lista não sabe quem está pedindo</dd></dl></div>
+
+<h2>A leitura <span class="n">(8)</span></h2><div class="linhas"><ul><li>O recorte desta lista foi o município de Francisco Morato, por código IBGE, e não um raio</li>
+<li>A lista tem uma linha só, e isso é o resultado, não uma falha de busca</li>
+<li>Na contagem de zoneamento, a praça entra com 0 de 3 grupos econômicos e 3 vagas</li>
+<li>O mercado medido na praça é de R$ 178.004.903, e o mercado não atendido é exatamente o mesmo valor, porque a receita Farmarcas dentro é zero</li>
+<li>No painel municipal, dois indicadores da mesma dimensão apontam para lados diferentes, e é esse contraste que vale olhar</li>
+<li>O único indicador com parecer Ruim do painel é o crescimento do mercado farmacêutico do município: 5,32% contra mediana nacional de 12,47%, percentil 20</li>
+<li>Duas leituras do painel precisam de ressalva, porque o número está certo e a interpretação óbvia está errada</li>
+<li>O que esta lista não responde, e nenhum recorte dela responderia, é onde dentro de Francisco Morato</li></ul></div>
+
+<h2>O que o dossiê NÃO vai saber <span class="n">(7)</span></h2><div class="linhas"><ul><li>Onde dentro de Francisco Morato</li>
+<li>A região em volta</li>
+<li>Por que apenas 1,72% das farmácias da cidade são credenciadas ao Farmácia Popular, contra 29,00% da mediana nacional</li>
+<li>Quem está pedindo</li>
+<li>Se os R$ 178,0 milhões são mercado nunca disputado ou praça já testada e perdida</li>
+<li>Se a captura de 43,3% mede mercado fora do alcance do varejo medido ou cobertura fraca do painel do instituto na cidade</li>
+<li>O quanto o dump envelheceu</li></ul></div>
+
+<h2>O que fica para confirmar em campo <span class="n">(3)</span></h2><div class="linhas"><ul><li>Confirmar no cadastro de lojas que não há nenhuma loja Farmarcas ativa em Francisco Morato, por CNPJ e coordenada, e não por nome de bandeira</li>
+<li>Levantar os geradores de fluxo e o parque concorrente no entorno do endereço, quando houver um</li>
+<li>Rodar o gate de zoneamento sobre o endereço escolhido antes de qualquer análise de mercado do ponto</li></ul></div>
+
+<h2>O que vai para a conversa com o empresário <span class="n">(0)</span></h2><div class="sem-perg">A narrativa não traz provocações ao empresário. O que o analista não sabe responder — história da praça, concorrência vista de dentro, intenção do empresário — some do documento sem elas.</div>
+
+<h2>Onde ainda cabe pergunta</h2>
+<div class="perg"><span class="t">Vale abrir o recorte para a região em volta antes de fechar?</span><span class="d">O recorte foi fechado no município, então nenhuma praça vizinha foi apurada. Num município compacto dentro de um arranjo metropolitano, um raio curto já alcança outras cidades. Se a resposta for sim, a lista deixa de ter uma linha e passa a ter as praças do raio, cada uma com a vaga de zoneamento marcada — inclusive as barradas.</span></div>
+<div class="perg"><span class="t">Já existe um endereço candidato na cidade?</span><span class="d">Com uma unidade territorial só, este documento responde Francisco Morato como praça e não onde dentro dela. Com um endereço e coordenada, o próximo passo deixa de ser mapeamento e vira dossiê de ponto, com gate de zoneamento, concorrência num raio e perfil da área.</span></div>
+<div class="perg"><span class="t">Quem é o solicitante deste estudo?</span><span class="d">A vaga foi calculada para um grupo econômico novo, porque o mapeamento não sabe quem pede. Se for empresário que já opera na cidade, a contagem de 0 de 3 grupos se lê de outro jeito e a questão de canibalização passa a existir.</span></div>
+
+<footer>Pré-leitura montada a partir da narrativa do dossiê. As lacunas aparecem
+aqui pela primeira frase; o documento traz cada uma inteira, com o que falta, por
+que importa neste ponto e o que destravaria.</footer>
+
+</div></body></html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órbita · Onde olhar — Ubá/MG</title>
+<style>
+:root{--roxo:#5b2a8c;--linha:#e3e1e8;--texto:#1d1b22;--fraco:#6c6878;--fundo:#f6f5f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);
+ font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.pag{max-width:1040px;margin:0 auto;padding:24px 16px 60px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.marca{font-size:22px;font-weight:700;color:var(--roxo)}
+.sub{color:var(--fraco);font-size:13px}
+.faixa-end{background:var(--roxo);color:#fff;padding:11px 16px;border-radius:8px;
+ font-weight:600;font-size:13.5px;letter-spacing:.2px}
+.topo{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:14px;margin:14px 0 26px}
+.gate,.resumo{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:14px 16px}
+.gate{border-left:5px solid #444}
+.gate .val{font-size:24px;font-weight:700;margin:2px 0}
+.resumo p{margin:4px 0 10px;font-size:16px}
+.meta{font-size:12.5px;color:var(--fraco)}
+section{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+h3{font-size:14px;margin:20px 0 8px;color:var(--fraco);text-transform:uppercase;letter-spacing:.6px}
+h4{font-size:12.5px;margin:16px 0 7px;color:var(--roxo);font-weight:700}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+ border-radius:7px;background:var(--roxo);color:#fff;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.card{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--roxo);
+ border-radius:8px;padding:11px 13px}
+.rot{font-size:11.5px;color:var(--fraco);text-transform:uppercase;letter-spacing:.5px}
+.val{font-size:19px;font-weight:700;margin-top:3px;word-break:break-word}
+.nota{font-size:11.5px;color:var(--fraco);margin-top:4px}
+/* Alerta de cadastro. Cor própria porque ele não descreve a praça: diz que o
+   número ao lado pode estar errado, e isso tem de se distinguir da nota comum
+   sem virar semáforo de qualidade — não há escala, só presença ou ausência. */
+.alerta-cad{color:#8a5a00}
+
+/* ---------------------------------------------------------------------------
+   Perfil por cidade.
+   O cabeçalho NÃO leva a faixa roxa da tabela de praças, e a seção tem borda e
+   ícone próprios: colada e igual, ela seria lida como continuação da lista e
+   herdaria a ordem por mercado, que é justamente o que não vale aqui.
+   A tira de percentil continua com UMA matiz: ela mostra posição, não
+   qualidade. O juízo vem no chip de parecer ao lado (decisão do PM em
+   2026-11-27), que é por indicador e depende da direção dele — a mesma
+   posição pode ser boa num e ruim noutro, e por isso a tira não é colorida.
+   Não existe tfoot: linha de total ou de média seria a composição que o script
+   se recusa a emitir, reintroduzida pelo CSS. */
+section.painel{border-left:3px solid #2f6b8f;padding-left:14px}
+table.painel-mun{width:100%;border-collapse:collapse;margin-top:10px}
+table.painel-mun th{background:#eef3f6;color:#24323a;text-align:left;
+  font-size:12px;font-weight:700;padding:7px 9px;border-bottom:1px solid #cfdae1}
+table.painel-mun td{padding:8px 9px;border-bottom:1px solid #eef1f3;vertical-align:top}
+table.painel-mun .nota-th{font-weight:400;font-size:10.5px;color:#6b7c86;margin-top:2px}
+.painel-mun .ind{margin-bottom:7px;font-size:11.5px;line-height:1.35}
+.painel-mun .ind:last-child{margin-bottom:0}
+.painel-mun .rot{display:block;color:var(--fraco)}
+.painel-mun .val{font-weight:700;color:#24323a}
+.painel-mun .pn{color:#6b7c86;margin-left:5px}
+.painel-mun .faixa-pct{display:inline-block;position:relative;width:54px;height:4px;
+  background:#dfe6ea;border-radius:2px;margin:0 2px 0 6px;vertical-align:middle}
+.painel-mun .faixa-pct i{position:absolute;top:-2px;width:2px;height:8px;
+  background:#2f6b8f;border-radius:1px}
+@media print{section.painel{break-inside:avoid}}
+/* Parecer por número (2026-11-27). Cinco rótulos discretos, sem escala
+   contínua e sem total: cada chip fala de um número contra o referente dele. */
+.parecer{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;
+  padding:1px 7px;border-radius:9px;border:1px solid;vertical-align:middle;white-space:nowrap}
+.p-bom{color:#0f6b3c;background:#e6f4ec;border-color:#9fd3b5}
+.p-medio{color:#4a4a55;background:#f0f0f3;border-color:#cfcfd8}
+.p-ruim{color:#9a2f1f;background:#fbeae6;border-color:#eab3a8}
+.p-ambiguo{color:#7a5600;background:#fdf3dc;border-color:#ecd394}
+.p-semref{color:#6c6878;background:#fff;border-color:#dcdae2;font-weight:600}
+.parecer-porque{font-size:11.5px;color:var(--fraco);margin-left:5px}
+.parecer-linha{display:block;margin-top:5px}
+.painel-mun .parecer-ind{margin-top:2px}
+table.parecer-tab{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+table.parecer-tab th{text-align:left;font-size:11.5px;color:var(--fraco);font-weight:700;
+  padding:6px 8px;border-bottom:1px solid var(--linha)}
+table.parecer-tab td{padding:7px 8px;border-bottom:1px solid #f0eff3;vertical-align:top}
+/* Para conversar com o empresário. */
+section.provocacoes{border-left:4px solid #5b2a8c}
+.prov-intro{margin:0 0 10px;color:var(--fraco);font-size:13.5px}
+ol.prov{list-style:none;margin:0;padding:0}
+ol.prov li{padding:10px 0;border-bottom:1px solid #f0eff3}
+ol.prov li:last-child{border-bottom:0}
+.prov-perg{font-size:15px}
+.prov-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  border-radius:11px;background:#5b2a8c;color:#fff;font-size:11.5px;font-weight:700;margin-right:8px}
+.prov-tema{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;
+  color:#5b2a8c;border:1px solid #d9c9ec;border-radius:9px;padding:0 7px;margin-right:7px}
+.prov-achado{font-size:13px;color:var(--texto);margin:5px 0 0 30px}
+.prov-muda{font-size:12.5px;color:var(--fraco);margin:4px 0 0 30px}
+@media print{section.provocacoes{break-inside:avoid}}
+.lente{border:1px solid;border-left-width:4px;border-radius:8px;padding:11px 14px;margin-bottom:10px}
+.lente-tit{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.lente p{margin:9px 0 0;text-align:justify}
+.lente p.abertura{font-size:15.5px;margin-top:7px}
+.lente b{font-weight:700}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swot .lente{margin-bottom:0}
+.swot .lente p{text-align:left;font-size:14.5px}
+.swot .lente p.abertura{font-size:15px}
+.swot-eixo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:7px}
+.swot-eixo span{font-size:11px;color:var(--fraco);text-transform:uppercase;letter-spacing:.6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--roxo);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:7px 10px;border-bottom:1px solid var(--linha)}
+tr.tem td{background:#fbf9ff;font-weight:600}
+.faixa{display:inline-block;min-width:26px;text-align:center;border-radius:4px;
+ padding:1px 7px;color:#fff;font-weight:700;font-size:12px;background:#888}
+.f1{background:#e3b505}.f2{background:#1f9d55}.f3{background:#e8730c}.f4{background:#2563eb}
+.f5{background:#06b6d4}.f6{background:#dc2626}.f7{background:#7c3aed}.f8{background:#a3a635}
+.split{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.split-cards{display:grid;gap:10px}
+.split-graf{text-align:center}
+.legenda{font-size:12px;color:var(--fraco);margin-top:6px}
+.p{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 12px}
+.azul{background:#3b7ddd}.rosa{background:#e8558f}
+.vazio{color:var(--fraco);font-size:12.5px;margin-top:9px}
+/* Ressalva de qualidade do dado: fica do lado do numero que ela ressalva, e
+   nao na secao recolhida de lacunas — e defeito conhecido do registro, nao
+   coisa que o dossie deixou de saber. */
+.alerta-dado{margin:14px 0 0;padding:12px 14px;border-radius:9px;
+ background:#fdf3e8;border:1px solid #e3b887;font-size:13px;line-height:1.5}
+.alerta-dado ul{margin:7px 0 0;padding-left:19px}
+.alerta-dado li{margin:3px 0}
+sup.ref{color:var(--roxo);font-weight:700;font-size:11px;margin-left:2px}
+table.fontes td{vertical-align:top;font-size:13px}
+table.fontes td.n{color:var(--roxo);font-weight:700;width:34px}
+ul.proc{margin:0;padding-left:19px;font-size:13.5px}
+ul.proc li{margin:4px 0}
+.explica{background:#faf9fc;border-left:3px solid var(--roxo);border-radius:0 6px 6px 0;
+ padding:10px 13px;margin:0 0 14px;font-size:13.5px;color:#3a3744;text-align:justify}
+td .nota{margin-top:2px;max-width:330px}
+.lacunas ul{margin:0;padding-left:19px}.lacunas li{margin:5px 0}
+details.lacunas{background:#fff;border:1px solid var(--linha);border-radius:10px;
+ padding:18px;margin-bottom:16px}
+details.lacunas>summary{font-size:17px;font-weight:700;display:flex;align-items:center;
+ gap:9px;cursor:pointer;list-style:none;margin:0}
+details.lacunas>summary::-webkit-details-marker{display:none}
+details.lacunas>summary .qtd{font-size:12px;font-weight:600;color:var(--fraco)}
+details.lacunas>summary .seta{margin-left:auto;font-size:12px;font-weight:600;color:var(--roxo)}
+details.lacunas:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.lacunas[open]>summary .seta::after{content:"ocultar ▾"}
+details.lacunas>.corpo-lac{margin-top:14px}
+/* Fontes: mesma regra da secao de lacunas, em bloco proprio. Ela e o lastro do
+   dossie e nao sai do documento — so deixa de ocupar a tela inteira no fim. */
+details.recolhido{background:#fff;border:1px solid var(--linha);border-radius:10px;
+ padding:18px;margin-bottom:16px}
+details.recolhido>summary{font-size:17px;font-weight:700;display:flex;align-items:center;
+ gap:9px;cursor:pointer;list-style:none;margin:0}
+details.recolhido>summary::-webkit-details-marker{display:none}
+details.recolhido>summary .qtd{font-size:12px;font-weight:600;color:var(--fraco)}
+details.recolhido>summary .seta{margin-left:auto;font-size:12px;font-weight:600;color:var(--roxo)}
+details.recolhido:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.recolhido[open]>summary .seta::after{content:"ocultar ▾"}
+details.recolhido>.corpo-rec{margin-top:14px}
+/* Explicacao de bloco: o rotulo fica a vista, o texto a um clique. Discreta de
+   proposito — ela acompanha um numero, nao disputa com ele. */
+details.explica-rec{background:#faf9fc;border-left:3px solid var(--roxo);
+ border-radius:0 6px 6px 0;padding:8px 13px;margin:0 0 14px}
+details.explica-rec>summary{display:flex;align-items:center;gap:9px;cursor:pointer;
+ list-style:none;font-size:12.5px;font-weight:700;color:var(--roxo)}
+details.explica-rec>summary::-webkit-details-marker{display:none}
+details.explica-rec>summary .seta{margin-left:auto;font-size:11px;font-weight:600;
+ color:var(--fraco)}
+details.explica-rec:not([open])>summary .seta::after{content:"mostrar ▸"}
+details.explica-rec[open]>summary .seta::after{content:"ocultar ▾"}
+details.explica-rec>.corpo-exp{margin-top:8px;font-size:13.5px;color:#3a3744;
+ text-align:justify}
+/* Impressao abre o bloco: em PDF nao ha clique, e lacuna que some do papel
+   volta a ser lacuna silenciada. Vale igual para Fontes e para as explicacoes:
+   no papel elas sao exatamente o que alguem conferindo o dossie procura. */
+@media print{details.lacunas>.corpo-lac,details.recolhido>.corpo-rec,
+ details.explica-rec>.corpo-exp{display:block!important;
+ content-visibility:visible!important}details.lacunas>summary .seta,
+ details.recolhido>summary .seta,details.explica-rec>summary .seta{display:none}}
+footer{color:var(--fraco);font-size:12px;text-align:center;padding:10px 4px}
+@media(max-width:760px){.topo,.split,.swot{grid-template-columns:1fr}.swot-eixo{display:none}}
+@media print{body{background:#fff}section{break-inside:avoid;box-shadow:none}
+ .swot .lente{break-inside:avoid}}
+</style></head>
+<body><div class="pag"><header>
+  <div class="marca">Órbita · Onde olhar</div>
+  <div class="sub">Praças a conferir — <b>sem análise de ponto e sem score</b> ·
+    acervo de camadas de 2026-10-26 · cadastro de lojas de 2026-11-10 ·
+    população do Censo extraída em 2026-11-30</div>
+</header>
+<div class="faixa-end">A partir de Ubá/MG · somente neste município</div>
+<section class="topo">
+  <div class="gate" style="border-color:#6b2fb5">
+    <div class="rot">Ordenado por</div>
+    <div class="val" style="color:#6b2fb5">Distância até a referência</div>
+    <div class="nota">a praça mais perto primeiro — não é ordem de qualidade</div>
+  </div>
+  <div class="resumo">
+    <div class="rot">Em uma linha</div>
+    <p>No recorte do município de Ubá, o acervo tem uma única unidade territorial, que cobre a cidade inteira: R$ 159,8 milhões de mercado medido, R$ 8,6 milhões de receita Farmarcas dentro e 1 vaga de grupo econômico aberta na contagem de zoneamento, numa faixa de população em que o 2º grupo só entra com bandeira popular.</p>
+    <div class="meta">Vaga calculada para: <b>grupo econômico novo</b> (premissa — este formato não sabe quem pede) ·
+      Modelo pretendido: <b>popular</b> ·
+      Praças listadas: <b>1</b></div>
+  </div>
+</section>
+<section>
+  <h2><span class="ic">■</span> O que esta lista é, e o que ela não é</h2>
+  <p class="explica"><b>É o ponto de partida de uma análise, não o resultado dela.</b>
+  Nenhuma praça abaixo foi analisada: não houve gate de zoneamento em endereço nenhum e
+  não se olhou concorrência num raio. Renda, população e potencial de consumo aparecem
+  mais adiante <b>por cidade</b>, e nessa granularidade não distinguem uma praça da outra
+  dentro do mesmo município. O que está apurado por praça é outra coisa, e só ela —
+  <b>onde a regra de expansão não barra a entrada de um grupo novo</b>, e <b>quanto
+  mercado farmacêutico circula ali hoje sem passar pela rede</b>. Escolher entre duas
+  praças desta lista ainda exige o dossiê de cada uma. E "cabe no teto" é ausência de impedimento na contagem de grupos, não
+  liberação: o gate de verdade roda sobre um endereço, com bandeira e distância mínima,
+  e pode barrar um ponto dentro de uma praça que aparece aqui como disponível.</p>
+</section>
+<section>
+  <h2><span class="ic">→</span> Praças a conferir — e a situação de zoneamento de cada uma</h2>
+  <p class="explica"><b>Isto é lista de onde vale rodar um dossiê, não recomendação de abertura.</b> Nenhuma destas praças foi analisada: o que foi apurado é que a regra de expansão barra ou não a entrada de um grupo novo em cada uma — praça com a vaga ocupada aparece marcada, não some —, e quanto mercado farmacêutico circula ali hoje sem passar pela rede. Mercado grande sem nós pode ser oportunidade ou praça já testada e perdida, e <b>esta apuração não separa os dois</b>: sob o mercado de cada linha vem quantas lojas a rede já tem na cidade e se a receita dela caiu ali — que é o que foi medido. A causa da queda não está em base nenhuma deste acervo. Cada linha é uma unidade de mercado, por isso a mesma cidade pode aparecer mais de uma vez, sempre nomeando a localidade — ou dizendo "município inteiro", quando a unidade cobre a cidade toda. A lista já considera que a bandeira pretendida é <b>popular</b>. <b>Não há piso de receita nesta lista:</b> praça pequena aparece como qualquer outra. Até 2026-11-30 um piso de R$ 5 milhões cortava a maioria dos municípios pequenos antes de qualquer análise, e o documento não dizia que ele existia.</p>
+  <p class="explica"><b>A lista está limitada às praças deste município</b>, por código IBGE, e não a um raio em quilômetros. A coluna de distância sai 0 km em todas as linhas porque é a distância da cidade até ela mesma, e a lista <b>não</b> volta a cobrir a UF quando fica curta: trocar o recorte é decisão de quem pergunta.</p>
+  <table><thead><tr><th>Praça</th><th>Distância</th><th>Mercado não atendido</th>
+  <th>Grupos / teto</th><th>Cresc.</th></tr></thead><tbody><tr><td><b>UBÁ/MG</b><div class="nota">município inteiro</div></td><td>0 km</td><td>R$ 151,2 milhões<div class="nota">2 loja(s) da rede na cidade</div></td><td>1 de 2<div class="nota">cabe grupo novo — 1 de 2, 1 vaga(s)</div></td><td>12,0%</td></tr></tbody></table>
+  <p class='vazio'><b>O recorte é somente este município.</b> A distância sai 0 km em todas as linhas porque é a distância da cidade até ela mesma, não do bairro ao centro — e a lista não cai para a UF quando fica curta.</p>
+  <p class="vazio"><b>Como a disponibilidade é apurada.</b> cabe grupo novo quando os grupos econômicos com loja ativa na cidade são MENOS que o teto da faixa — e, na faixa de 60 a 120 mil, o 2º grupo só entra com bandeira popular.
+  O grupo sai do identificador de grupo econômico do cadastro de lojas. Até 2026-11-25 a contagem deduplicava pelo NOME do responsável, que quebra com grafia divergente — duas lojas do mesmo dono escritas de dois jeitos viravam dois grupos, e um grupo a mais barra um pedido que caberia. Loja ativa sem identificador preenchido conta como loja e não conta como grupo, e isso é declarado por praça Esta lista escolhe
+  a <b>praça</b>, não o ponto: cada uma ainda precisa do seu próprio dossiê.</p>
+  
+</section>
+<section class="painel">
+  <h2><span class="ic">◎</span> Como é cada cidade — valor e posição nacional</h2>
+  <p class="explica"><b>Aqui a unidade muda: cada linha é uma cidade, não uma praça.</b>
+  Estes indicadores são do município inteiro e seriam idênticos nas regiões da mesma
+  cidade — cada cidade aparece uma vez. Cada indicador aparece com o valor, a posição dele na distribuição
+  dos municípios brasileiros da própria camada e um <b>parecer</b>: se aquela posição é
+  boa, na média ou ruim <b>para aquele indicador</b> — percentil alto é bom em renda e
+  seria ruim num indicador em que mais é pior —, ou "Ambíguo" quando a casa não tem
+  direção defensável. O parecer é por número e não pontua a cidade, a praça nem o
+  município: <b>nenhuma linha é melhor que outra</b>, e indicadores de três dimensões
+  de um lado e da quarta de outro não viram um placar — o perfil, indicador a
+  indicador, é o conteúdo.</p>
+  <p class="explica"><b>O que o percentil compara, e o que ele não compara.</b> Comparar
+  cada cidade com a distribuição nacional da própria camada é o referente que esta análise
+  usa. Comparar entre si os <b>percentis</b> destas cidades <b>não</b> é: quatro ou doze
+  casos não são uma distribuição, e ordená-los criaria uma régua de qualidade que não
+  existe. Contagens do cadastro — quantas lojas, quantos grupos — comparam-se à vontade,
+  porque são o que a lista mede. A ordem das
+  linhas é alfabética e não significa nada. Dentro de uma mesma dimensão os indicadores
+  podem apontar em direções opostas — renda baixa com consumo de farmácia alto é um achado,
+  e qualquer média entre os dois apagaria justamente ele.</p>
+  <p class="explica"><b>Três ressalvas que mudam a leitura.</b> A captura do potencial pode
+  ser baixa porque há mercado que ninguém atende <b>ou</b> porque a medição de mercado cobre
+  mal aquela praça — nada neste acervo separa os dois casos, e por isso o parecer dela é
+  "Ambíguo". <b>Habitantes por farmácia alto tem ambiguidade parecida</b>: pode ser parque
+  subdimensionado ou cobertura parcial da base de farmácias — o parecer "Bom" para percentil
+  alto assume que a base cobre bem a cidade. Essa base sustenta três dos indicadores deste
+  painel — habitantes por farmácia, o percentual de credenciadas e as classes de renda dos
+  domicílios —, então uma falha de cobertura nela afetaria os três juntos. E a razão de habitantes por
+  farmácia usa uma contagem de população que é estimativa, cerca de 4% acima do Censo 2022:
+  a <b>posição</b> na distribuição não é afetada, porque todas as cidades entram pela mesma
+  régua, mas o <b>valor</b> é, e ele não é comparável com a população do Censo que aparece
+  na tabela de praças acima.</p>
+  <table class="painel-mun">
+    <thead><tr>
+      <th>Município<div class="nota-th">ordem alfabética</div></th>
+      <th>Poder de compra</th><th>Folga competitiva</th><th>Dinamismo</th><th>Centralidade urbana</th>
+    </tr></thead>
+    <tbody><tr><td><b>UBÁ/MG</b><div class="nota">1 linha(s) na tabela acima</div><div class="nota">Centro Sub-Regional A na rede urbana</div></td><td><div class="ind"><span class="rot">renda domiciliar per capita</span><span class="val">244,8 R$</span><span class="faixa-pct" title="percentil 17 — mediana nacional 456,3 R$"><i style="left:17%"></i></span><span class="pn">p17</span><div class="parecer-ind"><span class="parecer p-ruim" title="no terço de baixo (referente: municípios do país); aqui mais é melhor — possível dificuldade · renda abaixo da mediana é Fragilidade nas lentes da casa">Ruim</span></div></div><div class="ind"><span class="rot">consumo em drogarias por habitante</span><span class="val">246,5 R$/ano</span><span class="faixa-pct" title="percentil 95 — mediana nacional 135,0 R$/ano"><i style="left:95%"></i></span><span class="pn">p95</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · gasto em medicamentos e potencial de consumo são Força nas lentes da casa">Bom</span></div></div><div class="ind"><span class="rot">domicílios nas classes A, B1 e B2</span><span class="val">24,7 %</span><span class="faixa-pct" title="percentil 78 — mediana nacional 17,0 %"><i style="left:78%"></i></span><span class="pn">p78</span><div class="parecer-ind"><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — concentração em D/E e concentração em A são, as duas, Fragilidade — o que serve depende da bandeira">Ambíguo</span></div></div></td><td><div class="ind"><span class="rot">habitantes por farmácia</span><span class="val">1.494,5 hab</span><span class="faixa-pct" title="percentil 50 — mediana nacional 1.492,6 hab"><i style="left:50%"></i></span><span class="pn">p50</span><div class="parecer-ind"><span class="parecer p-medio" title="no terço do meio (referente: municípios do país); aqui mais é melhor · percentil alto = menos saturado; saturação é Fragilidade nas lentes — vale se a base de farmácias cobrir bem a cidade">Na média</span></div></div><div class="ind"><span class="rot">captura do potencial pelo varejo medido</span><span class="val">50,2 %</span><span class="faixa-pct" title="percentil 69 — mediana nacional 39,7 %"><i style="left:69%"></i></span><span class="pn">p69</span><div class="parecer-ind"><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — baixa pode ser mercado não atendido ou cobertura fraca da medição; o acervo não separa os dois">Ambíguo</span></div></div><div class="ind"><span class="rot">farmácias credenciadas ao Farmácia Popular</span><span class="val">27,8 %</span><span class="faixa-pct" title="percentil 49 — mediana nacional 29,0 %"><i style="left:49%"></i></span><span class="pn">p49</span><div class="parecer-ind"><span class="parecer p-ambiguo" title="bom ou ruim depende do contexto — é perfil do parque, não folga">Ambíguo</span></div></div></td><td><div class="ind"><span class="rot">crescimento demográfico</span><span class="val">0,1 % a.a.</span><span class="faixa-pct" title="percentil 51 — mediana nacional 0,1 % a.a."><i style="left:51%"></i></span><span class="pn">p51</span><div class="parecer-ind"><span class="parecer p-medio" title="no terço do meio (referente: municípios do país); aqui mais é melhor · cidade encolhendo é Fragilidade nas lentes da casa">Na média</span></div></div><div class="ind"><span class="rot">crescimento do mercado farmacêutico do município</span><span class="val">12,4 %</span><span class="faixa-pct" title="percentil 50 — mediana nacional 12,5 %"><i style="left:50%"></i></span><span class="pn">p50</span><div class="parecer-ind"><span class="parecer p-medio" title="no terço do meio (referente: municípios do país); aqui mais é melhor · mercado farmacêutico local crescendo é Força nas lentes da casa">Na média</span></div></div></td><td><div class="ind"><span class="rot">municípios que este influencia</span><span class="val">10 cidades</span><span class="faixa-pct" title="percentil 90 — mediana nacional 0,0 cidades"><i style="left:90%"></i></span><span class="pn">p90</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · cidade que puxa público de fora é Força; em arranjo metropolitano a contagem é do arranjo">Bom</span></div></div><div class="ind"><span class="rot">população urbana</span><span class="val">95,9 %</span><span class="faixa-pct" title="percentil 92 — mediana nacional 71,0 %"><i style="left:92%"></i></span><span class="pn">p92</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · alta urbanização é Força nas lentes da casa">Bom</span></div></div><div class="ind"><span class="rot">densidade demográfica</span><span class="val">264,1 hab/km²</span><span class="faixa-pct" title="percentil 94 — mediana nacional 24,9 hab/km²"><i style="left:94%"></i></span><span class="pn">p94</span><div class="parecer-ind"><span class="parecer p-bom" title="no terço de cima (referente: municípios do país); aqui mais é melhor · mais gente por km² concentra a demanda a pé; leitura de centralidade, como a urbanização">Bom</span></div></div></td></tr></tbody>
+  </table>
+</section>
+<section>
+  <h2><span class="ic">◆</span> Leitura da lista</h2>
+  <div class="lente" style="border-color:#6b2fb5;background:#faf7fd"><p>O recorte desta lista foi o município de Ubá, por código IBGE, e não um raio. A consequência aparece na tabela: a coluna de distância sai 0,0 km, porque é a distância da cidade até ela mesma, medida de centroide de município a centroide de município. Ela não diz a que distância um bairro está do centro. O centroide usado é a farmácia real mais próxima da mediana das 62 farmácias cadastradas na cidade, com dispersão mediana de 0,9 km: aproximação para ordenar praças, nunca para medir distância entre dois endereços.</p><p>A lista tem uma linha só, e isso é o resultado, não uma falha de busca. O acervo registra 1 unidade territorial para Ubá, e ela cobre o município inteiro. Não há piso de receita cortando praça pequena antes da análise, e praça com a vaga ocupada apareceria aqui marcada em vez de sumir: a linha única significa que a cidade não é subdividida nesta camada, não que outras regiões foram reprovadas.</p><p>Na contagem de zoneamento, Ubá entra com 1 de 2 grupos econômicos e 1 vaga. Há 2 lojas Farmarcas ativas no município, pertencentes a um único grupo econômico do cadastro. O teto de 2 vem da faixa de população da cidade, 103.365 habitantes no Censo 2022, e nessa faixa a regra exige que o segundo grupo entre com bandeira popular — exigência que incide aqui, porque já existe um primeiro grupo instalado, e que o modelo popular declarado neste estudo atende. Vaga aqui é ausência de impedimento na contagem de grupos, não liberação: o gate de verdade roda sobre um endereço, e a régua de distância mínima entre lojas só existe sobre uma coordenada.</p><p>O mercado medido na praça é de R$ 159.831.827, contra R$ 142.220.718 no período anterior da série, crescimento de 12%. A receita Farmarcas dentro da praça é de R$ 8.643.522, o que deixa R$ 151.188.305 de mercado não atendido e um share de 5,41% para a rede. A receita da rede na carteira atual, com histórico retroagido, cresceu 50% entre os dois períodos da série. O preço médio por unidade vendida está em R$ 28,81. A taxa de captura de 50,22% é indicador municipal, não da rede: diz quanto do potencial anual de consumo em drogarias da cidade, R$ 318.254.397, passa pelo varejo que o painel do instituto mede — restam R$ 158.422.570 de potencial não capturado. Captura baixa pode ser mercado não capturado ou cobertura fraca do painel naquela praça, e o acervo não separa os dois.</p><p>No painel municipal, que compara Ubá com os municípios do país e nunca com outras cidades de uma lista, a dimensão de poder de compra traz dois indicadores que apontam em direções opostas, e é esse contraste que vale conversar. A renda domiciliar per capita está no percentil 17, com R$ 244,82 contra a mediana nacional de R$ 456,30 — parecer Ruim para esse indicador, possível dificuldade. O consumo em drogarias por habitante está no percentil 95, com R$ 246,48 por ano contra a mediana nacional de R$ 135,02 — parecer Bom. São dimensões diferentes dizendo coisas diferentes sobre o mesmo município, e o acervo não explica a causa da divergência.</p><p>Ubá é classificada como Centro Sub-Regional A na rede urbana do IBGE — categoria ordinal, que não vira percentil sem inventar escala. Influencia 10 municípios, percentil 90, parecer Bom. Tem 95,93% de população urbana, percentil 92, parecer Bom, e 264,08 habitantes por km², percentil 94, parecer Bom. Nenhuma dessas camadas mede quanto do movimento de farmácia da cidade vem de fora dela.</p><p>Habitantes por farmácia está em 1.494 contra mediana nacional de 1.493, percentil 50, parecer Na média. O crescimento demográfico está em 0,15% ao ano, percentil 51, e o crescimento do mercado farmacêutico municipal em 12,38% contra mediana nacional de 12,47%, percentil 50 — os dois Na média. Três indicadores saem Ambíguos por construção, e nenhum deles vira posição boa ou ruim: domicílios nas classes A, B1 e B2 a 24,74%, percentil 78, porque concentração em D/E e concentração em A são as duas fragilidade e o que serve depende da bandeira; a captura a 50,22%, percentil 69, pela ressalva acima; e as farmácias credenciadas ao Farmácia Popular a 27,78%, percentil 49, que é perfil do parque instalado, não folga competitiva.</p><p>O que esta lista não responde, e nenhum recorte dela responderia, é onde dentro de Ubá. Com uma unidade territorial só, a pergunta sobre bairro ou endereço exige um ponto com coordenada, que roda o gate de zoneamento e a análise de concorrência num raio. O analista fechou o recorte em Ubá nesta sessão: a região em volta não foi apurada aqui.</p></div>
+</section>
+<details class="lacunas">
+  <summary><span class="ic">!</span> O que esta lista NÃO sabe
+    <span class="qtd">13 itens</span><span class="seta"></span></summary>
+  <div class="corpo-lac"><ul><li>Onde dentro de Ubá. O acervo tem 1 unidade territorial para o município, e ela cobre a cidade inteira, então nenhuma linha desta tabela distingue um bairro de outro. O que destravaria: um endereço com coordenada, que muda o pedido de mapeamento para dossiê de ponto e roda o gate de zoneamento, a concorrência num raio e o perfil da área.</li><li>A região em volta de Ubá. O recorte foi fechado no município por decisão do analista nesta sessão, então nenhuma praça vizinha foi apurada — nem para dizer que há, nem para dizer que não há. O que destravaria: rodar a mesma apuração com raio em quilômetros a partir da mesma âncora.</li><li>Onde estão as 2 lojas Farmarcas da cidade e a que distância ficam de um endereço candidato. A contagem de lojas e de grupos é do cadastro, por município; este documento não mede distância entre endereços. O que destravaria: a régua de distância mínima do gate de zoneamento, que só roda sobre uma coordenada.</li><li>Quem está pedindo. Este mapeamento não tem solicitante declarado, e por isso a vaga foi calculada para um grupo econômico NOVO. Se quem pedir já for o grupo que opera em Ubá, a leitura da contagem de 1 de 2 é outra e a questão de canibalização passa a existir. O documento não afirma nada sobre canibalização, porque não sabe de quem seria.</li><li>Por que a renda domiciliar per capita está no percentil 17 e o consumo em drogarias por habitante no percentil 95. As duas camadas medem coisas diferentes e o acervo não explica a divergência entre elas. O que destravaria: a composição do gasto das famílias da cidade, que não está neste acervo, e a conversa com quem opera farmácia ali.</li><li>Quanto do movimento de farmácia em Ubá vem dos 10 municípios que ela influencia. A classificação de Centro Sub-Regional A e a contagem de municípios influenciados dizem que a cidade polariza, não quanto fluxo isso traz à porta de uma loja. População flutuante não existe em fonte nenhuma deste acervo. O que destravaria: contagem de passantes em campo no endereço candidato, ou uma fonte de mobilidade contratada — nenhuma das duas está neste acervo, e a primeira é etapa de campo posterior a este documento.</li><li>Se os R$ 151,2 milhões não atendidos são mercado nunca disputado ou praça já testada e perdida. A base é a carteira ATUAL da Farmarcas com histórico retroagido: associado que saiu não aparece como queda, some da série. O que destravaria: o histórico de entrada e saída de associado por praça, que não está neste acervo.</li><li>Se a captura de 50,22% mede mercado fora do alcance do varejo medido ou cobertura fraca do painel do instituto em Ubá. O acervo não separa as duas leituras, e por isso o indicador sai com parecer Ambíguo. O que destravaria: a cobertura do painel do instituto por município, que diria quanto do varejo de Ubá está dentro da medição — essa informação não está neste acervo.</li><li>O quanto o dump envelheceu. Todos os números deste documento vêm do dump local das bases do Órbita com data de 2026-10-26. O que destravaria: uma extração nova das mesmas camadas.</li><li><b>Como é cada praça por dentro.</b> A unidade desta lista é territorial e cobre a cidade ou uma parte dela, não um raio em volta de um endereço. Renda, população e potencial de consumo aparecem no perfil <b>por cidade</b>, e nessa granularidade não distinguem uma praça da outra dentro do mesmo município; <b>por praça</b> seguem desconhecidos, junto com a concorrência no raio. Destrava rodando o dossiê da praça escolhida.</li><li><b>Se a vaga vale para quem está perguntando.</b> A disponibilidade é calculada para a entrada de um grupo <b>novo</b>, e a apuração não sabe quem fez o pedido. Para solicitante que já responde por loja numa destas cidades, o pedido não acrescenta grupo e a leitura da linha é outra. Destrava informando em quais cidades ele já opera.</li><li><b>O que ficou fora desta cidade.</b> O recorte é o município de Ubá/MG, por escolha de quem pediu, e não uma medida: praça da cidade vizinha não aparece aqui, por perto que seja. Destrava rodando a mesma busca com um raio em volta da cidade.</li><li><b>Se alguma loja ficou fora da contagem de grupos.</b> A contagem usa o identificador de grupo econômico do cadastro, e loja ativa sem esse identificador preenchido conta como loja e <b>não</b> conta como grupo. Onde isso acontece, a praça aparece com menos grupos do que tem — e pode aparecer disponível sem estar. A lista declara, em cada cidade, quando há loja nessa situação. Destrava conferindo o cadastro das lojas da praça.</li></ul></div>
+</details>
+<section>
+  <h2><span class="ic">✓</span> Para confirmar antes de escolher</h2>
+  <ul class="proc"><li>Confirmar no cadastro de lojas quais são as 2 lojas Farmarcas ativas em Ubá, por CNPJ e coordenada, e não por nome de bandeira, e confirmar que ambas pertencem ao mesmo grupo econômico. Loja ativa sem identificador de grupo preenchido conta como loja e não conta como grupo — se a contagem de grupos subir de 1 para 2, a vaga desta tabela desaparece.</li><li>Levantar os geradores de fluxo e o parque concorrente no entorno do endereço, quando houver um. É etapa obrigatória do processo, posterior a este documento, e nenhuma camada aqui a substitui — o que ela trouxer muda a leitura da folga competitiva do município, que neste painel está no percentil 50.</li><li>Rodar o gate de zoneamento sobre o endereço escolhido antes de qualquer análise de mercado do ponto. A vaga desta tabela é contagem de grupos no município; a régua de distância mínima entre lojas só existe sobre uma coordenada e pode barrar um endereço dentro de uma cidade com vaga, ainda mais com 2 lojas da rede já instaladas.</li><li>Confirmar a bandeira pretendida como popular junto a quem pedir o estudo. Na faixa de população em que Ubá se encontra, a regra de expansão exige bandeira popular do segundo grupo econômico que entra, e é essa exigência que torna a vaga da cidade utilizável — com bandeira convencional, a leitura da mesma linha é outra.</li></ul>
+</section>
+
+<footer>
+  Órbita · Onde olhar · a partir de Ubá/MG ·
+  insumo para escolher onde analisar, não recomendação de abertura
+</footer></div></body></html>

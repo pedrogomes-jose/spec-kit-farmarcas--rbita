@@ -1,0 +1,264 @@
+{
+  "endereco": "R. Joaquim Santos, 1071 - Res. Ver. Raimundo Peres, Pirapemas/MA, 65460-000",
+  "lat": -3.724069,
+  "lng": -44.227775,
+  "raio_principal": 300,
+  "raio_amplo": 5000,
+  "codigo_ibge": "2108801",
+  "municipio": "Pirapemas",
+  "uf": "MA",
+  "bandeira": "Ultra Popular",
+  "modelo": "popular",
+  "perfil": "existente",
+  "ge": "",
+  "receita_por_m2": null,
+
+  "resumo": "Ponto novo de bandeira popular numa praça de 17.714 habitantes onde a rede não opera e o teto de zoneamento tem uma única vaga, ainda livre.",
+
+  "resumo_gate": "O zoneamento liberou o ponto: na faixa até 60 mil habitantes a regra admite 1 grupo econômico na praça, e hoje há 0 grupos instalados, de modo que o pedido entra como o primeiro sem exceder o teto nem contando lojas nem contando grupos.",
+
+  "resumo_perguntas": [
+    {
+      "titulo": "Quantas farmácias existem mesmo em Pirapemas — 12 ou 4?",
+      "texto": "Duas camadas discordam: a do Farmácia Popular registra 12 farmácias na cidade e a camada de concorrentes localiza 4 dentro de 5 km. Se forem 12, o parque é três vezes o que o raio enxerga e a leitura de disputa muda; se forem 4, a cidade tem bem menos farmácia por habitante do que o indicador de saturação sugere."
+    },
+    {
+      "titulo": "A farmácia a 130 m está operando hoje?",
+      "texto": "Ela é a única dentro do raio principal e está na mesma rua do ponto. Operando, é a disputa direta a pé; fechada, o raio de 300 m fica sem concorrente e a leitura do microterritório inteiro se inverte."
+    },
+    {
+      "titulo": "Existe régua de R$/m² de faturamento para esta bandeira?",
+      "texto": "Sem ela, os três cards de área de venda, aluguel e custo de ocupação não entram no relatório, e o dossiê não diz nada sobre o tamanho de loja que a praça comporta nem sobre o custo de ocupação suportável."
+    }
+  ],
+
+  "lentes": {
+    "Forças": {
+      "abertura": "O que a praça é hoje, a favor: um mercado medido que cresce, sem nenhuma presença da rede, e um miolo de 300 m mais denso e mais rico que o entorno.",
+      "itens": [
+        {
+          "titulo": "A receita medida na praça cresceu 7,32% de um acumulado de 12 meses para o outro",
+          "texto": "Partiu de R$ 4.429.904,30 na única unidade territorial do município, e a receita medida da rede nela é de R$ 0,00 — o mercado medido da praça está inteiro com concorrentes.",
+          "fonte": "base de faturamento por unidade territorial do acervo do Órbita"
+        },
+        {
+          "titulo": "A densidade no raio de 300 m é de 4.232,1 habitantes por km²",
+          "texto": "No anel de 5 km ela cai para 195,1 habitantes por km². O ponto está no trecho adensado da cidade, e a demanda a pé se concentra aí — fora do miolo, o entorno é rural.",
+          "fonte": "Censo 2022 do IBGE, setores censitários",
+          "parecer": {
+            "indicador": "densidade_demografica",
+            "posicao": "acima",
+            "referente": "anel de 5 km"
+          }
+        },
+        {
+          "titulo": "A renda por habitante no raio de 300 m é de R$ 644,36",
+          "texto": "No anel de 5 km ela é de R$ 434,32. O miolo em volta do ponto tem poder de compra acima do resto da área de influência, ainda que o município inteiro esteja no terço de baixo do país.",
+          "fonte": "Censo 2022 do IBGE, setores censitários",
+          "parecer": {
+            "indicador": "renda_por_habitante",
+            "posicao": "acima",
+            "referente": "anel de 5 km"
+          }
+        },
+        {
+          "titulo": "O preço médio por unidade nos bricks vizinhos, de 39,9 a 59,8 km do ponto, vai de R$ 22,19 a R$ 24,67",
+          "texto": "No Maranhão inteiro ele é de R$ 27,32. Para uma bandeira popular, o patamar de preço mais baixo da região conversa com o formato.",
+          "fonte": "base de faturamento por brick da IQVIA",
+          "parecer": {
+            "indicador": "preco_medio_brick",
+            "posicao": "abaixo",
+            "referente": "Maranhão"
+          }
+        }
+      ]
+    },
+
+    "Fragilidades": {
+      "abertura": "O que a praça é hoje, contra: um município pobre pela distribuição nacional e um concorrente colado no endereço.",
+      "itens": [
+        {
+          "titulo": "A renda domiciliar per capita do município é de R$ 230,52",
+          "texto": "A mediana nacional é de R$ 456,30, e Pirapemas fica no percentil 13 entre 5.565 municípios comparados. É metade da mediana do país, e isso limita o ticket que a loja consegue praticar.",
+          "fonte": "camada de renda média por município do acervo do Órbita",
+          "parecer": {
+            "indicador": "renda_domiciliar_per_capita",
+            "percentil": 13
+          }
+        },
+        {
+          "titulo": "O desenvolvimento municipal está em 0,4555, no percentil 11 do país",
+          "texto": "A mediana nacional é 0,61, e o que puxa o índice para baixo é emprego e renda, em 0,2907 — contra 0,5571 em educação e 0,5188 em saúde. A fragilidade da praça é de ocupação e renda, não de infraestrutura social.",
+          "fonte": "índice Firjan de desenvolvimento municipal",
+          "parecer": {
+            "indicador": "ifdm",
+            "percentil": 11
+          }
+        },
+        {
+          "titulo": "Há uma farmácia independente a 130 m, na mesma rua do ponto",
+          "texto": "É a única dentro do raio de 300 m. Em 5 km são quatro, todas no Centro: duas a 433 m e uma a 543 m, sendo três independentes e uma de associação.",
+          "fonte": "camada Concorrentes 2025",
+          "parecer": {
+            "indicador": "concorrentes_no_raio",
+            "posicao": "abaixo",
+            "referente": "raio de 300 m"
+          }
+        },
+        {
+          "titulo": "54,35% dos domicílios do município estão nas classes D e E",
+          "texto": "A classe C2 responde por 25,66% e a C1 por 11,73%; na ponta de cima, B2 fica em 6,59%, B1 em 1,39% e A em 0,28%. O município é de base popular por construção.",
+          "fonte": "camada de classes econômicas e mercado farmacêutico do acervo do Órbita",
+          "parecer": {
+            "indicador": "classes_ab",
+            "posicao": "abaixo",
+            "referente": "municípios do país"
+          }
+        }
+      ]
+    },
+
+    "Oportunidades": {
+      "abertura": "O que este grupo passa a ter aqui que hoje não tem, e que a concorrência da região não tem.",
+      "itens": [
+        {
+          "titulo": "O credenciamento ao Farmácia Popular é alavanca em aberto",
+          "texto": "Apenas 2 das 12 farmácias da cidade operam credenciadas, e nenhuma loja da rede é credenciada no município. Dez farmácias deixam esse canal de lado, e quem entra credenciado disputa demanda que hoje nenhuma delas atende por ele.",
+          "fonte": "camada de dados do Farmácia Popular do acervo do Órbita"
+        },
+        {
+          "titulo": "Entrar com porte de rede num parque de farmácia independente e de associação",
+          "texto": "A loja média do canal independente fatura R$ 39.157,58 por mês no Maranhão e a de associações e franquias, R$ 138.908,62, contra R$ 561.401,74 da loja média do grupo no mesmo estado. Nenhuma das quatro concorrentes do raio de 5 km opera com essa estrutura.",
+          "fonte": "receita e PDVs por canal da base da IQVIA, por UF"
+        }
+      ]
+    },
+
+    "Dificuldades": {
+      "abertura": "O que vai ter de ser atravessado para a operação dar certo neste endereço.",
+      "itens": [
+        {
+          "titulo": "O dimensionamento da loja tem de partir do quartil inferior da bandeira, não da mediana",
+          "texto": "A receita medida na unidade territorial de Pirapemas é de R$ 4.753.969,55 ao ano. Entre as 90 lojas Ultra Popular no modelo popular do Maranhão, o quartil inferior é de R$ 341.485,77 por mês e a menor receita medida é de R$ 58.633,59 — é desse patamar que o dimensionamento tem de partir, e não da mediana estadual de R$ 556.652,10: numa cidade de 17.714 habitantes, a referência comparável está na ponta de baixo dessa distribuição, que é apurada em praças de todos os portes.",
+          "fonte": "base de faturamento por unidade territorial do acervo do Órbita e receita medida da IQVIA por CNPJ cruzada com o cadastro de lojas"
+        },
+        {
+          "titulo": "Sem público vindo de fora, o crescimento depende de recompra dos mesmos moradores",
+          "texto": "Na classificação da rede urbana de 2018 a cidade é hierarquia 5 e influencia 0 municípios, com a demanda de maior complexidade atendida em São Luís. Não há fluxo pendular a captar: a receita terá de ser construída sobre recompra dos 17.714 habitantes do próprio município, o que cobra frequência de visita e uma política de preço que a sustente.",
+          "fonte": "classificação da rede urbana do IBGE, REGIC 2018"
+        },
+        {
+          "titulo": "O que a praça compra na farmácia e o que a área teria para gastar apontam para lados opostos",
+          "texto": "O mix medido de venda na unidade territorial reparte-se em prescrição 64% e MIP e OTC 26%, e nenhuma das seis categorias de não medicamento passa de 3%: beleza, pele e cabelos 3%, cuidados 2%, infantil 2%, higiene 1%, conveniência 1% e nutrição e suplementos 1%. Já o potencial de consumo dos setores do raio de 300 m, que reparte o gasto possível em duas classes e não nestas oito, põe R$ 659.295,84 em higiene, beleza e nutrição, ou 60,8% do total, contra R$ 424.321,98 em medicamentos. São recortes diferentes — venda medida do município de um lado, gasto possível dos setores do raio do outro —, e o sortimento terá de ser decidido sem que as duas leituras se reconciliem.",
+          "fonte": "base de faturamento por unidade territorial do acervo do Órbita"
+        }
+      ]
+    }
+  },
+
+  "nao_sabe": [
+    "Quantas pessoas passam na porta do ponto. O fluxo de passantes não existe em base nenhuma do acervo nem no produto, e é a variável que mais distorce ponto de rua. Aqui ela pesa porque o endereço fica num trecho adensado de uma cidade pequena, onde a diferença entre rua de passagem e rua residencial muda o formato da loja. Destrava com contagem de passantes em campo, em dia útil e em fim de semana, nos turnos de maior movimento.",
+    "O que existe de verdade no entorno de 500 m. O levantamento de equipamentos devolveu apenas 3 etiquetados — uma escola a 464 m, uma estação a 486 m e um parque a 450 m — e nenhum equipamento de saúde, mercado, banco ou comércio. Com tão poucos objetos, o diagnóstico correto é de área não mapeada, não de área vazia, e concluir que não há gerador de fluxo seria ler falta de mapa como falta de equipamento. Destrava com o levantamento de geradores de fluxo em campo, que já é etapa obrigatória do processo.",
+    "Em qual brick o ponto cai. Nenhum brick leva o nome de Pirapemas, então não há preço médio por unidade medido para esta praça: o que existe é a vizinhança, entre 39,9 e 59,8 km, que é proximidade entre centroides e não pertencimento. Sem isso, o patamar de preço que a loja vai praticar é inferido da região e não da cidade. Destrava com o mapa de bricks com polígono, que o acervo não traz.",
+    "Qual é a participação da rede na unidade territorial. A unidade está ausente da base de participação de mercado, então o valor de 0% é inferido da receita medida, e participação ausente não é a mesma coisa que participação zero. Isso importa porque a leitura de praça inteiramente concorrente se apoia nesse número. Destrava com a base de participação por unidade territorial contemplando esta praça.",
+    "Se o ponto respeita a distância mínima entre lojas. A checagem de distância mínima não roda abaixo de 60 mil habitantes, e Pirapemas tem 17.714 pelo Censo 2022 — é premissa de implementação, não texto da regra. Como não há loja da rede na cidade, não há contra o que medir hoje, mas o dossiê não pode afirmar que a régua de 300 m para mesma bandeira e 500 m para outra foi verificada. Destrava com a aplicação explícita da régua pela área responsável pela regra.",
+    "Quantas farmácias a cidade tem. Duas camadas discordam: a do Farmácia Popular registra 12 farmácias no município e a camada de concorrentes localiza 4 dentro de 5 km. A diferença muda a leitura de disputa e o indicador de saturação de 1.511,8 habitantes por farmácia, que foi calculado sobre as 12 e sobre a população de 18.141 do acervo — com a população de 17.714 do Censo 2022, que é a do cabeçalho deste dossiê, o mesmo indicador cai para 1.476,2 e o percentil vai de 51 para 49. Destrava com a consulta ao cadastro de estabelecimentos de saúde para o município, que o acervo só traz por endereço.",
+    "Quanto da praça é medido. A base de faturamento por unidade territorial devolve a receita de R$ 4.753.969,55 com contagem de pontos de venda em 0, sem declarar sobre quantas lojas esse valor foi apurado. Isso importa porque é esse número que serve de tamanho da praça no item de dimensionamento: se a medição cobre parte do parque, a cidade movimenta mais do que o dossiê diz. Destrava com a contagem de pontos de venda por unidade territorial na base de origem.",
+    "Qual dos dois tamanhos do mercado de medicamento da cidade vale. O gasto estimado da população em medicamentos é de R$ 8.148.384 e a receita medida na unidade territorial é de R$ 4.753.969,55 — são demanda estimada e venda realizada, medidas por bases diferentes, e o documento usa as duas em lentes opostas. Sem conciliar as duas, o tamanho da oportunidade do credenciamento e o tamanho da praça que o item de dimensionamento usa ficam em escalas que não se comparam. Destrava com a periodicidade e o método da camada de gasto estimado, ou com a receita medida por CNPJ da cidade.",
+    "Qual é o porte da farmácia a 130 m. A faixa de faturamento está preenchida em 1 das 4 farmácias do raio de 5 km, e não é a vizinha do ponto; para as outras três, o porte sai da régua de canal, que traz a média do canal no estado e não a distribuição dentro dele. A concorrente colada ao ponto é classificada como independente, ou seja, está sendo lida pela média de 2.492 lojas do Maranhão. Isso importa porque essa mesma régua sustenta o dimensionamento do mercado nos dois raios e o argumento de entrar com porte de rede: se a vizinha for uma independente grande, a disputa a pé é outra. Destrava com faturamento por CNPJ das farmácias da região.",
+    "Se o imóvel está em esquina ou em meio de quadra. A classificação de implantação não saiu: o levantamento devolveu o ponto a 29,6 m da via mapeada mais próxima, sem confiança para afirmar a posição. Esquina e meio de quadra mudam a visibilidade e a captação de quem passa. Destrava com a conferência presencial do imóvel.",
+    "Que tamanho de loja a praça comporta e quanto custa ocupá-la. Área de venda, aluguel e custo de ocupação dependem de uma régua de R$/m² de faturamento que não foi informada nesta análise, e aluguel comercial por município não existe em fonte pública. Sem os três, o dossiê não diz nada sobre viabilidade de ocupação. Destrava com a régua de R$/m² da bandeira e com cotação de aluguel no local.",
+    "O que há no trecho do anel de 5 km sem cobertura cartográfica. Apenas 76,72% da área desse círculo é coberta por setor censitário com geometria, contra 99,99% no raio de 300 m. População, renda e potencial do anel maior descrevem a parte coberta, e o vazio não é necessariamente vazio populacional. Destrava com a malha completa de setores para a área, que o acervo não cobre nesse recorte.",
+    "Onde estão um terço das lojas do cadastro. A cobertura de coordenada utilizável é de 1.844 de 2.808 lojas, ou 66%, com 932 vazias e 32 fora do Brasil. Loja sem coordenada não entra em checagem de distância nenhuma, então a afirmação de que não há loja da rede no raio vale para as que têm coordenada. Destrava com o preenchimento de coordenada no cadastro."
+  ],
+
+  "campo": [
+    "Contar passantes na porta do imóvel, em dia útil e em fim de semana, nos turnos de maior movimento. Movimento alto sustenta formato de rua com frente de loja voltada ao passante; movimento baixo empurra a operação para atendimento de bairro e giro de medicamento contínuo, com mix e horário diferentes.",
+    "Conferir no local se a farmácia a 130 m está operando, e com que porte. Operando, ela é a disputa direta e o raio de 300 m tem concorrente colado; fechada, o raio principal fica sem concorrência e a leitura do microterritório se inverte.",
+    "Levantar os geradores de fluxo do entorno em campo — equipamentos de saúde, escolas, mercado, banco, ponto de ônibus e comércio de rua. O levantamento automático só encontrou 3 equipamentos etiquetados em 500 m, o que indica área não mapeada; o que a equipe encontrar define se o ponto tem âncora de fluxo ou depende só de quem mora em volta.",
+    "Conferir se o imóvel é de esquina ou de meio de quadra, e qual a visibilidade da frente. A classificação automática não saiu, e esquina muda tanto a captação de quem passa quanto o valor de ocupação aceitável.",
+    "Conferir o parque real de farmácias do município junto ao cadastro de estabelecimentos de saúde. Se forem as 12 da camada do Farmácia Popular, há oito farmácias que o raio não enxerga e a disputa é maior do que o dossiê descreve; se forem as 4 localizadas, o indicador de saturação da cidade está subestimado.",
+    "Levantar valor de aluguel comercial praticado no trecho. Não existe fonte pública de aluguel por município. Com a cotação em mãos, o teste é direto: o patamar de aluguel que não fecha a conta contra uma receita de quartil inferior da bandeira, de R$ 341.485,77 por mês, tira este formato deste endereço."
+  ],
+
+  "provocacoes_empresario": [
+    {
+      "tema": "Histórico da praça",
+      "achado": "O cadastro não registra nenhuma loja da rede em Pirapemas, e o mercado medido da cidade é de R$ 4.753.969,55 ao ano.",
+      "pergunta": "A rede já tentou entrar em Pirapemas antes? Se tentou e não foi, o que travou?",
+      "o_que_muda": "Praça nunca testada e praça já perdida têm a mesma aparência no dado. Se houve tentativa, o motivo dela é a informação que falta no dossiê."
+    },
+    {
+      "tema": "Concorrência vista de dentro",
+      "achado": "Há uma farmácia independente a 130 m, na mesma rua do ponto, e é a única dentro do raio de 300 m.",
+      "pergunta": "Quem é essa farmácia da esquina na prática — há quanto tempo opera, quem é o dono, como ela atende?",
+      "o_que_muda": "Concorrente tradicional com clientela fidelizada e concorrente fraco exigem entradas diferentes de preço e de mix, e nada disso está em base nenhuma."
+    },
+    {
+      "tema": "Concorrência vista de dentro",
+      "achado": "Das 4 farmácias do raio de 5 km, só 1 tem faixa de faturamento preenchida, na faixa de R$ 89.997,74 a R$ 162.244,25 por mês.",
+      "pergunta": "Qual dessas farmácias realmente disputa o cliente, e qual é figurante?",
+      "o_que_muda": "A contagem trata as quatro como iguais. Saber quais duas concentram o movimento muda o dimensionamento da loja e a praça de preço."
+    },
+    {
+      "tema": "Concorrência vista de dentro",
+      "achado": "Os dois canais presentes no entorno são de baixo faturamento por loja no estado: a loja média independente fatura R$ 39.157,58 por mês e a de associações e franquias, R$ 138.908,62, contra R$ 561.401,74 da loja média do grupo.",
+      "pergunta": "Como as farmácias daí costumam reagir quando abre uma loja de rede na cidade?",
+      "o_que_muda": "Reação de preço no primeiro semestre muda a curva de maturação e o capital de giro necessário para atravessar a abertura."
+    },
+    {
+      "tema": "Mercado da praça",
+      "achado": "O mercado medido da cidade cresceu 7,32% entre os dois acumulados de 12 meses.",
+      "pergunta": "O que mudou em Pirapemas nos últimos dois anos — emprego, obra, programa, gente chegando?",
+      "o_que_muda": "Crescimento com causa conhecida se projeta; crescimento sem causa identificada pode ser oscilação de medição, e o dossiê não distingue os dois."
+    },
+    {
+      "tema": "Mix e formato",
+      "achado": "O mix da praça é 64% prescrição e 26% MIP e OTC, e nenhuma categoria de não medicamento passa de 3%.",
+      "pergunta": "Que mix você pretende praticar aqui, e ele bate com uma praça que vive de receita médica?",
+      "o_que_muda": "O que a praça compra hoje na farmácia é prescrição; o que os moradores do raio teriam para gastar é, em 60,8%, higiene, beleza e nutrição. A intenção dele é o terceiro dado, e é o que decide o sortimento — nenhuma das duas leituras decide sozinha."
+    },
+    {
+      "tema": "Dimensionamento",
+      "achado": "A receita medida na unidade territorial de Pirapemas é de R$ 4.753.969,55 ao ano, e entre as 90 lojas Ultra Popular do modelo popular no Maranhão o quartil inferior é de R$ 341.485,77 por mês.",
+      "pergunta": "Com que faturamento mensal essa loja fecha a conta para você?",
+      "o_que_muda": "A mediana estadual é apurada em praças de todos os portes e não é a referência desta; o quartil inferior, de R$ 341.485,77 por mês, é — e qual dos dois fecha a conta é decisão dele, não do dado."
+    },
+    {
+      "tema": "Imóvel",
+      "achado": "A classificação de implantação não saiu: o ponto está a 29,6 m da via mapeada mais próxima, sem confiança para afirmar esquina ou meio de quadra.",
+      "pergunta": "Como é o imóvel — frente, visibilidade, estacionamento, e qual a entrada que o proprietário está pedindo?",
+      "o_que_muda": "Entrada e custo de ocupação não estão em base nenhuma, e são o que decide a viabilidade depois que o mercado já foi dimensionado."
+    },
+    {
+      "tema": "Imóvel",
+      "achado": "Área de venda, aluguel e custo de ocupação ficaram fora do relatório por falta de régua de R$/m² informada.",
+      "pergunta": "Que tamanho de loja você pretende montar aqui, em metros quadrados de área de venda?",
+      "o_que_muda": "O tamanho pretendido é o que permite fechar custo de ocupação contra a receita esperada, e sem ele os três cards não existem."
+    },
+    {
+      "tema": "Fluxo",
+      "achado": "O levantamento automático encontrou 3 equipamentos etiquetados em 500 m, e fluxo de passantes não existe em base nenhuma.",
+      "pergunta": "O que traz gente para essa rua durante a semana — feira, escola, posto, igreja, ponto de ônibus?",
+      "o_que_muda": "É a única fonte disponível sobre fluxo neste momento, e ela define se o ponto é de passagem ou de bairro."
+    },
+    {
+      "tema": "Perfil do consumidor",
+      "achado": "54,35% dos domicílios do município estão nas classes D e E, e a renda domiciliar per capita é de R$ 230,52.",
+      "pergunta": "Como as pessoas pagam remédio aí — dinheiro, fiado, programa, convênio?",
+      "o_que_muda": "Forma de pagamento predominante muda capital de giro, inadimplência e a viabilidade de trabalhar com crediário, e não há dado sobre isso."
+    },
+    {
+      "tema": "Estratégia de praça",
+      "achado": "O teto de zoneamento da cidade é de 1 grupo econômico e há 0 instalados; a vaga é única.",
+      "pergunta": "Essa loja é um ponto isolado ou o começo de uma frente nesta região?",
+      "o_que_muda": "Ocupar a vaga fecha a praça para qualquer outro grupo. Se a intenção for adensar a região, isso muda a ordem em que as praças vizinhas devem ser atacadas."
+    },
+    {
+      "tema": "Alcance",
+      "achado": "As praças com vaga para grupo novo mais próximas são Cantanhede, a 19,6 km, com 24.303 habitantes e nenhuma loja da rede, e Matões do Norte, a 31,9 km, com 17.432 habitantes e nenhuma loja da rede; a 39,4 km, Itapecuru Mirim tem vaga mas já opera com 1 loja da rede.",
+      "pergunta": "Até que distância você aceita operar a partir da sua base atual?",
+      "o_que_muda": "Nenhuma fonte diz a que distância um empresário aceita operar. A resposta define se as praças vizinhas são alternativa real ou lista de papel."
+    }
+  ]
+}

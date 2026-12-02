@@ -1,0 +1,58 @@
+{
+  "tipo": "prospeccao",
+  "referencia": "Francisco Morato/SP",
+  "lat": -23.279813,
+  "lng": -46.74325,
+  "municipio": "Francisco Morato",
+  "uf": "SP",
+  "codigo_ibge": "3516309",
+  "so_municipio": true,
+  "modelo": "convencional",
+  "perfil": "novo",
+  "resumo": "No recorte do município de Francisco Morato, o acervo tem uma única unidade territorial — BELEM CAPELA, que cobre a cidade: R$ 178,0 milhões de mercado medido, nenhuma loja Farmarcas dentro e 3 vagas de grupo econômico abertas na contagem de zoneamento.",
+  "leitura": [
+    "O recorte desta lista foi o município de Francisco Morato, por código IBGE, e não um raio. A coluna de distância sai 0,0 km porque é a distância da cidade até ela mesma, de centroide de município a centroide de município — ela não diz a que distância um bairro está do centro. O centroide usado é a farmácia real mais próxima da mediana das 58 farmácias cadastradas na cidade, com dispersão mediana de 1,2 km: aproximação para ordenar praças, nunca para medir distância entre dois endereços.",
+    "A lista tem uma linha só, e isso é o resultado, não uma falha de busca. O acervo registra 1 unidade territorial para Francisco Morato, chamada BELEM CAPELA, e ela cobre o município. O nome de localidade pode sugerir um recorte de bairro, mas não é: não há uma segunda linha contra a qual compará-la. Não há piso de receita cortando praça pequena antes da análise, e praça com a vaga ocupada apareceria aqui marcada em vez de sumir.",
+    "Na contagem de zoneamento, a praça entra com 0 de 3 grupos econômicos e 3 vagas. Não há nenhuma loja Farmarcas no município e nenhum grupo econômico registrado no cadastro de lojas. O teto de 3 vem da faixa de população em que a cidade cai, e nessa faixa não incide a exigência de bandeira popular para o segundo grupo — essa regra existe apenas numa faixa de população menor. Vaga aqui é ausência de impedimento na contagem de grupos, não liberação: o gate de verdade roda sobre um endereço.",
+    "O mercado medido na praça é de R$ 178.004.903, e o mercado não atendido é exatamente o mesmo valor, porque a receita Farmarcas dentro é zero. O preço médio por unidade vendida está em R$ 23,06. A taxa de captura de 43,3% é indicador municipal, não da rede: diz quanto do potencial anual de consumo em drogarias da cidade passa pelo varejo que o painel do instituto mede. Captura baixa pode ser mercado não capturado ou cobertura fraca do painel naquela praça, e o acervo não separa os dois.",
+    "No painel municipal, dois indicadores da mesma dimensão apontam para lados diferentes, e é esse contraste que vale olhar. Há 2.962 habitantes para cada farmácia, contra uma mediana nacional de 1.493 — percentil 95, parecer Bom, porque percentil alto significa parque menos denso. E apenas 1,72% das farmácias da cidade são credenciadas ao Farmácia Popular, contra mediana nacional de 29,00% — percentil 11, parecer Ambíguo, porque esse número é perfil do parque instalado e não folga competitiva. O primeiro fala de quantos concorrentes existem; o segundo, de como eles operam.",
+    "O único indicador com parecer Ruim do painel é o crescimento do mercado farmacêutico do município: 5,32% contra mediana nacional de 12,47%, percentil 20. Ele tem direção declarada na tabela da casa, mais é melhor, e por isso sai como possível dificuldade. É o mesmo crescimento de 5% que aparece na linha da praça.",
+    "Duas leituras do painel precisam de ressalva, porque o número está certo e a interpretação óbvia está errada. O acervo classifica Francisco Morato como Grande Metrópole Nacional e registra 167 municípios influenciados, percentil 99 — mas em arranjo metropolitano essa contagem é do arranjo, no caso o de São Paulo, e não da cidade. Pela mesma razão, a densidade de 3.506,07 habitantes por km², percentil 99, descreve um município compacto e densamente ocupado dentro desse arranjo, e não um centro que puxa público de fora.",
+    "O que esta lista não responde, e nenhum recorte dela responderia, é onde dentro de Francisco Morato. Com uma unidade territorial só, a pergunta sobre bairro ou endereço exige um ponto com coordenada, que roda o gate de zoneamento e a análise de concorrência num raio. O analista fechou o recorte no município nesta sessão: a região em volta não foi apurada aqui."
+  ],
+  "fontes": [
+    {"titulo": "Percentis municipais do painel", "fonte": "camadas municipais do dump local das bases do Órbita, comparadas à distribuição nacional dos municípios de cada camada — de 5.249 a 5.571 municípios comparados, conforme o indicador"},
+    {"titulo": "Parecer por número", "fonte": "tabela de direção dos indicadores da casa, em scripts/_parecer.py — o rótulo sai da posição no percentil e da direção do indicador, nunca de faixa absoluta"},
+    {"titulo": "Papel na rede urbana", "fonte": "classificação REGIC do IBGE no acervo — categoria ordinal, e em arranjo metropolitano a contagem de municípios influenciados é do arranjo"},
+    {"titulo": "Centroide do município", "fonte": "mediana das coordenadas de farmácia da cidade na camada de concorrentes, encaixada na farmácia real mais próxima — aproximação declarada, não geometria oficial"}
+  ],
+  "nao_sabe": [
+    "Onde dentro de Francisco Morato. O acervo tem 1 unidade territorial para o município, e ela cobre a cidade, então nenhuma linha desta tabela distingue um bairro de outro — nem a localidade BELEM CAPELA, que nomeia a única linha e não um recorte dentro dela. O que destravaria: um endereço com coordenada, que muda o pedido de mapeamento para dossiê de ponto e roda o gate de zoneamento, a concorrência num raio e o perfil da área.",
+    "A região em volta. O recorte foi fechado no município por decisão do analista nesta sessão, então nenhuma praça vizinha foi apurada — nem para dizer que há, nem para dizer que não há. Num município compacto dentro de um arranjo metropolitano, um raio curto já alcança outras cidades. O que destravaria: rodar a mesma apuração com raio em quilômetros a partir da mesma âncora.",
+    "Por que apenas 1,72% das farmácias da cidade são credenciadas ao Farmácia Popular, contra 29,00% da mediana nacional. O acervo registra o percentual e não a causa. O que destravaria: o levantamento do parque em campo, que diz se o credenciamento é baixo por perfil de operação, por barreira de habilitação ou por outra razão local.",
+    "Quem está pedindo. Este mapeamento não tem solicitante declarado, e por isso a vaga foi calculada para um grupo econômico NOVO. Se quem pedir já operar em Francisco Morato, a leitura da contagem de zoneamento é outra. O documento não afirma nada sobre canibalização, porque não sabe de quem seria.",
+    "Se os R$ 178,0 milhões são mercado nunca disputado ou praça já testada e perdida. A base é a carteira ATUAL da Farmarcas com histórico retroagido: associado que saiu não aparece como queda, some da série. O que destravaria: o histórico de entrada e saída de associado por praça, que não está neste acervo.",
+    "Se a captura de 43,3% mede mercado fora do alcance do varejo medido ou cobertura fraca do painel do instituto na cidade. O acervo não separa as duas leituras, e por isso o indicador sai com parecer Ambíguo.",
+    "O quanto o dump envelheceu. Todos os números deste documento vêm do dump local das bases do Órbita com data de 2026-10-26. Ele é estático e não avisa quando desatualiza."
+  ],
+  "campo": [
+    "Confirmar no cadastro de lojas que não há nenhuma loja Farmarcas ativa em Francisco Morato, por CNPJ e coordenada, e não por nome de bandeira. A contagem de 0 lojas e 0 grupos econômicos vem do cadastro; loja ativa sem identificador de grupo preenchido conta como loja e não conta como grupo, e isso mudaria a contagem do teto de 3.",
+    "Levantar os geradores de fluxo e o parque concorrente no entorno do endereço, quando houver um. É etapa obrigatória do processo, posterior a este documento. Numa cidade com 2.962 habitantes por farmácia, saber onde esse parque está concentrado muda a leitura da folga — o indicador é municipal e não diz nada sobre distribuição dentro da cidade.",
+    "Rodar o gate de zoneamento sobre o endereço escolhido antes de qualquer análise de mercado do ponto. As 3 vagas desta tabela são contagem de grupos no município; a régua de distância mínima entre lojas só existe sobre uma coordenada e pode barrar um endereço dentro de uma cidade com vaga."
+  ],
+  "provocacoes_empresario": [],
+  "resumo_perguntas": [
+    {
+      "titulo": "Vale abrir o recorte para a região em volta antes de fechar?",
+      "texto": "O recorte foi fechado no município, então nenhuma praça vizinha foi apurada. Num município compacto dentro de um arranjo metropolitano, um raio curto já alcança outras cidades. Se a resposta for sim, a lista deixa de ter uma linha e passa a ter as praças do raio, cada uma com a vaga de zoneamento marcada — inclusive as barradas."
+    },
+    {
+      "titulo": "Já existe um endereço candidato na cidade?",
+      "texto": "Com uma unidade territorial só, este documento responde Francisco Morato como praça e não onde dentro dela. Com um endereço e coordenada, o próximo passo deixa de ser mapeamento e vira dossiê de ponto, com gate de zoneamento, concorrência num raio e perfil da área."
+    },
+    {
+      "titulo": "Quem é o solicitante deste estudo?",
+      "texto": "A vaga foi calculada para um grupo econômico novo, porque o mapeamento não sabe quem pede. Se for empresário que já opera na cidade, a contagem de 0 de 3 grupos se lê de outro jeito e a questão de canibalização passa a existir."
+    }
+  ]
+}
