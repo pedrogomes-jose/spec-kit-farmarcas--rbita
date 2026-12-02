@@ -37,8 +37,8 @@
       "abertura": "O que a praça é hoje, a favor: um mercado medido que cresce, sem nenhuma presença da rede, e um miolo de 300 m mais denso e mais rico que o entorno.",
       "itens": [
         {
-          "titulo": "A receita medida na praça cresceu 7,32% sobre o acumulado anterior",
-          "texto": "O acumulado de 12 meses anterior era de R$ 4.429.904,30 na única unidade territorial do município, e a receita medida da rede nela é de R$ 0,00 — o mercado medido da praça está inteiro com concorrentes.",
+          "titulo": "A receita medida na praça cresceu 7,32% de um acumulado de 12 meses para o outro",
+          "texto": "Partiu de R$ 4.429.904,30 na única unidade territorial do município, e a receita medida da rede nela é de R$ 0,00 — o mercado medido da praça está inteiro com concorrentes.",
           "fonte": "base de faturamento por unidade territorial do acervo do Órbita"
         },
         {
@@ -123,7 +123,7 @@
       "itens": [
         {
           "titulo": "O credenciamento ao Farmácia Popular é alavanca em aberto",
-          "texto": "Apenas 2 das 12 farmácias da cidade operam credenciadas, e o gasto estimado da população em medicamentos é de R$ 8.148.384, sem periodicidade declarada na base. Dez farmácias deixam esse canal de lado, e quem entra credenciado disputa demanda que hoje nenhuma delas atende por ele.",
+          "texto": "Apenas 2 das 12 farmácias da cidade operam credenciadas, e nenhuma loja da rede é credenciada no município. Dez farmácias deixam esse canal de lado, e quem entra credenciado disputa demanda que hoje nenhuma delas atende por ele.",
           "fonte": "camada de dados do Farmácia Popular do acervo do Órbita"
         },
         {
@@ -149,7 +149,7 @@
         },
         {
           "titulo": "O que a praça compra na farmácia e o que a área teria para gastar apontam para lados opostos",
-          "texto": "O mix medido de venda na unidade territorial é 64% prescrição e 26% MIP e OTC, com beleza, pele e cabelos em 3%, higiene em 1% e nutrição e suplementos em 1%; já o potencial de consumo dos setores do raio de 300 m põe R$ 659.295,84 em higiene, beleza e nutrição, ou 60,8% do total, contra R$ 424.321,98 em medicamentos. O sortimento terá de ser decidido sem que as duas leituras se reconciliem.",
+          "texto": "O mix medido de venda na unidade territorial reparte-se em prescrição 64% e MIP e OTC 26%, e nenhuma das seis categorias de não medicamento passa de 3%: beleza, pele e cabelos 3%, cuidados 2%, infantil 2%, higiene 1%, conveniência 1% e nutrição e suplementos 1%. Já o potencial de consumo dos setores do raio de 300 m, que reparte o gasto possível em duas classes e não nestas oito, põe R$ 659.295,84 em higiene, beleza e nutrição, ou 60,8% do total, contra R$ 424.321,98 em medicamentos. São recortes diferentes — venda medida do município de um lado, gasto possível dos setores do raio do outro —, e o sortimento terá de ser decidido sem que as duas leituras se reconciliem.",
           "fonte": "base de faturamento por unidade territorial do acervo do Órbita"
         }
       ]
@@ -164,7 +164,7 @@
     "Se o ponto respeita a distância mínima entre lojas. A checagem de distância mínima não roda abaixo de 60 mil habitantes, e Pirapemas tem 17.714 pelo Censo 2022 — é premissa de implementação, não texto da regra. Como não há loja da rede na cidade, não há contra o que medir hoje, mas o dossiê não pode afirmar que a régua de 300 m para mesma bandeira e 500 m para outra foi verificada. Destrava com a aplicação explícita da régua pela área responsável pela regra.",
     "Quantas farmácias a cidade tem. Duas camadas discordam: a do Farmácia Popular registra 12 farmácias no município e a camada de concorrentes localiza 4 dentro de 5 km. A diferença muda a leitura de disputa e o indicador de saturação de 1.511,8 habitantes por farmácia, que foi calculado sobre as 12 e sobre a população de 18.141 do acervo — com a população de 17.714 do Censo 2022, que é a do cabeçalho deste dossiê, o mesmo indicador cai para 1.476,2 e o percentil vai de 51 para 49. Destrava com a consulta ao cadastro de estabelecimentos de saúde para o município, que o acervo só traz por endereço.",
     "Quanto da praça é medido. A base de faturamento por unidade territorial devolve a receita de R$ 4.753.969,55 com contagem de pontos de venda em 0, sem declarar sobre quantas lojas esse valor foi apurado. Isso importa porque é esse número que serve de tamanho da praça no item de dimensionamento: se a medição cobre parte do parque, a cidade movimenta mais do que o dossiê diz. Destrava com a contagem de pontos de venda por unidade territorial na base de origem.",
-    "Qual dos dois tamanhos do mercado de medicamento da cidade vale. O gasto estimado da população em medicamentos é de R$ 8.148.384 e a receita medida na unidade territorial é de R$ 4.753.969,55 — são demanda estimada e venda realizada, medidas por bases diferentes, e o documento usa as duas em lentes opostas. Sem conciliar as duas, o tamanho da oportunidade do credenciamento e o tamanho do teto de captura ficam em escalas que não se comparam. Destrava com a periodicidade e o método da camada de gasto estimado, ou com a receita medida por CNPJ da cidade.",
+    "Qual dos dois tamanhos do mercado de medicamento da cidade vale. O gasto estimado da população em medicamentos é de R$ 8.148.384 e a receita medida na unidade territorial é de R$ 4.753.969,55 — são demanda estimada e venda realizada, medidas por bases diferentes, e o documento usa as duas em lentes opostas. Sem conciliar as duas, o tamanho da oportunidade do credenciamento e o tamanho da praça que o item de dimensionamento usa ficam em escalas que não se comparam. Destrava com a periodicidade e o método da camada de gasto estimado, ou com a receita medida por CNPJ da cidade.",
     "Qual é o porte da farmácia a 130 m. A faixa de faturamento está preenchida em 1 das 4 farmácias do raio de 5 km, e não é a vizinha do ponto; para as outras três, o porte sai da régua de canal, que traz a média do canal no estado e não a distribuição dentro dele. A concorrente colada ao ponto é classificada como independente, ou seja, está sendo lida pela média de 2.492 lojas do Maranhão. Isso importa porque essa mesma régua sustenta o dimensionamento do mercado nos dois raios e o argumento de entrar com porte de rede: se a vizinha for uma independente grande, a disputa a pé é outra. Destrava com faturamento por CNPJ das farmácias da região.",
     "Se o imóvel está em esquina ou em meio de quadra. A classificação de implantação não saiu: o levantamento devolveu o ponto a 29,6 m da via mapeada mais próxima, sem confiança para afirmar a posição. Esquina e meio de quadra mudam a visibilidade e a captação de quem passa. Destrava com a conferência presencial do imóvel.",
     "Que tamanho de loja a praça comporta e quanto custa ocupá-la. Área de venda, aluguel e custo de ocupação dependem de uma régua de R$/m² de faturamento que não foi informada nesta análise, e aluguel comercial por município não existe em fonte pública. Sem os três, o dossiê não diz nada sobre viabilidade de ocupação. Destrava com a régua de R$/m² da bandeira e com cotação de aluguel no local.",
@@ -214,7 +214,7 @@
     },
     {
       "tema": "Mix e formato",
-      "achado": "O mix da praça é 64% prescrição e 26% MIP e OTC, com beleza em 3% e queda de 13%.",
+      "achado": "O mix da praça é 64% prescrição e 26% MIP e OTC, e nenhuma categoria de não medicamento passa de 3%.",
       "pergunta": "Que mix você pretende praticar aqui, e ele bate com uma praça que vive de receita médica?",
       "o_que_muda": "O que a praça compra hoje na farmácia é prescrição; o que os moradores do raio teriam para gastar é, em 60,8%, higiene, beleza e nutrição. A intenção dele é o terceiro dado, e é o que decide o sortimento — nenhuma das duas leituras decide sozinha."
     },
@@ -222,7 +222,7 @@
       "tema": "Dimensionamento",
       "achado": "A receita medida na unidade territorial de Pirapemas é de R$ 4.753.969,55 ao ano, e entre as 90 lojas Ultra Popular do modelo popular no Maranhão o quartil inferior é de R$ 341.485,77 por mês.",
       "pergunta": "Com que faturamento mensal essa loja fecha a conta para você?",
-      "o_que_muda": "Se a expectativa for a mediana estadual, apurada em praças de todos os portes, ela não se sustenta nesta; se for o quartil inferior, a conversa é outra — e essa é a decisão dele, não do dado."
+      "o_que_muda": "A mediana estadual é apurada em praças de todos os portes e não é a referência desta; o quartil inferior, de R$ 341.485,77 por mês, é — e qual dos dois fecha a conta é decisão dele, não do dado."
     },
     {
       "tema": "Imóvel",
